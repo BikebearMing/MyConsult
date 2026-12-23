@@ -1,3 +1,24 @@
+// ---------- services slider ----------
+// Three cards show at a time. With more, the arrows under them appear and step the row one card along (--i, css/style.css).
+// Cards outside the window are inert, so keyboard focus can't land on a hidden card. Runs before the animation code
+// below (and without it, under reduced motion too), so ScrollTrigger measures the page with the arrows already shown.
+Array.prototype.forEach.call(document.querySelectorAll('.services'), function (sec) {
+  var grid = sec.querySelector('.services__grid'), nav = sec.querySelector('.services__nav');
+  if (!grid || !nav) return;
+  var cards = grid.children, max = cards.length - 3, i = 0;
+  if (max < 1) return;
+  var prev = nav.querySelector('[data-dir="-1"]'), next = nav.querySelector('[data-dir="1"]');
+  function go(n) {
+    i = Math.max(0, Math.min(max, n));
+    grid.style.setProperty('--i', i);
+    prev.disabled = i === 0; next.disabled = i === max;
+    Array.prototype.forEach.call(cards, function (c, k) { c.inert = k < i || k >= i + 3; });
+  }
+  nav.hidden = false;
+  nav.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) go(i + +b.dataset.dir); });
+  go(0);
+});
+
 (function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.gsap || !window.Lenis) return;
 

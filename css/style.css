@@ -192,7 +192,7 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 
 /* ---------- button (pink pill with dot-matrix arrow) ---------- */
 .btn { display: inline-flex; align-items: center; gap: 0.785vw; height: 2.292vw; padding: 0 0.674vw 0 0.833vw;  /* 33 tall; 12 left, 11.3 text-arrow, 9.7 right */
-  border-radius: 99px; background: var(--pink); color: #fff; text-decoration: none; transition: background-color 0.3s; }
+  border: 0; border-radius: 99px; background: var(--pink); color: #fff; text-decoration: none; cursor: pointer; transition: background-color 0.3s; }  /* border/cursor: reset for <button> */
 .btn__arrow { width: 1.329vw; margin: 0 -0.025vw; fill: currentColor; overflow: visible; }  /* 18.4 x 14.5 of dots (viewBox padded 4 so edge dots are not clipped): 3 fading tail dots + 6-dot head */
 /* hover / keyboard focus: pill brightens and the arrow redraws itself: every dot blinks out and
    lights back up column by column, tail first (--i = column), once per hover */
@@ -258,8 +258,17 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 .services { padding: 0 0 16.333vw; text-align: center; overflow: hidden;                 /* top spacing comes from .logos (184.07); 120 from the cards to the dome top + the 8vw overlap */
   background: linear-gradient(to bottom, transparent calc(100% - 18.333vw), #045A93); }   /* the glow starts 2vw behind the cards */
 .services__text { max-width: 29.861vw; margin: 1.181vw auto 0; color: var(--text-muted); }  /* 17 below the heading */
-/* three cards, 21 from the sides, 20 apart */
-.services__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.389vw; margin: 2.986vw 1.458vw 0; text-align: left; } /* 43 below the text */
+/* slider: three cards show at a time, 21 from the sides, 20 apart. With more than three, js/main.js sets --i (the first card shown)
+   and the track slides one card per step; cards outside the window are clipped sideways only (the tilted images may poke out on top). */
+.services__slider { margin: 2.986vw 1.458vw 0; overflow-x: clip; }                             /* 43 below the text */
+.services__grid { display: flex; gap: 1.389vw; text-align: left;                                 /* 20 */
+  translate: calc(var(--i, 0) * (100% + 1.389vw) / -3) 0; transition: translate 0.8s cubic-bezier(0.65, 0, 0.35, 1); }
+.services__grid > .service { flex: none; width: calc((100% - 2 * 1.389vw) / 3); }
+/* arrows under the cards, only when there are more than three (js/main.js removes [hidden]) */
+.services__nav { display: flex; justify-content: center; gap: 1.181vw; margin-top: 1.875vw; }     /* 17 apart, 27 below the cards */
+.services__nav[hidden] { display: none; }
+.services__arrow { width: 2.292vw; padding: 0; justify-content: center; }                        /* 33 round */
+.services__arrow--prev .btn__arrow { scale: -1 1; }
 
 /* one card: the image pair on top (290 tall), then title, points and a button pinned to the bottom */
 .service { position: relative; display: flex; flex-direction: column; padding: 21.181vw 2.222vw 2.431vw;   /* 305 top, 32 sides, 35 bottom */
@@ -381,12 +390,11 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 @media (prefers-reduced-motion: reduce) { .footer__orb { animation: none; } }
 .footer__logo { width: 11.597vw; margin-top: 0.607vw; }                                             /* 167, 8.74 below the orb */
 .footer__main { display: grid; grid-template-columns: 59.965vw 1fr; column-gap: 3.75vw; margin-top: 1.806vw; } /* card 863.5, 54 to the links, 26 below the logo */
-.footer__card { display: grid; grid-template-columns: 32.361vw 1fr; border-radius: 0.556vw; background: #121E2C; }  /* divider 466 from the card's left */
-.footer__cta { position: relative; padding: 3.125vw 2.083vw 3.368vw 2.708vw; }                        /* 39 in from the card's left, 48.5 under the button: card 330 */
+.footer__card { display: grid; grid-template-columns: 35.069vw 1fr; border-radius: 0.556vw; background: #121E2C; min-height: 22.5vw; }  /* divider 505 from the card's left; 324 tall so the links column beside it fits */
+.footer__cta { position: relative; padding: 3.125vw 5.083vw 3.368vw 2.708vw; }                        /* 39 in from the card's left, 48.5 under the button: card 330 */
 .footer__cta::after { content: ""; position: absolute; right: 0; top: 3.75vw; bottom: 3.75vw; border-right: 1px dotted rgba(255, 255, 255, 0.35); } /* 54 short of the card's top and bottom */
-.footer__cta .body { max-width: 23.264vw; margin-top: 1.736vw; }
 .footer__cta .btn { margin-top: 2.014vw; }
-.footer__contact { padding: 4.792vw 2.083vw 0 7.431vw; }                                            /* chip 69 from the top, 107 after the divider */
+.footer__contact { padding: 4.792vw 2.083vw 0 4.167vw; }                                            /* chip 69 from the top, 60 after the divider */
 .footer__contact .body { max-width: 15vw; margin-top: 1.528vw; }
 .footer__contact .body + .body { margin-top: 1.556vw; }
 .footer__contact .body:first-of-type { line-height: 1.81; }                                         /* phone and email 25.3 apart */
@@ -399,8 +407,18 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 .footer__links { display: flex; flex-direction: column; align-items: flex-start; padding: 0.486vw 0 0.944vw; } /* chip 7 below the card top */
 .footer__solutions { margin-top: 1.111vw; display: grid; gap: 0.444vw; }                            /* 16 below the chip, lines 46 apart */
 .footer__solutions a { display: inline-block; }
-.footer__nav { margin-top: auto; display: grid; gap: 0.917vw; text-transform: uppercase; }      /* last link sits on the card's bottom, 29 apart */
+.footer__nav { margin-top: auto; display: grid; grid-auto-flow: column; grid-template-rows: repeat(4, auto); column-gap: 3.056vw; row-gap: 0.917vw; } /* two columns of 4, 29 apart; 44 between columns; last link sits on the card's bottom */
 .footer__nav a { display: block; }
+/* booking popup: the TidyCal form in a <dialog>, opened by the footer button (js/booking.js) */
+.booking { width: 80vw; max-width: 94vw; max-height: 90vh; margin: auto; padding: 2.083vw; border: 0; border-radius: 0.556vw; background: #121E2C; color: #fff; overflow: auto; } /* 560; 30 padding */
+.booking::backdrop { background: rgba(1, 21, 34, 0.8); backdrop-filter: blur(0.278vw); }  /* 4 */
+.booking[open] { animation: booking-in 0.3s ease-out; }
+@keyframes booking-in { from { opacity: 0; translate: 0 1.389vw; } }                         /* 20 */
+.booking__close { position: absolute; top: 0.694vw; right: 0.694vw; z-index: 1; width: 2.083vw; height: 2.083vw; border: 0; border-radius: 50%; background: var(--pink); cursor: pointer; transition: background-color 0.3s; }  /* 10 in, 30 round */
+.booking__close:is(:hover, :focus-visible) { background: #F2508A; }
+.booking__close::before, .booking__close::after { content: ""; position: absolute; left: 50%; top: 50%; width: 0.833vw; height: 2px; background: #fff; translate: -50% -50%; rotate: 45deg; }  /* 12 */
+.booking__close::after { rotate: -45deg; }
+@media (prefers-reduced-motion: reduce) { .booking[open] { animation: none; } }
 .footer__legal { display: flex; margin-top: 1.597vw; color: var(--text-muted); }                   /* 23 below the card */
 .footer__legal a { margin-left: 1.528vw; }                                                           /* 22 */
 .footer__legal a:first-of-type { margin-left: 12.569vw; }                                            /* 181 */

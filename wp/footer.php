@@ -12,8 +12,7 @@ $phone = $o('phone'); $email = $o('email');
     <div class="footer__card" data-reveal>
       <div class="footer__cta">
         <h2 class="h2"><?= wp_kses_post($o('cta_title')) ?></h2>
-        <p class="body"><?= wp_kses_post($o('cta_address')) ?></p>
-        <?= mc_btn($o('cta_button')) ?>
+        <?= str_replace('<a class="btn"', '<a class="btn" data-booking', mc_btn($o('cta_button'))) ?>
       </div>
       <div class="footer__contact">
         <span class="chip">Contact details</span>
@@ -46,6 +45,11 @@ $phone = $o('phone'); $email = $o('email');
     <a class="body" href="<?= esc_url($item->url) ?>"><?= esc_html($item->title) ?></a>
     <?php endforeach; ?>
   </div>
+
+  <dialog class="booking" data-script="https://asset-tidycal.b-cdn.net/js/embed.js" aria-label="Book an appointment" data-lenis-prevent>
+    <button class="booking__close" type="button" aria-label="Close"></button>
+    <div class="tidycal-embed" data-path="husna/30-minute-meeting"></div>
+  </dialog>
 </footer>
 
 <?php wp_footer(); ?>

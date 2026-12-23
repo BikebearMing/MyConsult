@@ -28,6 +28,7 @@ add_action('wp_enqueue_scripts', function () {
   wp_enqueue_script('gsap-st', "$cdn/gsap@3.15.0/dist/ScrollTrigger.min.js", ['gsap'], null, true);
   wp_enqueue_script('gsap-split', "$cdn/gsap@3.15.0/dist/SplitText.min.js", ['gsap'], null, true);
   wp_enqueue_script('myconsult', "$u/js/main.js", ['lenis', 'gsap-st', 'gsap-split'], mc_ver('js/main.js'), true);
+  wp_enqueue_script('myconsult-booking', "$u/js/booking.js", ['myconsult'], mc_ver('js/booking.js'), true);
 
   // three.js (orb + particles) only where the hero is; WP prints the importmap for these ids.
   if (!is_singular() || !has_block('acf/hero')) return;
