@@ -12,19 +12,49 @@
 <body>
 
 <!-- Site header (theme template part, not an ACF block)
-     logo: custom logo (assets/myconsult-logo.svg); menu: wp_nav_menu('primary');
+     logo: custom logo (assets/myconsult-logo.svg); menu: wp_nav_menu('primary') (2nd level = dropdown; a 2nd-level item with children = a titled column);
      button: ACF options page, header_cta (link) -->
 <header class="header">
   <a class="header__logo" href="/"><img src="assets/myconsult-logo.svg" alt="MyConsult" width="114" height="33"></a>
   <nav class="header__nav" aria-label="Main">
     <ul>
       <li><a href="#" class="button_label" data-delay="0.3">About</a></li>
-      <li><a href="#" class="button_label" data-delay="0.38">Solutions</a></li>
-      <li><a href="#" class="button_label" data-delay="0.46">Blog</a></li>
-      <li><a href="#" class="button_label" data-delay="0.54">Case Studies</a></li>
+      <li class="has-sub"><a href="#" class="button_label" data-delay="0.35" aria-haspopup="true">Accounting Software</a>
+        <div class="header__sub">
+          <ul>
+            <li><a href="#">AutoCount</a></li>
+            <li><a href="#">SQL Accounting</a></li>
+            <li><a href="#">Compare AutoCount vs SQL</a></li>
+          </ul>
+        </div>
+      </li>
+      <li><a href="#" class="button_label" data-delay="0.4">Payroll Software</a></li>
+      <li><a href="#" class="button_label" data-delay="0.45">Outsourced Accounting</a></li>
+      <li><a href="#" class="button_label" data-delay="0.5">E-Invoice</a></li>
+      <li class="has-sub"><a href="#" class="button_label" data-delay="0.55" aria-haspopup="true">Knowledge Hub</a>
+        <div class="header__sub">
+          <div class="header__sub-group">
+            <span class="header__sub-title">By product</span>
+            <ul>
+              <li><a href="#">AutoCount</a></li>
+              <li><a href="#">SQL Accounting</a></li>
+              <li><a href="#">SQL Payroll</a></li>
+            </ul>
+          </div>
+          <div class="header__sub-group">
+            <span class="header__sub-title">By topic</span>
+            <ul>
+              <li><a href="#">E-Invoice &amp; MyInvois</a></li>
+              <li><a href="#">Implementation &amp; Setup</a></li>
+              <li><a href="#">Outsourced Accounting &amp; Payroll, Compliance</a></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li><a href="#" class="button_label" data-delay="0.6">Case Studies</a></li>
     </ul>
   </nav>
-  <a class="btn header__btn" href="#"><span class="button_label" data-delay="0.6">Speak to us</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+  <a class="btn header__btn" href="#"><span class="button_label" data-delay="0.65">Book A Free Consultation</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
 </header>
 
 <!-- ACF block: page-hero (top of an inner page)

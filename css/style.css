@@ -316,18 +316,37 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 .faq__cta-body .btn { margin-top: 2.292vw; }                                              /* 33 below the copy */
 .faq:has(.faq__cta) { padding-bottom: 4.403vw; }                                          /* 63 from the box to the footer */
 
-/* ---------- header (fixed, 870 wide pill centred 7 from the top) ---------- */
-.header { position: fixed; z-index: 50; top: 0.486vw; left: 50%; translate: -50% 0; width: 60.417vw; height: 3.056vw;   /* 7, 870, 44 (14 + label line + 14) */
+/* ---------- header (fixed, 1274 wide pill centred 7 from the top) ---------- */
+.header { position: fixed; z-index: 50; top: 0.486vw; left: 50%; translate: -50% 0; width: 88.472vw; height: 3.056vw;   /* 7, 1274, 44 (14 + label line + 14) */
   display: flex; justify-content: space-between; align-items: center; padding: 0 0.486vw 0 1.631vw;  /* button 7 from the edge, logo 23.48 */
   border-radius: 99px; background: rgba(255, 255, 255, 0.05); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 .header::before { content: ""; position: absolute; inset: 0; padding: 1px; border-radius: inherit; pointer-events: none;   /* border: bright top fading to the bottom */
   background: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.18));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
 .header__logo img { width: 7.917vw; translate: 0 0.174vw; }   /* 114; the svg has spare room under the wordmark, 2.5 down centres the letters */
-.header__nav { position: absolute; top: 0; left: 50%; translate: -50% 0; }                                  /* centred on the bar, whatever the insets */
-.header__nav ul { display: flex; gap: 2.778vw; }                                                    /* 40 */
-.header__nav a { display: block; padding: 0.972vw 0; text-decoration: none; text-transform: uppercase; transition: color 0.3s; }  /* 14 above and below */
-.header__nav a:is(:hover, :focus-visible) { color: var(--pink); }
+.header__nav { position: absolute; top: 0; left: 17.083vw; }                                                /* first label 246 from the bar's left edge */
+.header__nav > ul { display: flex; }
+.header__nav > ul > li { position: relative; padding: 0.486vw 0; }                                  /* 7 above and below the 30-tall pill */
+.header__nav > ul > li:first-child { margin-left: -0.694vw; }                                      /* so the first label, not its pill, sits at 246 */
+.header__nav > ul > li > a { display: block; padding: 0.486vw 0.694vw; border-radius: 99px; text-decoration: none; white-space: nowrap;   /* 7 / 10: pill around the label, labels 20 apart */
+  transition: color 0.3s, background-color 0.3s; }
+.header__nav > ul > li > a:is(:hover, :focus-visible) { color: var(--pink); }
+.header__btn { text-transform: none; }                                                              /* title case, as in the design */
+/* item with a dropdown: pink pill while its panel is open */
+.header__nav .has-sub:is(:hover, :focus-within) > a { color: #fff; background: var(--pink); }
+
+/* dropdown panel: 7 under the bar, left edge on the item's pill */
+.header__sub { position: absolute; top: 100%; left: 0; margin-top: 0.486vw; display: flex; gap: 2.778vw;   /* 7 below; columns 40 apart */
+  padding: 0.833vw 0.972vw 0.903vw; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 0.694vw;  /* 12 / 14 / 13; radius 10 */
+  background: rgba(15, 30, 48, 0.96); box-shadow: 0 0.833vw 2.083vw rgba(0, 0, 0, 0.35); white-space: nowrap;
+  opacity: 0; visibility: hidden; translate: 0 -0.417vw; transition: opacity 0.25s, translate 0.25s, visibility 0s 0.25s; }
+.header__sub::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 0.556vw; }  /* hover bridge over the 7 gap */
+.header__nav .has-sub:is(:hover, :focus-within) .header__sub { opacity: 1; visibility: visible; translate: 0 0; transition: opacity 0.25s, translate 0.25s; }
+.header__sub ul { display: block; }
+.header__sub a, .header__sub-title { display: block; font-family: var(--font-sans); font-size: 0.833vw; font-weight: 500; line-height: 1.528vw; }  /* 12 on a 22 line */
+.header__sub a { text-decoration: none; transition: color 0.3s; }
+.header__sub a:is(:hover, :focus-visible) { color: var(--pink); }
+.header__sub-title { margin-bottom: 0.139vw; color: var(--text-muted); }                           /* 2 */
 
 /* ---------- footer (design px / 1440; orb box 96 below the footer top, dome top 180) ---------- */
 .footer { position: relative; isolation: isolate; padding: 6.667vw 2.639vw 1.667vw; }               /* 96 to the orb png, 38 sides, 24 under the legal row */
