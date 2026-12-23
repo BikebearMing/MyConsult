@@ -192,7 +192,7 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 
 /* ---------- button (pink pill with dot-matrix arrow) ---------- */
 .btn { display: inline-flex; align-items: center; gap: 0.785vw; height: 2.292vw; padding: 0 0.674vw 0 0.833vw;  /* 33 tall; 12 left, 11.3 text-arrow, 9.7 right */
-  border-radius: 99px; background: var(--pink); color: #fff; text-decoration: none; text-transform: uppercase; transition: background-color 0.3s; }
+  border-radius: 99px; background: var(--pink); color: #fff; text-decoration: none; transition: background-color 0.3s; }
 .btn__arrow { width: 1.329vw; margin: 0 -0.025vw; fill: currentColor; overflow: visible; }  /* 18.4 x 14.5 of dots (viewBox padded 4 so edge dots are not clipped): 3 fading tail dots + 6-dot head */
 /* hover / keyboard focus: pill brightens and the arrow redraws itself: every dot blinks out and
    lights back up column by column, tail first (--i = column), once per hover */
@@ -204,10 +204,26 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 @media (prefers-reduced-motion: reduce) { .btn__arrow circle { animation: none !important; } }
 
 /* ---------- about intro (sits on the hero's dark dome) ---------- */
-.about { padding: 2.5vw var(--sidepadding-m) 0; text-align: center; }               /* heading top 55 below the ring */
-.about__title { width: fit-content; margin: 0 auto; text-align: left; }
+.about { padding: 2.5vw var(--sidepadding-m) 0; text-align: center; }               /* location top 36 below the ring */
+.about__location { color: #fff; }
+.about__pin { width: 0.833vw; margin-right: 0.556vw; vertical-align: -0.104vw;          /* 12 wide, 8 to the text */
+  fill: none; stroke: currentColor; stroke-width: 1.2; }
+/* heading block: the chip + rule sit in the first line's indent, vertically centred on that line */
+.about__head { position: relative; width: fit-content; margin: 1.389vw auto 0; }        /* 20 below the location */
+.about__tag { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 0.556vw; /* 8 chip to rule */
+  width: 11.181vw; height: 3.819vw; }                                                   /* 161 wide (rule ends 18 before the text), one 55 line tall */
+.about__tag::after { content: ""; flex: 1; border-top: 1px solid rgba(255, 255, 255, 0.35); }
+.about__title { text-align: left; }
+/* first line starts 179 in. A spacer, not text-indent: that is inherited by SplitText's inline-block words */
+.about__tag + .about__title::before { content: ""; display: inline-block; width: 12.431vw; }
 .about__text { max-width: 54.167vw; margin: 2.639vw auto 0; color: var(--text-muted); } /* 38 below the heading */
-.about .btn { margin-top: 2.986vw; }                                                    /* 43 below the text */
+/* stats: four columns, dotted rule before each one after the first */
+.about__stats { display: flex; justify-content: center; margin: 2.222vw 0 0; padding: 0; list-style: none; text-align: left; } /* 32 below the text */
+.about__stat { width: 14.097vw; }                                                       /* 203 content */
+.about__stat + .about__stat { width: 15.972vw; padding-left: 1.806vw; border-left: 1px dotted rgba(255, 255, 255, 0.35); } /* 230 rule to rule, 26 after the rule */
+.about__stat-value { display: block; }
+.about__stat-label { display: block; margin-top: 1.944vw; font-size: 0.903vw; line-height: 1.5; color: rgba(255, 255, 255, 0.8); } /* 13px, 28 below the number */
+.about .btn { margin-top: 4.444vw; }                                                    /* 64 below the stats */
 
 /* ---------- logos ---------- */
 .logos { padding: 10.347vw 0 12.783vw; text-align: center; }                    /* 149 below the button, 184.07 to the next section */

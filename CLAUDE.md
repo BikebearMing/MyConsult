@@ -54,7 +54,7 @@ dist/myconsult.zip         last built theme (build output)
 | `why-choose` | chip, title, text, list_chip, items, labelled "Columns" (repeater: title (line breaks kept), text) |
 | `leadership` | title, people (repeater: photo, name, role (line breaks kept), bio, linkedin, youtube; an icon shows only when its link is filled) |
 | `partners` | title, groups (repeater: title, text (both keep line breaks), logos (repeater: logo, name)), cert_logo, cert_label, cert_text |
-| `about-intro` | title (line breaks kept), text, button (link) |
+| `about-intro` | location (optional, pin icon), chip (optional, sits in the title's first-line indent), title (line breaks kept), text, stats (repeater: value, label (line breaks kept)), button (link) |
 | `logos` | label, logos (repeater: logo image, name, gap in design px) |
 | `services` | chip, title, text, slides, labelled "Cards" (repeater: image_back, image_front, title, points repeater, button) |
 | `case-studies` | chip, title, cases (repeater: image, title, text, solution, results, link) |
