@@ -142,6 +142,22 @@
             "instructions": "The cards fill the width and their rows sit in two columns, lined up across the cards (support plans)."
         },
         {
+            "key": "field_systems_outro_title",
+            "label": "Heading under the cards",
+            "name": "outro_title",
+            "type": "text",
+            "instructions": "Optional. A centred heading line under the cards."
+        },
+        {
+            "key": "field_systems_outro_text",
+            "label": "Text under that heading",
+            "name": "outro_text",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "",
+            "instructions": "Optional."
+        },
+        {
             "key": "field_systems_note",
             "label": "Note",
             "name": "note",
@@ -181,6 +197,27 @@
             "type": "true_false",
             "ui": 1,
             "instructions": "Violet and pink glow at the bottom; put another Systems block straight after it, whose dome curves over the glow."
+        },
+        {
+            "key": "field_systems_glow_colour",
+            "label": "Glow colour",
+            "name": "glow_colour",
+            "type": "select",
+            "choices": {
+                "violet": "Violet and pink",
+                "blue": "Blue"
+            },
+            "default_value": "violet",
+            "instructions": "Blue: the notes block's glow; follow it with a Why choose block, whose dome curves over it.",
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_systems_glow",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ]
         }
     ],
     "location": [
@@ -193,5 +230,5 @@
         ]
     ],
     "active": true,
-    "modified": 1798600000
+    "modified": 1799400000
 }

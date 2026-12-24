@@ -1,0 +1,31 @@
+{
+    "key": "group_form_section",
+    "title": "Block: Form section",
+    "fields": [
+        {
+            "key": "field_form_section_title",
+            "label": "Title",
+            "name": "title",
+            "type": "text"
+        },
+        {
+            "key": "field_form_section_form",
+            "label": "Gravity Form ID",
+            "name": "form",
+            "type": "number",
+            "min": 1,
+            "instructions": "The ID of the form in Forms (Gravity Forms)."
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/form-section"
+            }
+        ]
+    ],
+    "active": true,
+    "modified": 1799400100
+}

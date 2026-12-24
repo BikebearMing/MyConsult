@@ -896,3 +896,59 @@ section:has(+ :is(.cards-section--glow, .steps-section--glow)) { padding-bottom:
   background: linear-gradient(to bottom, rgba(4, 90, 147, 0) calc(100% - 20vw), rgba(4, 90, 147, 0.8) calc(100% - 8vw), #045A93); }
 .channels--glow:not(.map-section--glow + .channels) { isolation: isolate; }                 /* without the dome, still a layer of its own */
 .channels--glow + .faq { position: relative; isolation: isolate; overflow: hidden; margin-top: -8vw; padding-top: var(--space-section); }
+
+/* ---------- features: the first card spans two rows, the next two stack beside it, an image fills the third column ---------- */
+.features { position: relative; padding: 0 var(--gutter) var(--space-section); text-align: center; }   /* positioned: paints over a plain hero's glow layer */
+.features__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-s); margin-top: var(--space-m); text-align: left; }
+.feature { padding: var(--space-m) var(--card-pad-x); border-radius: var(--card-radius); background: var(--card-bg); }
+.feature:first-child { grid-row: span 2; }
+.feature > .body { margin-top: var(--space-m); color: var(--text-muted); }
+.feature > .feature__chip { margin-top: var(--space-m); padding: 0.417vw 0.59vw; }              /* as the notes' chips */
+.feature > .feature__chip-text { margin-top: var(--space-s); }
+.feature > .feature__note { margin-top: var(--space-s); color: rgba(255, 255, 255, 0.4); font-style: italic; }
+.features__image { grid-column: 3; grid-row: 1 / span 2; align-self: center; }
+.features__image img { display: block; width: 100%; height: auto; }
+
+/* systems: a heading line under the cards (HealthCheck: "The report is only as good as the books behind it.") */
+.systems__outro { margin-top: var(--space-m); }
+.systems__outro .body { margin-top: var(--space-s); color: var(--text-muted); }
+/* "Glow" in blue (HealthCheck): the notes block's glow; the why-choose after it curves its dome over it, as after .notes-section--glow */
+.systems--glow.systems--glow-blue { padding-bottom: 20vw;
+  background: radial-gradient(ellipse 34% 75% at 50% 42%, var(--bg) 30%, rgba(1, 21, 34, 0) 100%),
+              linear-gradient(to bottom, rgba(4, 90, 147, 0) 0, rgba(4, 90, 147, 0.8) 55%, #045A93); }
+
+/* why-choose: a one-row box under the columns (HealthCheck), with a small link under its title */
+.why__box { margin-inline: 0; }                                                           /* the section's own 82 sides */
+.why__box-link { display: inline-block; margin-top: var(--space-xs); color: var(--pink); font: 400 0.694vw/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; transition: color 0.3s; }   /* 10px */
+.why__box-link:is(:hover, :focus-visible) { color: #F2508A; }
+
+/* ---------- form section: a title, then a Gravity Form, in the middle (741, as the contact form) ---------- */
+.form-section { position: relative; padding: var(--space-section) 0 10.417vw; }           /* 120 below the dome top's chip line; 150 to the footer, as the FAQ */
+.form-section__inner { width: 51.458vw; margin-inline: auto; }
+.form-section__inner > .h3 { margin-bottom: var(--space-m); }
+/* file upload (several files): the field's label sits in a row drawn as an input, "Drop files here or Select files" at its right;
+   the description under it; each file added below, with its size, progress and a remove button */
+.gform_wrapper .gfield--type-fileupload { position: relative; }
+.gform_wrapper .gfield--type-fileupload > .gfield_label { position: absolute; z-index: 1; top: 0; left: 1.111vw; display: flex; align-items: center; height: 2.639vw; pointer-events: none;   /* 38, the inputs' height */
+  color: rgba(255, 255, 255, 0.6); font: 400 0.764vw/1.4 var(--font-mono); letter-spacing: 0.04em; }
+.gform_wrapper .gform_drop_area { display: flex; align-items: center; justify-content: flex-end; gap: 0.417vw; min-height: 2.639vw; padding: 0.417vw 1.111vw; border: 1px dashed transparent; border-radius: 0.417vw;
+  background: rgba(255, 255, 255, 0.06); color: var(--text-muted); font: 400 0.694vw/1.4 var(--font-mono); letter-spacing: 0.04em; transition: border-color 0.3s; }   /* 10px */
+.gform_wrapper .gform_drop_area.drop_zone_active, .gform_wrapper .gform_drop_area:has(:focus-visible) { border-color: var(--pink); }   /* a file dragged over it */
+.gform_wrapper .gform_button_select_files { padding: 0; border: 0; background: none; color: #fff; font: inherit; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; transition: color 0.3s; }
+.gform_wrapper .gform_button_select_files:is(:hover, :focus-visible) { color: var(--pink); outline: none; }
+.gform_wrapper .gform_fileupload_rules { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* read out (the button points to it), not shown: the description says it */
+.gform_wrapper .gfield_description { margin-top: var(--space-xs); color: var(--text-muted); font: 400 0.694vw/1.4 var(--font-mono); letter-spacing: 0.04em; }
+.gform_wrapper .ginput_preview_list:not(:empty) { display: grid; gap: var(--space-xs); margin-top: var(--space-xs); }
+.gform_wrapper .ginput_preview { display: flex; flex-wrap: wrap; align-items: center; gap: 0.417vw 0.694vw; padding: 0.556vw 1.111vw; border-radius: 0.417vw; background: rgba(255, 255, 255, 0.04);
+  font: 400 0.694vw/1.4 var(--font-mono); letter-spacing: 0.04em; }
+.gform_wrapper .gfield_fileupload_filename { color: #fff; }
+.gform_wrapper :is(.gfield_fileupload_filesize, .gfield_fileupload_percent) { color: var(--text-muted); }
+.gform_wrapper .gfield_fileupload_progress { display: flex; flex: 1 1 100%; align-items: center; gap: 0.694vw; }
+.gform_wrapper .gfield_fileupload_progressbar { flex: 1; height: 2px; border-radius: 99px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.gform_wrapper .gfield_fileupload_progressbar_progress { height: 100%; background: var(--pink); }
+.gform_wrapper .gform_delete_file { margin-left: auto; padding: 0; border: 0; background: none; color: var(--text-muted); font: inherit; text-decoration: underline; cursor: pointer; }
+.gform_wrapper .gform_delete_file:is(:hover, :focus-visible) { color: var(--pink); }
+.gform_wrapper .gform_delete_file .dashicons, .gform_wrapper .gform_delete_file svg { display: none; }
+.gform_wrapper .gform_delete_file::after { content: "Remove"; }                              /* its own text is for screen readers only */
+.gform_wrapper [id^="gform_multifile_messages"] { margin: 0; padding: 0; list-style: none; }
+.gform_wrapper [id^="gform_multifile_messages"] li { margin-top: var(--space-xs); color: var(--pink); font: 400 0.694vw/1.4 var(--font-mono); letter-spacing: 0.04em; }

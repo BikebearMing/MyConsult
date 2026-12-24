@@ -2,7 +2,7 @@
 // Dome-topped section: intro, then one card of up to three columns (four span the full width), then an optional note
 // ("Rule": a dotted line between each title and text), the note keeps its line breaks,
 // and optional notes in two columns (chip or title, text with blank-line paragraphs, button).
-// "Flat": no dome, for a section without a glow above. "No card": the columns sit on the page (two sit centred); a column's title is optional. Columns and the chip are optional; notes can carry two buttons.
+// An optional one-row box closes it (title, a small link under it, a button). "Flat": no dome, for a section without a glow above. "No card": the columns sit on the page (two sit centred); a column's title is optional. Columns and the chip are optional; notes can carry two buttons.
 // Straight under a "Hide orb" page hero it sits on the hero's dome instead (css: .page-hero--plain + .why).
 $link = get_field('note_link');
 $notes = get_field('notes') ?: [];
@@ -36,6 +36,15 @@ $notes = get_field('notes') ?: [];
       <?php else: ?><?= mc_btn($n['button']) ?><?php endif; ?>
     </div>
     <?php endforeach; ?>
+  </div>
+  <?php endif; ?>
+  <?php if (get_field('box_title')): $bl = get_field('box_link'); ?>
+  <div class="faq__cta faq__cta--row systems__box why__box" data-reveal>
+    <div>
+      <h2 class="h2"><?= wp_kses_post(get_field('box_title')) ?></h2>
+      <?php if (!empty($bl['url'])): ?><a class="why__box-link" href="<?= esc_url($bl['url']) ?>"<?= $bl['target'] ? ' target="_blank" rel="noopener"' : '' ?>><?= esc_html($bl['title']) ?></a><?php endif; ?>
+    </div>
+    <?= mc_btn(get_field('box_button')) ?>
   </div>
   <?php endif; ?>
 </section>

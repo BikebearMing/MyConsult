@@ -157,6 +157,30 @@
                     "instructions": "Optional. Sits beside the first."
                 }
             ]
+        },
+        {
+            "key": "field_why_choose_box_title",
+            "label": "Box title",
+            "name": "box_title",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "br",
+            "instructions": "Optional. A one-row box under the columns: title, a small link under it, a button on the right."
+        },
+        {
+            "key": "field_why_choose_box_link",
+            "label": "Box link",
+            "name": "box_link",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Optional. A small line under the box title (Ex. Privacy Notice)."
+        },
+        {
+            "key": "field_why_choose_box_button",
+            "label": "Box button",
+            "name": "box_button",
+            "type": "link",
+            "return_format": "array"
         }
     ],
     "location": [
@@ -169,5 +193,5 @@
         ]
     ],
     "active": true,
-    "modified": 1799200000
+    "modified": 1799400000
 }

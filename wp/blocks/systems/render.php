@@ -4,10 +4,10 @@
 // "Wide" (support plans): the cards fill the width and their rows sit in two columns (css: .systems--wide).
 // "Violet glow": violet and pink at the bottom; a systems block straight after it gets a dome (css: .systems--glow + .systems).
 // Cards can carry a price list (price, then its label) instead of the single price line. An optional one-row box closes the block.
-// An optional note (and link) sits centred under the cards. A single note in Notes sits centred too; it can be only a button.
+// An optional heading line (and text) and an optional note (and link) sit centred under the cards. Glow colour: violet or blue. A single note in Notes sits centred too; it can be only a button.
 $notes = get_field('notes') ?: [];
 $link = get_field('note_link');
-$cls = (get_field('wide') ? ' systems--wide' : '') . (get_field('glow') ? ' systems--glow' : '');
+$cls = (get_field('wide') ? ' systems--wide' : '') . (get_field('glow') ? ' systems--glow' . (get_field('glow_colour') === 'blue' ? ' systems--glow-blue' : '') : '');
 ?>
 <section class="systems<?= $cls ?>"<?= mc_anchor($block) ?>>
   <?php if (get_field('chip')): ?><span class="chip"><?= esc_html(get_field('chip')) ?></span>
@@ -32,6 +32,12 @@ $cls = (get_field('wide') ? ' systems--wide' : '') . (get_field('glow') ? ' syst
     </article>
     <?php endforeach; ?>
   </div>
+  <?php if (get_field('outro_title') || get_field('outro_text')): ?>
+  <div class="systems__outro">
+    <?php if (get_field('outro_title')): ?><h3 class="h3"><?= esc_html(get_field('outro_title')) ?></h3><?php endif; ?>
+    <?php if (get_field('outro_text')): ?><p class="body"><?= esc_html(get_field('outro_text')) ?></p><?php endif; ?>
+  </div>
+  <?php endif; ?>
   <?php if (get_field('note') || !empty($link['url'])): ?>
   <p class="body systems__note"><?= esc_html(get_field('note')) ?><?php if (!empty($link['url'])): ?> <a href="<?= esc_url($link['url']) ?>"<?= $link['target'] ? ' target="_blank" rel="noopener"' : '' ?>><?= esc_html($link['title']) ?></a><?php endif; ?></p>
   <?php endif; ?>

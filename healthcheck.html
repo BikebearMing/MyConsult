@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Myconsult HealthCheck | Myconsult</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Site header (theme template part, not an ACF block)
+     logo: custom logo (assets/Myconsult-logo.svg); menu: wp_nav_menu('primary') (2nd level = dropdown; a 2nd-level item with children = a titled column);
+     button: ACF options page, header_cta (link) -->
+<header class="header">
+  <a class="header__logo" href="/"><img src="assets/Myconsult-logo.svg" alt="Myconsult" width="114" height="33"></a>
+  <nav class="header__nav" aria-label="Main">
+    <ul>
+      <li><a href="#" class="button_label" data-delay="0.3">About</a></li>
+      <li class="has-sub"><a href="#" class="button_label" data-delay="0.35" aria-haspopup="true">Accounting Software</a>
+        <div class="header__sub">
+          <ul>
+            <li><a href="#">AutoCount</a></li>
+            <li><a href="#">SQL Accounting</a></li>
+            <li><a href="#">Compare AutoCount vs SQL</a></li>
+          </ul>
+        </div>
+      </li>
+      <li><a href="#" class="button_label" data-delay="0.4">Payroll Software</a></li>
+      <li><a href="#" class="button_label" data-delay="0.45">Outsourced Accounting</a></li>
+      <li><a href="#" class="button_label" data-delay="0.5">E-Invoice</a></li>
+      <li class="has-sub"><a href="#" class="button_label" data-delay="0.55" aria-haspopup="true">Knowledge Hub</a>
+        <div class="header__sub">
+          <div class="header__sub-group">
+            <span class="header__sub-title">By product</span>
+            <ul>
+              <li><a href="#">AutoCount</a></li>
+              <li><a href="#">SQL Accounting</a></li>
+              <li><a href="#">SQL Payroll</a></li>
+            </ul>
+          </div>
+          <div class="header__sub-group">
+            <span class="header__sub-title">By topic</span>
+            <ul>
+              <li><a href="#">E-Invoice &amp; MyInvois</a></li>
+              <li><a href="#">Implementation &amp; Setup</a></li>
+              <li><a href="#">Outsourced Accounting &amp; Payroll, Compliance</a></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li><a href="#" class="button_label" data-delay="0.6">Case Studies</a></li>
+    </ul>
+  </nav>
+  <a class="btn header__btn" href="#"><span class="button_label" data-delay="0.65">Book a Free Consultation</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+</header>
+
+<!-- ACF block: page-hero, with "Hide orb" on and Glow: violet
+     fields: title (textarea, line breaks kept), breadcrumb (text, optional), breadcrumb_parent (link, empty here),
+             heading (textarea, empty here), text (textarea, line breaks kept; a blank line starts a new paragraph), hide_orb (true/false), glow (select: violet | blue) -->
+<section class="page-hero page-hero--plain">
+  <nav class="h5 page-hero__crumbs" aria-label="Breadcrumb" data-delay="0"><a href="index.html">Home</a> / <span aria-current="page">Myconsult HealthCheck</span></nav>
+  <h1 class="h1 page-hero__title" data-delay="0.2">Myconsult HealthCheck</h1>
+  <p class="body page-hero__text" data-delay="0.7">Most business owners receive accounts they cannot read. Myconsult HealthCheck fixes that. It takes<br>your balance sheet and income statement and turns them into a plain-language report on how your<br>business is actually doing: what is healthy, what needs attention, and why.<br><br>HealthCheck was developed by Myconsult founder Dax Chew Xie Liang, drawing on his experience<br>implementing accounting systems and reviewing Malaysian SMEs’ books since 2003. It reads reports<br>straight from AutoCount and SQL Accounting.</p>
+</section>
+
+<!-- ACF block: features (the first card spans two rows, the next two stack beside it, the image fills the third column)
+     fields: chip (text, optional), title (text), cards (repeater: title (textarea, line breaks kept), text (textarea, blank line = new paragraph),
+             chip (text, optional), chip_text (textarea, optional: under the chip), note (textarea, optional, italic)), image (Media Library image, optional) -->
+<section class="features">
+  <span class="chip">Functions</span>
+  <i class="stem" aria-hidden="true"></i>
+  <h2 class="h2">What it tells you</h2>
+  <div class="features__grid">
+    <article class="feature">
+      <h3 class="h3">It judges you against your<br>type of business.</h3>
+      <p class="body">You choose your business type, such as services, manufacturing or F&amp;B, and HealthCheck rates your figures against healthy ranges for that type. A 20% gross margin means something very different for a restaurant than for a consultancy; HealthCheck tells you whether yours is healthy, worth watching, or a red flag.</p>
+      <span class="chip feature__chip">What it rates</span>
+      <p class="body feature__chip-text">gross margin, net margin, how quickly customers pay you, your ability to cover short-term bills, cash position and, where relevant, staff cost against sales. With a balance sheet, it adds working capital, debt against equity and retained earnings.</p>
+      <p class="body feature__note">The ranges are general indicators drawn from common Malaysian SME ranges, not audited industry standards. Treat the results as the start of a conversation, not a verdict.</p>
+    </article>
+    <article class="feature">
+      <h3 class="h3">It reads your numbers in<br>context.</h3>
+      <p class="body">A service business that records staff costs as cost of sales is doing it correctly, so HealthCheck first establishes whether a business is service-based or product-based before judging how costs are classified. Generic ratio tools get this wrong.</p>
+    </article>
+    <article class="feature">
+      <h3 class="h3">It flags what needs your<br>attention.</h3>
+      <p class="body">Areas of concern are highlighted, so you know where to look first instead of reading every line of your accounts.</p>
+    </article>
+    <div class="features__image"><img src="assets/img-healthcheck-graph.webp" alt="HealthCheck dashboard cards: time saved, 1,240 hours, and delivered solutions, 32, up 8 on last month" width="451" height="577" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- ACF block: systems, two cards of rows (no price line), a heading line under the cards, and Glow: blue
+     fields: chip (text), title (text), cards (repeater: title (text), rows (repeater: label (text), text (textarea)), price_label, price (empty here)),
+             outro_title (text, optional), outro_text (textarea, optional), glow (true/false), glow_colour (select: violet | blue; blue: the notes block's glow, the why-choose after it curves its dome over it) -->
+<section class="systems systems--glow systems--glow-blue">
+  <span class="chip">Services</span>
+  <i class="stem" aria-hidden="true"></i>
+  <h2 class="h2">Two ways to get it</h2>
+  <div class="systems__grid">
+    <article class="system-card">
+      <h3 class="h3">HealthCheck Report</h3>
+      <dl class="system-card__rows">
+        <div><dt class="h5">For</dt><dd class="body">Myconsult outsourced accounting clients</dd></div>
+        <div><dt class="h5">How it works</dt><dd class="body">Our team prepares it from the books we keep and emails you a PDF each cycle</dd></div>
+        <div><dt class="h5">Effort for you</dt><dd class="body">None</dd></div>
+      </dl>
+    </article>
+    <article class="system-card">
+      <h3 class="h3">HealthCheck Dashboard</h3>
+      <dl class="system-card__rows">
+        <div><dt class="h5">For</dt><dd class="body">AutoCount and SQL Accounting clients who renew their support plan for two years</dd></div>
+        <div><dt class="h5">How it works</dt><dd class="body">You log in and run it yourself from your own figures</dd></div>
+        <div><dt class="h5">Effort for you</dt><dd class="body">A few minutes each month</dd></div>
+      </dl>
+    </article>
+  </div>
+  <div class="systems__outro">
+    <h3 class="h3">The report is only as good as the books behind it.</h3>
+    <p class="body">For outsourced clients, HealthCheck is built on books we have reconciled ourselves, so the figures can be trusted.</p>
+  </div>
+</section>
+
+<!-- ACF block: why-choose, with "No card" on, a chip on each column, and a box (dome top, cut out of the systems block's glow above)
+     fields: chip (empty here), title (text), text (textarea), items, labelled "Columns" (repeater: chip, title (line breaks kept), text), bare ("No card"),
+             box_title (textarea, optional, line breaks kept), box_link (link, optional: a small line under the box title), box_button (link) -->
+<section class="why why--bare">
+  <h2 class="h2">Get a free HealthCheck</h2>
+  <p class="body why__text">Using AutoCount or SQL Accounting, whoever your dealer is? We will run a one-off HealthCheck on your business for free.</p>
+  <div class="why__card">
+    <article class="why__item">
+      <span class="chip">Step 1</span>
+      <h3 class="h3">Request it</h3>
+      <p class="body">using the form below.</p>
+    </article>
+    <article class="why__item">
+      <span class="chip">Step 2</span>
+      <h3 class="h3">Upload four reports<br>from your system</h3>
+      <p class="body">through the same form: profit and loss, trial balance, and debtor and creditor aging. A balance sheet is optional but adds three more measures. We will tell you exactly where to find them.</p>
+    </article>
+    <article class="why__item">
+      <span class="chip">Step 3</span>
+      <h3 class="h3">We run your<br>HealthCheck</h3>
+      <p class="body">and walk you through the results on a short call.</p>
+    </article>
+  </div>
+  <div class="faq__cta faq__cta--row systems__box why__box" data-reveal>
+    <div>
+      <h2 class="h2">No obligation. Your reports are used only to prepare your HealthCheck.</h2>
+      <a class="why__box-link" href="#">Privacy Notice</a>
+    </div>
+    <a class="btn" href="healthcheck-request.html"><span class="button_label">Request My Free HealthCheck</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+  </div>
+</section>
+
+<!-- ACF block: why-choose, with "Flat" and "Rule" on, a chip on each column, and a note
+     fields: as above; rule (true/false), flat (true/false), note (textarea) -->
+<section class="why why--flat why--rule">
+  <h2 class="h2">Pricing</h2>
+  <div class="why__card">
+    <article class="why__item">
+      <span class="chip">Situation A</span>
+      <h3 class="h3">Outsourced accounting<br>plans above RM1,500 a<br>month</h3>
+      <p class="body">Included</p>
+    </article>
+    <article class="why__item">
+      <span class="chip">Situation B</span>
+      <h3 class="h3">Outsourced accounting<br>plans at RM1,500 a month<br>or less</h3>
+      <p class="body">RM100 a month</p>
+    </article>
+    <article class="why__item">
+      <span class="chip">Situation C</span>
+      <h3 class="h3">Support plan clients<br>(Dashboard)</h3>
+      <p class="body">Included when you renew your support plan for two years</p>
+    </article>
+  </div>
+  <p class="body why__note">Not a Myconsult client? AutoCount and SQL Accounting users can request a one-off HealthCheck for free.</p>
+</section>
+
+<!-- ACF block: faq (as on the other pages), with no box under the questions
+     fields: title (textarea, line breaks kept), items (repeater: question (text), answer (textarea)); the first question is always open,
+             cta_title, cta_text, cta_button (empty here)
+     PLACEHOLDER answers: only "Who can get Myconsult HealthCheck?" is in the design; the others are written from this page -->
+<section class="faq">
+  <h2 class="h2">Frequently Asked<br>Questions.</h2>
+  <div class="faq__list">
+    <details class="faq__item" name="faq" data-reveal open>
+      <summary><span class="h4">What is Myconsult HealthCheck?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">A plain-language report on how your business is doing, built from your balance sheet and income statement. It rates your figures against healthy ranges for your type of business and flags what needs your attention.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">Who can get Myconsult HealthCheck?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Myconsult’s outsourced accounting clients receive it as a monthly PDF report. AutoCount and SQL Accounting clients who renew their support plan for two years can run it themselves through the HealthCheck Dashboard.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">How much does Myconsult HealthCheck cost?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">It is included in outsourced accounting plans above RM1,500 a month, and costs RM100 a month on plans at RM1,500 or less. The Dashboard is included when you renew your support plan for two years.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">How is HealthCheck different from my management accounts?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Management accounts show your figures. HealthCheck reads them for you: it judges them against healthy ranges for your type of business and tells you what is healthy, worth watching, or a red flag.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">Can I get a HealthCheck if I’m not a Myconsult client?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Yes. If you use AutoCount or SQL Accounting, whoever your dealer is, we will run a one-off HealthCheck on your business for free.</p>
+    </details>
+  </div>
+</section>
+
+<!-- Site footer (theme template part, not an ACF block)
+     ACF options page: cta_title (text), cta_button (link; opens the booking popup), phone (text), email (email),
+     contact_address (textarea), copyright (text); menus: wp_nav_menu('footer-solutions'), ('footer'), ('legal') -->
+<footer class="footer">
+  <div class="footer__brand" data-reveal>
+    <img class="footer__orb" src="assets/footer-orb.png" alt="" width="205" height="205">
+    <img class="footer__logo" src="assets/Myconsult-logo.svg" alt="Myconsult" width="114" height="33">
+  </div>
+
+  <div class="footer__main">
+    <div class="footer__card" data-reveal>
+      <div class="footer__cta">
+        <h2 class="h2">Book an Appointment</h2>
+        <a class="btn" href="#" data-booking><span class="button_label">Book a Free Consultation</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+      </div>
+      <div class="footer__contact">
+        <span class="chip">Contact details</span>
+        <p class="body"><a href="tel:+60376241906">03-7624 1906</a><br><a href="mailto:info@myconsult.com.my">info@myconsult.com.my</a></p>
+        <p class="body">D-12-3A, Menara Mitraland, Kota Damansara, 47810 Petaling Jaya, Selangor</p>
+      </div>
+    </div>
+
+    <div class="footer__links" data-reveal data-delay="0.15">
+      <span class="chip">Solutions</span>
+      <ul class="footer__solutions">
+        <li><a class="h3" href="#">Business Process Automation</a></li>
+        <li><a class="h3" href="#">Accounting &amp; Financial Solutions</a></li>
+        <li><a class="h3" href="#">Payroll &amp; HR Solutions</a></li>
+      </ul>
+      <ul class="footer__nav">
+        <li><a class="button_label" href="#">About</a></li>
+        <li><a class="button_label" href="#">Accounting Software</a></li>
+        <li><a class="button_label" href="#">Payroll Software</a></li>
+        <li><a class="button_label" href="#">Outsourced Accounting</a></li>
+        <li><a class="button_label" href="#">e-Invoice</a></li>
+        <li><a class="button_label" href="#">Knowledge Hub</a></li>
+        <li><a class="button_label" href="#">Case Studies</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__legal">
+    <p class="body">&copy; 2026 Myconsult Sdn Bhd.</p>
+    <a class="body" href="#">Privacy Policy</a>
+    <a class="body" href="#">Terms &amp; Conditions</a>
+  </div>
+
+  <dialog class="booking" data-script="https://asset-tidycal.b-cdn.net/js/embed.js" aria-label="Book an appointment" data-lenis-prevent>
+    <button class="booking__close" type="button" aria-label="Close"></button>
+    <div class="tidycal-embed" data-path="husna/30-minute-meeting"></div>
+  </dialog>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>
