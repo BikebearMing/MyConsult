@@ -7,7 +7,14 @@
             "label": "Title",
             "name": "title",
             "type": "text",
-            "instructions": "Also shown as the last breadcrumb. Leave empty to use the page title."
+            "instructions": "Also shown as the last breadcrumb unless Breadcrumb is filled. Leave empty to use the page title."
+        },
+        {
+            "key": "field_page_hero_breadcrumb",
+            "label": "Breadcrumb",
+            "name": "breadcrumb",
+            "type": "text",
+            "instructions": "Optional. The last breadcrumb, when it should differ from the title (e.g. a short page name above a longer heading). Leave empty to use the title."
         },
         {
             "key": "field_page_hero_heading",
@@ -25,6 +32,15 @@
             "rows": 5,
             "new_lines": "br",
             "instructions": "Line breaks are kept."
+        },
+        {
+            "key": "field_page_hero_hide_orb",
+            "label": "Hide orb",
+            "name": "hide_orb",
+            "type": "true_false",
+            "ui": 1,
+            "default_value": 0,
+            "instructions": "Hides the ring and orb: the text sits under the title and the dome moves down (as on Accounting Software). Leave Heading empty with this on."
         }
     ],
     "location": [
@@ -37,5 +53,5 @@
         ]
     ],
     "active": true,
-    "modified": 1795590365
+    "modified": 1798090000
 }

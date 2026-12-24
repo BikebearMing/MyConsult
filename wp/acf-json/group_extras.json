@@ -1,0 +1,61 @@
+{
+    "key": "group_extras",
+    "title": "Block: Extras",
+    "fields": [
+        {
+            "key": "field_extras_title",
+            "label": "Title",
+            "name": "title",
+            "type": "text"
+        },
+        {
+            "key": "field_extras_items",
+            "label": "Columns",
+            "name": "items",
+            "type": "repeater",
+            "layout": "block",
+            "button_label": "Add column",
+            "max": 4,
+            "sub_fields": [
+                {
+                    "key": "field_extras_items_icon",
+                    "label": "Icon",
+                    "name": "icon",
+                    "type": "image",
+                    "return_format": "array",
+                    "preview_size": "thumbnail",
+                    "library": "all",
+                    "instructions": "White icon on a transparent background (SVG or PNG), shown 32 px square."
+                },
+                {
+                    "key": "field_extras_items_title",
+                    "label": "Title",
+                    "name": "title",
+                    "type": "textarea",
+                    "rows": 2,
+                    "new_lines": "br",
+                    "instructions": "Line breaks are kept. Longer titles wrap onto two lines by themselves."
+                },
+                {
+                    "key": "field_extras_items_text",
+                    "label": "Text",
+                    "name": "text",
+                    "type": "textarea",
+                    "rows": 4,
+                    "new_lines": ""
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/extras"
+            }
+        ]
+    ],
+    "active": true,
+    "modified": 1798085000
+}

@@ -1,7 +1,8 @@
 # MyConsult website
 
 Marketing site for MyConsult, a Malaysian accounting consultancy. Live on WordPress at
-https://myconsult.bear-demo.com (staging/demo host). Pages: Home (live), About (live as page ID 44, slug `about`; prototype `about.html`).
+https://myconsult.bear-demo.com (staging/demo host). Pages: Home (live), About (live as page ID 44, slug `about`; prototype `about.html`),
+Accounting Software (prototype `accounting-software.html`: page-hero, systems, extras, faq; not yet created in WordPress).
 
 ## How the project is set up
 
@@ -12,7 +13,7 @@ There are two copies of the site, and the work flows one way:
    `wp/build.sh` zips `wp/` together with the prototype's `css/`, `js/` and `assets/` into `dist/myconsult.zip`.
 
 CSS and JS exist **only** in `css/` and `js/`; the theme has no copy of them. Section markup is the exception: it lives in two places,
-`index.html` / `about.html` and the theme's `render.php` files, so a markup change must be made in both.
+`index.html` / `about.html` / `accounting-software.html` and the theme's `render.php` files, so a markup change must be made in both.
 
 Content (text, images, links) does **not** live in the repo. It lives in the WordPress Home page's blocks and the
 "Site settings" options page, and the client edits it there.
@@ -20,7 +21,8 @@ Content (text, images, links) does **not** live in the repo. It lives in the Wor
 ## Repo map
 
 ```
-index.html, about.html     prototype pages; each <section> starts with a comment naming its ACF block and fields
+index.html, about.html, accounting-software.html
+                           prototype pages; each <section> starts with a comment naming its ACF block and fields
 css/style.css              all styles (desktop, vw-based, see Conventions)
 js/main.js                 Lenis smooth scroll, GSAP text/section reveals, logo marquee, card-image fade-ins
 js/arcs.js + js/orb.js     hero: three.js particles + 3D orb (ES modules), scroll-pinned hero
@@ -49,7 +51,9 @@ dist/myconsult.zip         last built theme (build output)
 | Block (`acf/...`) | Fields |
 |---|---|
 | `hero` | eyebrow, title, text, arc_left_label, arc_right_label (side cards are decorative, hard-coded) |
-| `page-hero` | title (also the last breadcrumb; falls back to the page title), heading, text (line breaks kept); ring and orb are decorative |
+| `page-hero` | title (falls back to the page title), breadcrumb (optional; the last breadcrumb, falls back to the title), heading, text (line breaks kept), hide_orb (no ring/orb, text right under the title, dome lower: `.page-hero--plain`); ring and orb are decorative |
+| `extras` | title, items, labelled "Columns" (repeater: icon (Media Library image, white, shown 32 px), title (line breaks kept), text); four to a row |
+| `systems` | chip, title, cards (repeater: title, rows (repeater: label, text (line breaks kept)), price_label, price (price line shows only when filled)) |
 | `what-we-do` | chip, title, cards (repeater: image_back, image_front (Media Library images; position and tilt come from the card's place in the row), title (line breaks kept), links (repeater: link), note (line breaks kept, optional)) |
 | `why-choose` | chip, title, text, list_chip, items, labelled "Columns" (repeater: title (line breaks kept), text) |
 | `leadership` | title, people (repeater: photo, name, role (line breaks kept), bio, linkedin, youtube; an icon shows only when its link is filled) |
