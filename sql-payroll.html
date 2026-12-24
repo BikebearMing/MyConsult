@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Payroll | Myconsult</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Site header (theme template part, not an ACF block)
+     logo: custom logo (assets/Myconsult-logo.svg); menu: wp_nav_menu('primary') (2nd level = dropdown; a 2nd-level item with children = a titled column);
+     button: ACF options page, header_cta (link) -->
+<header class="header">
+  <a class="header__logo" href="/"><img src="assets/Myconsult-logo.svg" alt="Myconsult" width="114" height="33"></a>
+  <nav class="header__nav" aria-label="Main">
+    <ul>
+      <li><a href="#" class="button_label" data-delay="0.3">About</a></li>
+      <li class="has-sub"><a href="#" class="button_label" data-delay="0.35" aria-haspopup="true">Accounting Software</a>
+        <div class="header__sub">
+          <ul>
+            <li><a href="#">AutoCount</a></li>
+            <li><a href="#">SQL Accounting</a></li>
+            <li><a href="#">Compare AutoCount vs SQL</a></li>
+          </ul>
+        </div>
+      </li>
+      <li><a href="#" class="button_label" data-delay="0.4">Payroll Software</a></li>
+      <li><a href="#" class="button_label" data-delay="0.45">Outsourced Accounting</a></li>
+      <li><a href="#" class="button_label" data-delay="0.5">E-Invoice</a></li>
+      <li class="has-sub"><a href="#" class="button_label" data-delay="0.55" aria-haspopup="true">Knowledge Hub</a>
+        <div class="header__sub">
+          <div class="header__sub-group">
+            <span class="header__sub-title">By product</span>
+            <ul>
+              <li><a href="#">AutoCount</a></li>
+              <li><a href="#">SQL Accounting</a></li>
+              <li><a href="#">SQL Payroll</a></li>
+            </ul>
+          </div>
+          <div class="header__sub-group">
+            <span class="header__sub-title">By topic</span>
+            <ul>
+              <li><a href="#">E-Invoice &amp; MyInvois</a></li>
+              <li><a href="#">Implementation &amp; Setup</a></li>
+              <li><a href="#">Outsourced Accounting &amp; Payroll, Compliance</a></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li><a href="#" class="button_label" data-delay="0.6">Case Studies</a></li>
+    </ul>
+  </nav>
+  <a class="btn header__btn" href="#"><span class="button_label" data-delay="0.65">Book a Free Consultation</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+</header>
+
+<!-- ACF block: page-hero, with "Hide orb" on and Glow: blue
+     fields: title (textarea, line breaks kept), breadcrumb (text, optional), breadcrumb_parent (link, optional: a middle breadcrumb; Payroll Software, # for now),
+             heading (textarea, empty here), text (textarea, line breaks kept; a blank line starts a new paragraph), hide_orb (true/false), glow (select: violet | blue) -->
+<section class="page-hero page-hero--plain page-hero--blue">
+  <nav class="h5 page-hero__crumbs" aria-label="Breadcrumb" data-delay="0"><a href="index.html">Home</a> / <a href="#">Payroll Software</a> / <span aria-current="page">SQL Payroll</span></nav>
+  <h1 class="h1 page-hero__title" data-delay="0.2">SQL Payroll, from an authorised dealer</h1>
+  <p class="body page-hero__text" data-delay="0.7">SQL Payroll is a Malaysian payroll system, developed by E Stream MSC, the makers of SQL Account. It<br>calculates salaries and statutory deductions and prepares the submissions every Malaysian employer<br>has to make each month. Myconsult has been an authorised SQL dealer since 2013.<br><br>It suits businesses that want to run payroll in-house, with the statutory calculations handled by the<br>software rather than a spreadsheet. It works on its own or alongside SQL Accounting.</p>
+</section>
+
+<!-- ACF block: extras, with one note (a single note sits centred under the card)
+     fields: title (text), items (repeater: icon (image; white on transparent, shown 32 px), title (line breaks kept), text (textarea)),
+             notes (repeater, optional, max 2: chip (text, optional), title (text, optional), text (textarea)), shown in two columns under the card, or centred if there is one -->
+<section class="extras">
+  <h2 class="h2">What SQL Payroll handles</h2>
+  <div class="extras__card">
+    <article class="extras__item">
+      <img class="extras__icon" src="assets/icons/payroll.svg" alt="" width="32" height="32">
+      <h3 class="h3">Monthly payroll</h3>
+      <p class="body">Salaries, allowances, overtime and deductions.</p>
+    </article>
+    <article class="extras__item">
+      <img class="extras__icon" src="assets/icons/support.svg" alt="" width="32" height="32">
+      <h3 class="h3">Statutory contributions</h3>
+      <p class="body">EPF, SOCSO, EIS and PCB, with the files needed for submission.</p>
+    </article>
+    <article class="extras__item">
+      <img class="extras__icon" src="assets/icons/payslips.svg" alt="" width="32" height="32">
+      <h3 class="h3">Payslips</h3>
+      <p class="body">For every employee.</p>
+    </article>
+    <article class="extras__item">
+      <img class="extras__icon" src="assets/icons/forms.svg" alt="" width="32" height="32">
+      <h3 class="h3">Year-end and statutory forms</h3>
+      <p class="body">Including EA, CP8D and CP39, kept up to date with LHDN requirements.</p>
+    </article>
+  </div>
+  <div class="notes">
+    <div class="note">
+      <h3 class="h3">SQL HRMS</h3>
+      <p class="body">extends payroll to your staff: e-leave, e-claims and e-payslips on their phones, so leave and claims flow into payroll instead of being rekeyed. It costs RM50 a month and covers the same number of staff as your payroll licence.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ACF block: systems, with two cards, one note that is only a button (centred under the cards) and Glow on
+     (violet and pink at the bottom; the systems block after it cuts its dome out of the glow)
+     fields: chip (text, empty here), title (text),
+             cards (repeater: title (text), rows (repeater: label (text, optional), text (textarea, line breaks kept)), price_label (text), price (text, empty here)),
+             notes (repeater, optional, max 2: chip (text), title (text), text (textarea), button (link)), two columns under the cards, or centred if there is one,
+             glow (true/false) -->
+<section class="systems systems--glow">
+  <h2 class="h2">Run it yourself, or let us run it</h2>
+  <div class="systems__grid">
+    <article class="system-card">
+      <h3 class="h3">SQL Payroll software</h3>
+      <dl class="system-card__rows">
+        <div><dt class="h5">Who does the work</dt><dd class="body">Your HR or admin team</dd></div>
+        <div><dt class="h5">Suits</dt><dd class="body">Businesses with someone in-house to process payroll</dd></div>
+        <div><dt class="h5">What you get</dt><dd class="body">Software, setup and training</dd></div>
+        <div><dt class="h5">Price</dt><dd class="body">Software price, plus setup</dd></div>
+      </dl>
+    </article>
+    <article class="system-card">
+      <h3 class="h3">Myconsult runs your payroll</h3>
+      <dl class="system-card__rows">
+        <div><dt class="h5">Who does the work</dt><dd class="body">Myconsult’s payroll team</dd></div>
+        <div><dt class="h5">Suits</dt><dd class="body">Businesses without payroll staff, or that want it off their desk</dd></div>
+        <div><dt class="h5">What you get</dt><dd class="body">Payslips and EPF, SOCSO, EIS and PCB submissions each month</dd></div>
+        <div><dt class="h5">Price</dt><dd class="body">From RM350 a month</dd></div>
+      </dl>
+    </article>
+  </div>
+  <div class="notes">
+    <div class="note">
+      <a class="btn" href="#"><span class="button_label">Outsourced Payroll</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ACF block: systems, with four cards (a price list on each), notes with chips and a box (dome top, cut out of the glow of the systems block above)
+     fields: chip (text), title (text),
+             cards (repeater: title (text), rows (repeater: label (text, optional), text), prices (repeater: price (text), label (text)), shown under a rule, label after the price),
+             notes (repeater, max 2: chip (text), title (text, empty here), text (textarea), button (link, empty here)),
+             box_title (textarea, line breaks kept), box_button (link): a one-row box under the notes -->
+<section class="systems">
+  <span class="chip">Software</span>
+  <i class="stem" aria-hidden="true"></i>
+  <h2 class="h2">Pricing and getting started</h2>
+  <div class="systems__grid">
+    <article class="system-card">
+      <h3 class="h3">SQL Payroll Cloud</h3>
+      <dl class="system-card__rows">
+        <div><dd class="body">Up to 20 staff</dd></div>
+      </dl>
+      <div class="system-card__prices">
+        <span class="h3">RM69</span><span class="h5">A month per company</span>
+      </div>
+    </article>
+    <article class="system-card">
+      <h3 class="h3">SQL Payroll Cloud</h3>
+      <dl class="system-card__rows">
+        <div><dd class="body">Up to 50 staff</dd></div>
+      </dl>
+      <div class="system-card__prices">
+        <span class="h3">RM79</span><span class="h5">A month per company</span>
+      </div>
+    </article>
+    <article class="system-card">
+      <h3 class="h3">SQL Payroll permanent licence</h3>
+      <dl class="system-card__rows">
+        <div><dd class="body">One-time for 1 company, or up to 3 companies (20 staff); no annual licence fee</dd></div>
+      </dl>
+      <div class="system-card__prices">
+        <span class="h3">RM1,299</span><span class="h5">For 1 company</span>
+        <span class="h3">RM1,799</span><span class="h5">Up to 3 companies</span>
+      </div>
+    </article>
+    <article class="system-card">
+      <h3 class="h3">SQL HRMS</h3>
+      <dl class="system-card__rows">
+        <div><dd class="body">E-leave, e-claim, e-payslip; same staff count as your payroll licence</dd></div>
+      </dl>
+      <div class="system-card__prices">
+        <span class="h3">RM50</span><span class="h5">A month</span>
+      </div>
+    </article>
+  </div>
+  <div class="notes">
+    <div class="note">
+      <span class="chip">One year of support and software updates</span>
+      <p class="body">Cloud plans and the permanent licence include one year of support and software updates. Myconsult sells SQL Payroll Cloud at SQL’s published prices.</p>
+    </div>
+    <div class="note">
+      <span class="chip">Payroll setup is RM800</span>
+      <p class="body">We enter your employee details, configure your EPF, SOCSO, EIS and PCB contribution settings, and give whoever runs payroll a half-day training session, so your first payroll run is right.</p>
+    </div>
+  </div>
+  <div class="faq__cta faq__cta--row systems__box" data-reveal>
+    <h2 class="h2">Already on SQL Payroll through another dealer?<br>We can take over your support with no switching fee.</h2>
+    <a class="btn" href="#"><span class="button_label">Support Plans</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+  </div>
+</section>
+
+<!-- ACF block: faq (as on the other pages), with no box under the questions
+     fields: title (textarea, line breaks kept), items (repeater: question (text), answer (textarea)); the first question is always open,
+             cta_title (textarea, empty here), cta_text (textarea), cta_button (link)
+     PLACEHOLDER answers: only "Does SQL Payroll calculate EPF, SOCSO, EIS and PCB?" is in the design; the others are written from this page -->
+<section class="faq">
+  <h2 class="h2">Frequently Asked<br>Questions.</h2>
+  <div class="faq__list">
+    <details class="faq__item" name="faq" data-reveal open>
+      <summary><span class="h4">How much does SQL Payroll cost in Malaysia?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">SQL Payroll Cloud costs RM69 a month per company for up to 20 staff, or RM79 for up to 50. The permanent licence is a one-time RM1,299 for 1 company, or RM1,799 for up to 3 companies (20 staff). Payroll setup is RM800.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">Does SQL Payroll calculate EPF, SOCSO, EIS and PCB?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Yes. SQL Payroll calculates EPF, SOCSO, EIS and PCB for each employee and prepares the files needed for submission.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">Can SQL Payroll be used without SQL Accounting?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Yes. SQL Payroll works on its own or alongside SQL Accounting.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">Can Myconsult run my payroll for me instead?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Yes. Our payroll team prepares your payslips and your EPF, SOCSO, EIS and PCB submissions each month, from RM350 a month.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">What is SQL HRMS?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">SQL HRMS extends payroll to your staff: e-leave, e-claims and e-payslips on their phones, so leave and claims flow into payroll instead of being rekeyed. It costs RM50 a month and covers the same number of staff as your payroll licence.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">Can Myconsult support SQL Payroll I bought from another dealer?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Yes. We can take over your support with no switching fee.</p>
+    </details>
+  </div>
+</section>
+
+<!-- Site footer (theme template part, not an ACF block)
+     ACF options page: cta_title (text), cta_button (link; opens the booking popup), phone (text), email (email),
+     contact_address (textarea), copyright (text); menus: wp_nav_menu('footer-solutions'), ('footer'), ('legal') -->
+<footer class="footer">
+  <div class="footer__brand" data-reveal>
+    <img class="footer__orb" src="assets/footer-orb.png" alt="" width="205" height="205">
+    <img class="footer__logo" src="assets/Myconsult-logo.svg" alt="Myconsult" width="114" height="33">
+  </div>
+
+  <div class="footer__main">
+    <div class="footer__card" data-reveal>
+      <div class="footer__cta">
+        <h2 class="h2">Book an Appointment</h2>
+        <a class="btn" href="#" data-booking><span class="button_label">Book a Free Consultation</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+      </div>
+      <div class="footer__contact">
+        <span class="chip">Contact details</span>
+        <p class="body"><a href="tel:+60376241906">03-7624 1906</a><br><a href="mailto:info@myconsult.com.my">info@myconsult.com.my</a></p>
+        <p class="body">D-12-3A, Menara Mitraland, Kota Damansara, 47810 Petaling Jaya, Selangor</p>
+      </div>
+    </div>
+
+    <div class="footer__links" data-reveal data-delay="0.15">
+      <span class="chip">Solutions</span>
+      <ul class="footer__solutions">
+        <li><a class="h3" href="#">Business Process Automation</a></li>
+        <li><a class="h3" href="#">Accounting &amp; Financial Solutions</a></li>
+        <li><a class="h3" href="#">Payroll &amp; HR Solutions</a></li>
+      </ul>
+      <ul class="footer__nav">
+        <li><a class="button_label" href="#">About</a></li>
+        <li><a class="button_label" href="#">Accounting Software</a></li>
+        <li><a class="button_label" href="#">Payroll Software</a></li>
+        <li><a class="button_label" href="#">Outsourced Accounting</a></li>
+        <li><a class="button_label" href="#">e-Invoice</a></li>
+        <li><a class="button_label" href="#">Knowledge Hub</a></li>
+        <li><a class="button_label" href="#">Case Studies</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__legal">
+    <p class="body">&copy; 2026 Myconsult Sdn Bhd.</p>
+    <a class="body" href="#">Privacy Policy</a>
+    <a class="body" href="#">Terms &amp; Conditions</a>
+  </div>
+
+  <dialog class="booking" data-script="https://asset-tidycal.b-cdn.net/js/embed.js" aria-label="Book an appointment" data-lenis-prevent>
+    <button class="booking__close" type="button" aria-label="Close"></button>
+    <div class="tidycal-embed" data-path="husna/30-minute-meeting"></div>
+  </dialog>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

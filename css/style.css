@@ -498,11 +498,11 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 .system-card { display: flex; flex-direction: column; padding: var(--space-m) var(--card-pad-x); border-radius: var(--card-radius); background: var(--card-bg); }
 .system-card__rows { margin: var(--space-s) 0 var(--space-m); }                           /* the rule at least 40 below */
 .system-card__rows > div + div { margin-top: 1.528vw; }                                   /* 22 between rows */
-.system-card :is(dt, .system-card__price .h5) { font-size: 0.625vw; line-height: 1.5; text-transform: uppercase; letter-spacing: 0.04em; } /* 9px mono labels */
+.system-card :is(dt, .system-card__price .h5, .system-card__prices .h5) { font-size: 0.625vw; line-height: 1.5; text-transform: uppercase; letter-spacing: 0.04em; } /* 9px mono labels */
 .system-card dd { margin: 0.417vw 0 0; color: var(--text-muted); }                        /* 6 below the label */
 .system-card__price { display: flex; align-items: center; gap: var(--space-s); margin-top: auto; padding-top: 0.694vw; }  /* 10 below the rule */
 .system-card__rows + .system-card__price { border-top: 1px dotted rgba(255, 255, 255, 0.35); } /* margin-top: auto keeps the price line at the bottom of shorter cards */
-.system-card__price .h3 { color: #939AA2; }                                              /* muted text on the card, opaque: the heading reveal drops alpha */
+.system-card :is(.system-card__price, .system-card__prices) .h3 { color: #939AA2; }                                              /* muted text on the card, opaque: the heading reveal drops alpha */
 .system-card dd:first-child { margin-top: 0; }                                            /* a row with no label */
 /* three or more cards (AutoCount pricing): the full width */
 .systems__grid:has(> :nth-child(3)) { grid-template-columns: repeat(3, 1fr); width: auto; margin-inline: var(--gutter); }
@@ -515,10 +515,23 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 .systems--wide .system-card__rows > div { margin-top: 1.528vw; }                         /* 22 between rows */
 .systems--wide .system-card__rows > div:nth-child(-n+2) { margin-top: var(--space-s); }   /* 20 under the title */
 .systems--wide .system-card__price { margin-top: var(--space-m); }
+/* price list (SQL Payroll): each price with its label after it, under the rule; labels line up when there are two */
+.system-card__prices { display: grid; grid-template-columns: max-content 1fr; align-items: center; gap: 0 var(--space-s); margin-top: auto; padding-top: 0.694vw; border-top: 1px dotted rgba(255, 255, 255, 0.35); }
+.systems__grid:has(> :nth-child(4)) { grid-template-columns: repeat(4, 1fr); }                /* four cards (SQL Payroll pricing) */
+.systems__grid:has(> :nth-child(4)) .system-card > .h3 { min-height: 5.556vw; }           /* four cards: titles two lines (80), so the texts line up */
+.systems__box { margin: var(--space-m) 5.694vw 0; text-align: left; }                     /* a one-row box under the notes, as the FAQ's, 82 from the sides */
+/* "Glow" (SQL Payroll): violet and pink at the bottom. A systems block straight after it overlaps by 8vw and cuts its dome out of
+   the glow (the method of .why), so the curve sits on one continuous gradient */
+.systems--glow { padding-bottom: calc(var(--space-section) + 8vw);
+  background: radial-gradient(ellipse 45% 60% at 0 100%, rgba(150, 64, 236, 0.9), rgba(150, 64, 236, 0) 100%),
+              radial-gradient(ellipse 45% 60% at 100% 100%, rgba(240, 108, 146, 0.85), rgba(240, 108, 146, 0) 100%); }
+.systems--glow + .systems { isolation: isolate; overflow: hidden; margin-top: -8vw; padding-top: 3.542vw; }   /* 51 from the dome top to the chip */
+.systems--glow + .systems::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 0; width: 363.472vw; aspect-ratio: 1;   /* the dome: r 2617, as .why */
+  translate: -50% 0; border-radius: 50%; background: var(--bg); }
 .systems__note { max-width: 44.444vw; margin: var(--space-s) auto 0; color: var(--text-muted); }   /* 640 wide, centred under the cards */
 
 /* ---------- extras: one card of four columns (icon, title, text), 20 from the sides ---------- */
-.extras { padding: 0 var(--gutter) var(--space-section); text-align: center; }
+.extras { position: relative; padding: 0 var(--gutter) var(--space-section); text-align: center; }  /* positioned, so it paints over the hero's glow layer (SQL Payroll: straight under a plain hero) */
 .extras__card { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: var(--space-m); border-radius: var(--card-radius); background: var(--card-bg); text-align: left; }
 .extras__item { position: relative; padding: var(--space-m) 1.389vw var(--space-m) var(--space-m); } /* copy 40 after the divider */
 .extras__item:first-child { padding-left: var(--card-pad-x); }
@@ -534,7 +547,11 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 .note + .note::before { content: ""; position: absolute; left: -3.333vw; top: 0; bottom: 0; border-left: 1px dotted rgba(255, 255, 255, 0.35); } /* in the middle of the gap */
 .note .chip { padding: 0.417vw 0.59vw; }                                                  /* 9px, chip 22 tall */
 .note .body { margin-top: var(--space-s); color: var(--text-muted); }
-.note .h4 + .body { margin-top: var(--space-xs); }
+.note :is(.h3, .h4) + .body { margin-top: var(--space-xs); }
+.note > .btn:first-child { margin-top: 0; }                                               /* a note that is only a button (SQL Payroll) */
+/* a single note (SQL Payroll): centred under the card, up to 930 wide */
+.notes:has(> .note:only-child) { grid-template-columns: minmax(0, 64.583vw); }
+.note:only-child { align-items: center; text-align: center; }
 .note .btn { margin-top: var(--space-btn); }
 
 /* ---------- arrow link: label + pink pill with the dot arrow; the whole thing is the link ---------- */

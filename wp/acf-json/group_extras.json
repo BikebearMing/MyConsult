@@ -54,13 +54,20 @@
             "layout": "table",
             "button_label": "Add note",
             "max": 2,
-            "instructions": "Optional. Shown in two columns under the card.",
+            "instructions": "Optional. Shown in two columns under the card; a single note sits centred.",
             "sub_fields": [
                 {
                     "key": "field_extras_notes_chip",
                     "label": "Chip",
                     "name": "chip",
                     "type": "text"
+                },
+                {
+                    "key": "field_extras_notes_title",
+                    "label": "Title",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "Optional."
                 },
                 {
                     "key": "field_extras_notes_text",
@@ -83,5 +90,5 @@
         ]
     ],
     "active": true,
-    "modified": 1798100000
+    "modified": 1798500000
 }
