@@ -89,6 +89,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.factors'), function (se
   // Scroll-triggered, plays once. Applies to every Instrument Serif heading automatically.
   // data-delay="seconds" on any revealed element offsets it, for sequencing (see the hero).
   gsap.utils.toArray('h1, h2, h3, .h1, .h2, .h3').forEach(function (el) {
+    if (el.closest('.gform_wrapper')) return;   // the form's error summary heading, re-rendered by Gravity Forms
     var d = +el.dataset.delay || 0;
     SplitText.create(el, {
       type: 'words,chars', // words keep chars from wrapping mid-word
@@ -124,6 +125,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.factors'), function (se
     gsap.utils.toArray('h5, .h5, .body, .button_label').forEach(function (el) {
       // services body text is not animated, just shown (its slides carry a lot of text)
       if (el.matches('.services .body')) return gsap.set(el, { visibility: 'visible' });
+      if (el.closest('.gform_wrapper')) return;   // the form's text is shown as is: Gravity Forms re-renders it after each submit (css/style.css)
       var split = SplitText.create(el, { type: 'words,chars', mask: 'chars', charsClass: 'char' });
       gsap.set(el, { visibility: 'visible' });
 

@@ -1,0 +1,53 @@
+{
+    "key": "group_contact",
+    "title": "Block: Contact (details and form)",
+    "fields": [
+        {
+            "key": "field_contact_title",
+            "label": "Title",
+            "name": "title",
+            "type": "text"
+        },
+        {
+            "key": "field_contact_hours_label",
+            "label": "Opening hours label",
+            "name": "hours_label",
+            "type": "text",
+            "default_value": "Opening hours"
+        },
+        {
+            "key": "field_contact_hours",
+            "label": "Opening hours",
+            "name": "hours",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "",
+            "instructions": "Line breaks are kept."
+        },
+        {
+            "key": "field_contact_form_title",
+            "label": "Form title",
+            "name": "form_title",
+            "type": "text"
+        },
+        {
+            "key": "field_contact_form",
+            "label": "Gravity Form ID",
+            "name": "form",
+            "type": "number",
+            "min": 1,
+            "instructions": "The ID of the form in Forms (Gravity Forms). The address, email and phone come from Site settings."
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/contact"
+            }
+        ]
+    ],
+    "active": true,
+    "modified": 1799300000
+}

@@ -44,6 +44,7 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 /* ---------- text reveal (JS splits these; hidden until split so there is no flash) ---------- */
 .js :is(h1, h2, h3, h5, .h1, .h2, .h3, .h5, .body, .button_label) { visibility: hidden; }
 .js :is(h5, .h5, .body, .button_label) .char { transform-origin: 50% 120%; }
+.js .gform_wrapper :is(h2, h3, h5, .body, .button_label) { visibility: visible; }   /* not revealed: Gravity Forms replaces its markup after a submit, which would leave it hidden */
 /* while revealing, each character carries its own slice of the gradient (JS sets size/position),
    then JS crossfades it to the plain text colour and removes the gradient */
 .js :is(h1, h2, h3, .h1, .h2, .h3) .char {
@@ -803,3 +804,95 @@ section:has(+ :is(.cards-section--glow, .steps-section--glow)) { padding-bottom:
 .step__num { font: 400 0.694vw/1 var(--font-mono); color: var(--text-muted); }              /* 10px */
 .step .chip { padding: 0.417vw 0.59vw; }                                                   /* as the notes' chips */
 .step .body { margin-top: var(--space-s); color: var(--text-muted); }
+
+/* ---------- contact: details and opening hours | the form (Gravity Forms) ---------- */
+.screen-reader-text { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* WordPress' own class */
+.contact { position: relative; display: grid; grid-template-columns: 24.306vw 51.458vw; justify-content: space-between; align-items: start;   /* details 350 | form 741 */
+  padding: 10.764vw var(--sidepadding-l) 0; }                                              /* 155 to the breadcrumb, as .page-hero */
+.contact__title { margin-top: var(--space-xs); white-space: nowrap; }                           /* one line, past the details column */
+.contact__details { margin: var(--space-m) 0 0; }
+.contact__details > div + div { margin-top: var(--space-s); }
+.contact__details dt { font-size: 0.625vw; line-height: 1.5; text-transform: uppercase; letter-spacing: 0.04em; }   /* 9px mono labels, as the system cards' */
+.contact__details dd { margin: var(--space-xs) 0 0; color: var(--text-muted); }
+.contact__details a { text-decoration: none; transition: color 0.3s; }
+.contact__details a:is(:hover, :focus-visible) { color: var(--pink); }
+.contact__hours { padding-top: var(--space-m); border-top: 1px dotted rgba(255, 255, 255, 0.35); }
+.contact__form { padding-top: 3.472vw; }                                                   /* the form's title 50 lower than the breadcrumb */
+.contact__form > .h3 { margin-bottom: var(--space-m); }
+/* the form: Gravity Forms' markup, with its own CSS off (gform_disable_css, functions.php). Fields two to a row,
+   the message full width; the consent and marketing checkboxes are pills side by side; errors and the thank-you in the design's terms */
+.gform_wrapper :is(.gform_validation_container, .gfield_visibility_hidden, .gform_hidden) { display: none !important; }   /* honeypot, hidden fields */
+.gform_wrapper :is(.hidden_label .gfield_label, .gfield_required) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.gform_fields { display: flex; flex-wrap: wrap; gap: var(--space-s); }
+.gform_wrapper .gfield { flex: 0 0 calc(50% - var(--space-s) / 2); min-width: 0; margin: 0; padding: 0; border: 0; }
+.gform_wrapper .gfield--width-full { flex-basis: 100%; }
+.gform_wrapper :is(input:not([type="checkbox"]), select, textarea) { width: 100%; padding: 0.833vw 1.111vw; border: 0; border-radius: 0.417vw; background: rgba(255, 255, 255, 0.06);
+  color: #fff; font: 400 0.764vw/1.4 var(--font-mono); letter-spacing: 0.04em; }           /* 11px mono, as the search box */
+.gform_wrapper :is(input, textarea)::placeholder { color: rgba(255, 255, 255, 0.6); }
+.gform_wrapper :is(input, select, textarea):focus-visible { outline: 1px solid var(--pink); }
+.gform_wrapper select { appearance: none; padding-right: 2.778vw; cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 1.111vw center / 0.833vw auto no-repeat, rgba(255, 255, 255, 0.06); }
+.gform_wrapper select:has(option.gf_placeholder:checked) { color: rgba(255, 255, 255, 0.6); }   /* the placeholder option */
+.gform_wrapper option { background: #121E2C; color: #fff; }
+.gform_wrapper textarea { display: block; height: 9.861vw; resize: vertical; }            /* 142 */
+/* consent and marketing: a pill of a switch, the field's name (bold) and the choice's text. The legend floats, so it lays out as a flex item */
+.gform_wrapper .gfield--type-choice { flex: none; display: flex; align-items: center; gap: 0.694vw; padding: 0.417vw 0.833vw 0.417vw 0.556vw; border-radius: 99px;
+  background: rgba(255, 255, 255, 0.06); font: 400 0.625vw/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }   /* 9px, as the design: both fit on one row */
+.gform_wrapper .gfield--type-choice legend { float: left; order: 1; padding: 0; color: #fff; font-weight: 700; }
+.gform_wrapper .gfield--type-choice :is(.ginput_container, .gfield_checkbox, .gchoice) { display: contents; }
+.gform_wrapper .gfield--type-choice label { order: 2; cursor: pointer; }
+.gform_wrapper .gfield--type-choice a { color: #fff; transition: color 0.3s; }
+.gform_wrapper .gfield--type-choice a:is(:hover, :focus-visible) { color: var(--pink); }
+.gform_wrapper input[type="checkbox"] { flex: none; order: -1; position: relative; width: 1.667vw; height: 0.972vw; margin: 0; border-radius: 99px; background: rgba(255, 255, 255, 0.18); appearance: none; cursor: pointer; transition: background-color 0.3s; }   /* 24 x 14 */
+.gform_wrapper input[type="checkbox"]::before { content: ""; position: absolute; top: 0.139vw; left: 0.139vw; width: 0.694vw; aspect-ratio: 1; border-radius: 50%; background: #fff; transition: translate 0.3s; }   /* 10 knob */
+.gform_wrapper input[type="checkbox"]:checked { background: var(--pink); }
+.gform_wrapper input[type="checkbox"]:checked::before { translate: 0.694vw 0; }
+.gform_wrapper input[type="checkbox"]:focus-visible { outline: 1px solid var(--pink); outline-offset: 2px; }
+.gform_wrapper .gform_footer { margin-top: var(--space-m); }                                 /* 40 below the checkboxes */
+/* errors: the field outlined pink, its message under it; the summary above the fields */
+.gform_wrapper .gfield_error :is(input, select, textarea) { outline: 1px solid var(--pink); }
+.gform_wrapper .gfield_error.gfield--type-choice { outline: 1px solid var(--pink); }
+.gform_wrapper .validation_message { margin-top: var(--space-xs); color: var(--pink); font: 400 0.694vw/1.4 var(--font-mono); letter-spacing: 0.04em; }   /* 10px */
+.gform_wrapper .gfield--type-choice .validation_message { order: 3; margin: 0; }
+.gform_wrapper .gform_validation_errors { margin-bottom: var(--space-s); }
+.gform_wrapper .gform_validation_errors :is(h2, .gform_submission_error) { color: var(--pink); font: 500 0.972vw/1.42 var(--font-sans); }   /* as .body */
+.gform_wrapper .gform-icon { display: none; }
+.gform_confirmation_message { padding: var(--space-m) var(--card-pad-x); border-radius: var(--card-radius); background: var(--card-bg); font: 500 0.972vw/1.42 var(--font-sans); }
+.gform_wrapper .gform-loader, .gform_wrapper .gform_ajax_spinner { display: none; }
+
+/* ---------- map: a title with a button beside it, then the embedded Google map ---------- */
+.map-section { position: relative; padding: var(--space-section) var(--sidepadding-l) var(--space-section); }
+.map-section__head { display: flex; align-items: center; gap: var(--space-m); }
+.map-section__map { position: relative; height: 32.986vw; margin-top: var(--space-m); border-radius: var(--card-radius); overflow: hidden; background: var(--card-bg); }   /* 475 */
+.map-section__map iframe { display: block; width: 100%; height: 100%; border: 0; }
+/* the photo (Google's place panel) over the map's right side, 20 in from the edges, linked to Google Maps */
+.map-section__card { position: absolute; top: var(--space-s); right: var(--space-s); width: 20.972vw; border-radius: 0.556vw; overflow: hidden; box-shadow: 0 0.556vw 2.222vw rgba(0, 0, 0, 0.35); }   /* 302, its own size */
+.map-section__card img { display: block; width: 100%; height: auto; }
+/* "Glow": violet and pink at the bottom (as .systems--glow). The channels block after it overlaps by 8vw and cuts its dome out of the glow */
+.map-section--glow { padding-bottom: calc(4.861vw + 8vw);                                  /* the dome 70 under the map, the chip 51 below that */
+  background: radial-gradient(ellipse 45% 60% at 0 100%, rgba(150, 64, 236, 0.9), rgba(150, 64, 236, 0) 100%),
+              radial-gradient(ellipse 45% 60% at 100% 100%, rgba(240, 108, 146, 0.85), rgba(240, 108, 146, 0) 100%); }
+
+/* ---------- channels: one wide card (a lead and its button | two numbers), then three cards (title, button) ---------- */
+.channels { position: relative; padding: 0 var(--sidepadding-l) var(--space-section); text-align: center; }
+.map-section--glow + .channels { isolation: isolate; overflow: hidden; margin-top: -8vw; padding-top: 3.542vw; }   /* 51 from the dome top to the chip */
+.map-section--glow + .channels::before, .channels--glow + .faq::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 0; width: 363.472vw; aspect-ratio: 1;   /* the dome: r 2617, as .why */
+  translate: -50% 0; border-radius: 50%; background: var(--bg); }
+.channels__main { display: grid; grid-template-columns: 1fr 1fr; margin-top: var(--space-m); border-radius: var(--card-radius); background: var(--card-bg); text-align: left; }
+.channels__lead { padding: var(--space-m) var(--card-pad-x); }
+.channels__lead .btn { margin-top: var(--space-btn); }
+.channels__contacts { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: var(--space-m) var(--card-pad-x) var(--space-m) var(--space-m); }
+.channels__contacts::before { content: ""; position: absolute; left: 0; top: var(--space-m); bottom: var(--space-m); border-left: 1px dotted rgba(255, 255, 255, 0.35); }
+.channels__contact .body { color: var(--text-muted); }
+.channels__contact .h3 { display: inline-block; margin-top: var(--space-xs); text-decoration: none; transition: color 0.3s; }
+.channels__contact .h3:is(:hover, :focus-visible) { color: var(--pink); }
+.channels__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-s); margin-top: var(--space-s); }
+.channels__card { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: var(--space-m) var(--card-pad-x); border-radius: var(--card-radius); background: var(--card-bg); }
+.channels__card .btn { margin-top: var(--space-s); }
+/* "Glow": blue at the bottom; a FAQ straight after it overlaps by 8vw and curves its dome over the glow */
+.channels--glow { padding-bottom: 20vw; }
+/* on a layer over the section's own dome (its ::before), which would cover a background */
+.channels--glow::after { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(4, 90, 147, 0) calc(100% - 20vw), rgba(4, 90, 147, 0.8) calc(100% - 8vw), #045A93); }
+.channels--glow:not(.map-section--glow + .channels) { isolation: isolate; }                 /* without the dome, still a layer of its own */
+.channels--glow + .faq { position: relative; isolation: isolate; overflow: hidden; margin-top: -8vw; padding-top: var(--space-section); }

@@ -98,6 +98,15 @@ function mc_paras($text) {
   return $out;
 }
 
+// ---------- Gravity Forms (the contact block's form) ----------
+// Its own CSS is off: css/style.css draws the form as the design (.gform_wrapper rules). The submit button becomes the site's .btn with its arrow.
+add_filter('gform_disable_css', '__return_true');
+add_filter('gform_disable_form_theme_css', '__return_true');
+add_filter('gform_submit_button', function ($button) {
+  $button = preg_replace('/class=([\'"])gform_button button\1/', 'class=$1gform_button btn$1', $button);
+  return preg_replace('~>([^<]*)</button>~', '><span class="button_label">$1</span>' . mc_arrow() . '</button>', $button, 1);
+});
+
 // ---------- guide search ----------
 // Guides are Posts for now, so the site search (the search box in a cards block, and search.php) looks at Posts only.
 add_action('pre_get_posts', function ($q) {

@@ -11,7 +11,8 @@ SQL Payroll (live as page ID 126, top level for now; prototype `sql-payroll.html
 Outsourced Accounting (live as page ID 132, top level; prototype `outsourced-accounting.html`; most FAQ answers are placeholder),
 e-Invoice (live as page ID 134, top level; prototype `e-invoice.html`; dates read off a blurry mock, check them),
 Knowledge Hub (live as page ID 136, top level; prototype `knowledge-hub.html`; category cards link to `#`; its search box searches guides = Posts, see Guide search),
-Implementation (live as page ID 142, top level; prototype `implementation.html`; the timeline steps 4 to 6, the unseen factor cards and most FAQ answers are placeholder; the Complex price is read off a blurry mock).
+Implementation (live as page ID 142, top level; prototype `implementation.html`; the timeline steps 4 to 6, the unseen factor cards and most FAQ answers are placeholder; the Complex price is read off a blurry mock),
+Contact (live as page ID 146, top level; prototype `contact.html`; the form is Gravity Forms form ID 1, "Contact: Book a free consultation", emailing info@myconsult.com.my; FAQ answers 1 and 3 are placeholder; the marketing checkbox is only recorded until a mailing-list add-on is chosen).
 
 ## How the project is set up
 
@@ -30,7 +31,7 @@ Content (text, images, links) does **not** live in the repo. It lives in the Wor
 ## Repo map
 
 ```
-index.html, about.html, accounting-software.html, autocount.html, sql-accounting.html, autocount-vs-sql.html, support.html, sql-payroll.html, outsourced-accounting.html, e-invoice.html, knowledge-hub.html, implementation.html, search.html (search results, sample data)
+index.html, about.html, accounting-software.html, autocount.html, sql-accounting.html, autocount-vs-sql.html, support.html, sql-payroll.html, outsourced-accounting.html, e-invoice.html, knowledge-hub.html, implementation.html, contact.html, search.html (search results, sample data)
                            prototype pages; each <section> starts with a comment naming its ACF block and fields
 css/style.css              all styles (desktop, vw-based, see Conventions)
 js/main.js                 Lenis smooth scroll, GSAP text/section reveals, logo marquee, card-image fade-ins
@@ -78,6 +79,9 @@ dist/myconsult.zip         last built theme (build output)
 | `phases` | chip, title, text, phases, labelled "Cards" (repeater: chip, title (line breaks kept), label, value), note. Slider: three show at a time, the arrows step one card along (`js/main.js`) |
 | `steps` | title, steps (repeater: label (chip; the number 01, 02… is added), text), three to a row with dotted lines between columns and rows; glow (the notes block's blue glow: `.steps-section--glow`) |
 | `text` | chip (optional), title, text (blank line = new paragraph), link (optional, added to the end of the text), centred |
+| `contact` | title (falls back to the page title), hours_label, hours (line breaks kept), form_title, form (Gravity Forms form ID; rendered with `gravity_form()`). Address, email and phone come from Site settings. Breadcrumb Home / page title. The prototype holds a copy of the form's Gravity Forms markup, so one set of `.gform_wrapper` rules styles both |
+| `map` | title, button (link), embed (Google Maps "Embed a map" HTML or its src; only google.* hosts are used), photo (optional image over the map's right side, 302 wide, linked to the button), glow (violet and pink at the bottom: `.map-section--glow`; a channels block after it gets a dome) |
+| `channels` | chip, title, lead (line breaks kept), lead_button, contacts, labelled "Numbers" (repeater, max 2: label, value, url (tel:, https://wa.me/…)), cards (repeater: title (line breaks kept), button), glow (blue at the bottom, on `::after` over its own dome; a faq straight after it gets a dome: `.channels--glow + .faq`) |
 | `timeline` | chip (optional), title, steps (repeater: title, text). Steps on pink dots along a dotted line; three show at a time, the arrows step one along (`js/main.js`, with the phases slider) |
 | `cards` | chip (optional), title, cards (repeater: chip, title (line breaks kept), text (blank line = new paragraph), button, link (the whole card is a link; no button then)), three to a row (four cards: four), each card a subgrid so chips, titles, texts and buttons line up; note (optional centred line under the cards); search_title, search_placeholder (optional search box, WordPress search); glow (the notes block's blue glow: `.cards-section--glow`) |
 | `faq` | title (line breaks kept), items (repeater: question, answer; the first is always open), optional box under the questions: cta_title (line breaks kept), cta_text, cta_button (with no cta_text the box is one row: `.faq__cta--row`) |
@@ -91,6 +95,11 @@ dist/myconsult.zip         last built theme (build output)
 - Logos: upload **white logos on transparent background, exported at 3x**. Each displays at a third of its pixel height.
 
 ## Conventions
+
+- **Gravity Forms:** its own CSS is off (`gform_disable_css`, `gform_disable_form_theme_css` in functions.php) and `css/style.css` styles its markup
+  (`.gform_wrapper`): placeholders only (labels hidden: field label visibility "hidden"), half-width fields two to a row, consent and
+  checkbox fields as switch pills. The submit button is turned into `.btn` with the arrow (`gform_submit_button`). The text reveals skip everything inside `.gform_wrapper`: Gravity Forms replaces its markup after an AJAX submit, which would leave revealed text hidden. Its REST API is off;
+  forms were created with Forms > Import/Export. After changing a form's fields, copy its markup from the form preview into the prototype.
 
 - **Guide search:** guides are standard Posts for now (categories = products: AutoCount, SQL Accounting, SQL Payroll...).
   The site search looks at Posts only (`pre_get_posts` in functions.php, nine to a page) and renders `search.php`. A cards block

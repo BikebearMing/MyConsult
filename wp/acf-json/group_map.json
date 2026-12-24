@@ -1,0 +1,58 @@
+{
+    "key": "group_map",
+    "title": "Block: Map",
+    "fields": [
+        {
+            "key": "field_map_title",
+            "label": "Title",
+            "name": "title",
+            "type": "text"
+        },
+        {
+            "key": "field_map_button",
+            "label": "Button",
+            "name": "button",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "The place on Google Maps."
+        },
+        {
+            "key": "field_map_embed",
+            "label": "Map embed",
+            "name": "embed",
+            "type": "textarea",
+            "rows": 3,
+            "new_lines": "",
+            "instructions": "In Google Maps: Share > Embed a map > Copy HTML, and paste it here (or only its src address)."
+        },
+        {
+            "key": "field_map_photo",
+            "label": "Photo",
+            "name": "photo",
+            "type": "image",
+            "return_format": "array",
+            "preview_size": "medium",
+            "library": "all",
+            "instructions": "Optional. Laid over the map's right side, shown 302 px wide (design), linked to the button's address. Ex. a screenshot of the Google place panel, at 2x or 3x for sharp screens."
+        },
+        {
+            "key": "field_map_glow",
+            "label": "Glow",
+            "name": "glow",
+            "type": "true_false",
+            "ui": 1,
+            "instructions": "Violet and pink at the bottom; follow it with a Channels block, whose dome curves over it."
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/map"
+            }
+        ]
+    ],
+    "active": true,
+    "modified": 1799300100
+}

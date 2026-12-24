@@ -1,0 +1,110 @@
+{
+    "key": "group_channels",
+    "title": "Block: Channels",
+    "fields": [
+        {
+            "key": "field_channels_chip",
+            "label": "Chip",
+            "name": "chip",
+            "type": "text"
+        },
+        {
+            "key": "field_channels_title",
+            "label": "Title",
+            "name": "title",
+            "type": "text"
+        },
+        {
+            "key": "field_channels_lead",
+            "label": "Lead",
+            "name": "lead",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "br",
+            "instructions": "The wide card's title. Line breaks are kept."
+        },
+        {
+            "key": "field_channels_lead_button",
+            "label": "Lead button",
+            "name": "lead_button",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "A link to #book opens the booking popup."
+        },
+        {
+            "key": "field_channels_contacts",
+            "label": "Numbers",
+            "name": "contacts",
+            "type": "repeater",
+            "layout": "table",
+            "max": 2,
+            "button_label": "Add number",
+            "sub_fields": [
+                {
+                    "key": "field_channels_contacts_label",
+                    "label": "Label",
+                    "name": "label",
+                    "type": "text"
+                },
+                {
+                    "key": "field_channels_contacts_value",
+                    "label": "Number",
+                    "name": "value",
+                    "type": "text"
+                },
+                {
+                    "key": "field_channels_contacts_url",
+                    "label": "Link",
+                    "name": "url",
+                    "type": "text",
+                    "instructions": "tel:+60376241906, or https://wa.me/60103916319"
+                }
+            ]
+        },
+        {
+            "key": "field_channels_cards",
+            "label": "Cards",
+            "name": "cards",
+            "type": "repeater",
+            "layout": "block",
+            "button_label": "Add card",
+            "sub_fields": [
+                {
+                    "key": "field_channels_cards_title",
+                    "label": "Title",
+                    "name": "title",
+                    "type": "textarea",
+                    "rows": 2,
+                    "new_lines": "br",
+                    "instructions": "Line breaks are kept."
+                },
+                {
+                    "key": "field_channels_cards_button",
+                    "label": "Button",
+                    "name": "button",
+                    "type": "link",
+                    "return_format": "array"
+                }
+            ]
+        },
+        {
+            "key": "field_channels_glow",
+            "label": "Glow",
+            "name": "glow",
+            "type": "true_false",
+            "ui": 1,
+            "instructions": "Blue at the bottom; a FAQ block straight after it curves its dome over it."
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/channels"
+            }
+        ]
+    ],
+    "active": true,
+    "modified": 1799300000
+}
