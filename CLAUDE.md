@@ -15,7 +15,7 @@ Implementation (live as page ID 142, top level; prototype `implementation.html`;
 Contact (live as page ID 146, top level; prototype `contact.html`; the form is Gravity Forms form ID 1, "Contact: Book a free consultation", emailing info@myconsult.com.my; FAQ answers 1 and 3 are placeholder; the marketing checkbox is only recorded until a mailing-list add-on is chosen),
 Myconsult HealthCheck (live as page ID 150, top level, slug `myconsult-healthcheck`; prototype `healthcheck.html`; the Privacy Notice link is `#`; FAQ answers other than "Who can get" are placeholder),
 Request My Free HealthCheck (live as page ID 151, child of HealthCheck; prototype `healthcheck-request.html`; Gravity Forms form ID 2, "HealthCheck: Request my free HealthCheck": up to 5 PDF/Excel files of 10 MB, attached to the email to info@myconsult.com.my),
-Careers (live as page ID 156, top level, slug `careers`; prototype `careers.html`; Gravity Forms form ID 3, "Careers: Application form": one CV file (pdf/doc/docx, 10 MB), attached to the email to dax@myconsult.com.my; role links go to the form (`#apply`); value cards 5 to 7, the benefits intro line and most FAQ answers are placeholder).
+Careers (live as page ID 156, top level, slug `careers`; prototype `careers.html`; Gravity Forms form ID 4, "Careers: Application form" (form 3 is its first version, without the Privacy notice checkbox: trash it): one CV file (pdf/doc/docx, 10 MB), attached to the email to dax@myconsult.com.my; role links go to the form (`#apply`); the Privacy notice link (`#`) is in the label of form 4 field 11, edit it in Forms; value cards 5 to 7, the benefits intro line and most FAQ answers are placeholder).
 
 ## How the project is set up
 

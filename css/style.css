@@ -995,8 +995,8 @@ section:has(+ :is(.cards-section--glow, .steps-section--glow, .roles--glow)) { p
 /* form section, "Title at the side" (application form): the title left, the form right, in the FAQ's columns */
 .form-section--side { padding: 0 var(--sidepadding-l) var(--space-section); }
 .form-section--side .form-section__inner { display: grid; grid-template-columns: minmax(22.153vw, max-content) 56.944vw; column-gap: 7.083vw; align-items: start; width: auto; }
-.form-section__note { margin-top: var(--space-m); color: var(--text-muted); font: 400 0.694vw/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; }   /* 10px */
-.form-section__note a { color: #fff; text-decoration: none; transition: color 0.3s; }
+.form-section__note { margin-top: var(--space-s); color: rgba(255, 255, 255, 0.8); font: 400 0.764vw/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; }   /* 11px */
+.form-section__note a { color: inherit; text-decoration: none; transition: color 0.3s; }
 .form-section__note a:is(:hover, :focus-visible) { color: var(--pink); }
 
 /* Gravity Forms: quarter and three-quarter fields (languages | others), 20 apart */
@@ -1007,6 +1007,23 @@ section:has(+ :is(.cards-section--glow, .steps-section--glow, .roles--glow)) { p
 .gform_wrapper .gfield--type-checkbox:has(.gchoice + .gchoice) legend { order: -2; }   /* still floated: a flex item, first */
 .gform_wrapper .gfield--type-checkbox:has(.gchoice + .gchoice) .gfield_checkbox { display: flex; gap: 2.083vw; }
 .gform_wrapper .gfield--type-checkbox:has(.gchoice + .gchoice) .gchoice { display: flex; align-items: center; gap: 0.694vw; }
-/* a full-width consent (application form): its long label wraps inside the pill, which squares off */
-.gform_wrapper .gfield--type-choice.gfield--width-full { flex: 0 1 auto; border-radius: 0.417vw; }
-.gform_wrapper .gfield--type-choice.gfield--width-full label { line-height: 1.5; }
+/* full-width consents (application form): a square box beside the consent text, in a pill of its own that squares off over
+   two lines. "gfield--pill" (the field's CSS class in Gravity Forms): a one-line round pill, "Consent" in white, the Privacy notice link muted */
+.gform_wrapper .gfield--type-consent.gfield--width-full { flex: 0 0 100%; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 0.694vw;   /* 10 */
+  padding: 0; border-radius: 0; background: none; font-size: 0.764vw; }                                                   /* 11px */
+.gform_wrapper .gfield--type-consent.gfield--width-full input[type="checkbox"] { grid-column: 1; grid-row: 1; }
+.gform_wrapper .gfield--type-consent.gfield--width-full label { grid-column: 2; grid-row: 1; justify-self: start; padding: 0.417vw 0.694vw; border-radius: 0.417vw; background: rgba(255, 255, 255, 0.08);
+  color: #fff; font-weight: 700; line-height: 1.5; }
+.gform_wrapper .gfield--type-consent.gfield--width-full .validation_message { grid-column: 2; margin-top: var(--space-xs); }
+.gform_wrapper .gfield--type-consent.gfield--pill label { border-radius: 99px; color: var(--text-muted); font-weight: 400; }
+.gform_wrapper .gfield--pill strong { color: #fff; font-weight: 700; }
+.gform_wrapper .gfield--pill a { color: inherit; text-decoration: none; }
+.gform_wrapper .gfield--pill a:is(:hover, :focus-visible) { color: var(--pink); }
+.gform_wrapper .gfield--pill + .gfield--type-consent { margin-top: calc(var(--space-s) / -2); }                          /* 10 under the pill: the two read as one consent */
+.gform_wrapper:has(.gfield--type-consent.gfield--width-full) .gform_footer { margin-top: var(--space-s); }               /* 20 below the consent */
+/* square boxes in place of switches (application form: languages and consent) */
+.gform_wrapper :is(.gfield--type-consent.gfield--width-full, .gfield--type-checkbox:has(.gchoice + .gchoice)) input[type="checkbox"] { width: 1.806vw; height: 1.806vw; border-radius: 0.417vw;   /* 26 */
+  background: rgba(255, 255, 255, 0.06) center / 0.972vw auto no-repeat; }
+.gform_wrapper :is(.gfield--type-consent.gfield--width-full, .gfield--type-checkbox:has(.gchoice + .gchoice)) input[type="checkbox"]::before { content: none; }
+.gform_wrapper :is(.gfield--type-consent.gfield--width-full, .gfield--type-checkbox:has(.gchoice + .gchoice)) input[type="checkbox"]:checked {
+  background-color: var(--pink); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath d='M1 5l4 4 8-8' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
