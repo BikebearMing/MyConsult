@@ -602,6 +602,15 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 .why__card:has(> :nth-child(4)) .why__item .h3 { min-height: 5.556vw; }
 /* "Rule" (Outsourced Accounting pricing): a dotted line between each column's title and text, 40 under the titles */
 .why--rule .why__item .body { margin-top: var(--space-m); padding-top: var(--space-s); border-top: 1px dotted rgba(255, 255, 255, 0.35); }
+/* with Rule each column is a subgrid of the card (chip, title, text), so the rules line up under the tallest title */
+.why--rule .why__item { display: grid; grid-template-rows: subgrid; grid-row: span 3; align-content: start; }
+.why__item > .chip { justify-self: start; padding: 0.417vw 0.59vw; }                     /* a column's own chip (e-Invoice pricing), as the notes' */
+.why__item > .chip + .h3 { margin-top: var(--space-s); }
+/* "Flat" (e-Invoice): no dome or overlap, for a why-choose under a section without a glow; titles two lines, texts 40 below */
+.why--flat { margin-top: 0; padding-top: 0; overflow: visible; }
+.why--flat::before { content: none; }
+.why--flat .why__item .h3 { min-height: 5.556vw; }
+.why--flat .why__item .body { margin-top: var(--space-m); }
 .why__item { position: relative; padding: var(--space-m) 1.389vw var(--space-m) var(--space-m); } /* copy 40 after the divider */
 .why__item:first-child { padding-left: var(--card-pad-x); }
 .why__item + .why__item::before { content: ""; position: absolute; left: 0; top: var(--space-m); bottom: var(--space-m); border-left: 1px dotted rgba(255, 255, 255, 0.35); }
@@ -674,16 +683,35 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 .text-section { position: relative; padding: 0 var(--sidepadding-m) var(--space-section); text-align: center; }   /* positioned, so it paints over a plain hero's glow layer (Outsourced Accounting) */
 .text-section .body { max-width: 44.444vw; margin: var(--space-s) auto 0; color: var(--text-muted); }   /* 640 wide */
 .factors:has(+ .notes-section--glow) { padding-bottom: 0; }                               /* the glow starts under the arrows and holds the gap itself */
-.systems:has(+ .cards-section--glow), .cards-section:has(+ .steps-section--glow) { padding-bottom: 0; }   /* the glow section holds the gap itself */
+section:has(+ :is(.cards-section--glow, .steps-section--glow)) { padding-bottom: 0; }   /* the glow section holds the gap itself */
 
 /* ---------- cards section: a title, then cards of a title and text, three to a row ---------- */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-s); margin-top: var(--space-m); text-align: left; }
-.cards__item { padding: var(--space-m); border-radius: var(--card-radius); background: rgba(15, 30, 48, 0.7); }   /* --card-bg, see-through over the glow */
-.cards__item .h3 { min-height: 8.333vw; }                                                  /* three lines (120), so the texts line up */
-.cards__item .body { margin-top: var(--space-s); color: var(--text-muted); }
+/* each card is a subgrid of the row (title, text), so the texts line up under the tallest title */
+.cards__item { display: grid; grid-template-rows: subgrid; grid-row: span 2; align-content: start; row-gap: var(--space-s);
+  padding: var(--space-m); border-radius: var(--card-radius); background: rgba(15, 30, 48, 0.7); }   /* --card-bg, see-through over the glow */
+.cards__item .body { color: var(--text-muted); }
 .cards:has(> :nth-child(4)) { grid-template-columns: repeat(4, 1fr); }                     /* four cards (Outsourced Accounting) */
-.cards:has(> :nth-child(4)) .cards__item .h3 { min-height: 5.556vw; }                     /* titles two lines (80) */
 .cards__note { max-width: 44.444vw; margin: var(--space-s) auto 0; color: var(--text-muted); }   /* 640 wide, centred under the cards */
+
+/* ---------- phases: a slider of cards (chip, title, a dated line under a rule); three show at a time, the arrows step one along ---------- */
+.phases { position: relative; overflow: hidden; padding: 0 0 var(--space-section); text-align: center; }   /* positioned: paints over a plain hero's glow layer */
+.phases__text { max-width: 58.75vw; margin: var(--space-s) auto 0; color: var(--text-muted); }
+.phases__track { --w: 25vw; display: flex; gap: var(--space-s); margin-top: var(--space-m); padding: 0 var(--gutter); text-align: left;   /* 360 cards, 20 apart */
+  translate: calc(var(--i, 0) * (var(--w) + var(--space-s)) * -1) 0; transition: translate 0.6s cubic-bezier(0.65, 0, 0.35, 1); }
+@media (prefers-reduced-motion: reduce) { .phases__track { transition: none; } }
+.phase { display: flex; flex: 0 0 var(--w); flex-direction: column; align-items: flex-start; padding: var(--space-m) var(--card-pad-x); border-radius: var(--card-radius); background: var(--card-bg); }
+.phase .chip { padding: 0.417vw 0.59vw; }
+.phase .h3 { min-height: 8.333vw; margin-top: var(--space-s); }                            /* three lines (120), so the rules line up */
+.phase__when { display: flex; flex-direction: column; gap: 0.417vw; align-self: stretch; margin-top: var(--space-m); padding-top: var(--space-s); border-top: 1px dotted rgba(255, 255, 255, 0.35); }
+.phase__when .h5 { font-size: 0.625vw; line-height: 1.5; text-transform: uppercase; letter-spacing: 0.04em; }   /* 9px mono label, as the system cards' */
+.phase__when .h4 { color: #939AA2; }
+.phases .services__nav { margin-top: var(--space-m); }
+.phases__note { max-width: 58.75vw; margin: var(--space-m) auto 0; color: var(--text-muted); }
+
+/* ---------- note with two buttons (e-Invoice SVDP) ---------- */
+.note__btns { display: flex; flex-wrap: wrap; gap: var(--space-s); margin-top: var(--space-btn); }
+.note__btns .btn { margin-top: 0; }
 
 /* ---------- steps: a title, then numbered steps three to a row, dotted lines between columns and rows ---------- */
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); row-gap: 5.556vw; margin-top: var(--space-m); text-align: left; } /* the row line sits in the middle of the 80 gap */

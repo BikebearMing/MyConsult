@@ -19,6 +19,24 @@ Array.prototype.forEach.call(document.querySelectorAll('.services'), function (s
   go(0);
 });
 
+// ---------- phases slider ----------
+// The same as the services slider: three cards show at a time (the next peeks in), the arrows step the row one card along (--i).
+Array.prototype.forEach.call(document.querySelectorAll('.phases'), function (sec) {
+  var track = sec.querySelector('.phases__track'), nav = sec.querySelector('.services__nav');
+  if (!track || !nav) return;
+  var cards = track.children, max = cards.length - 3, i = 0;
+  if (max < 1) return;
+  var prev = nav.querySelector('[data-dir="-1"]'), next = nav.querySelector('[data-dir="1"]');
+  function go(n) {
+    i = Math.max(0, Math.min(max, n));
+    track.style.setProperty('--i', i);
+    prev.disabled = i === 0; next.disabled = i === max;
+  }
+  nav.hidden = false;
+  nav.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) go(i + +b.dataset.dir); });
+  go(0);
+});
+
 // ---------- factors slider ----------
 // The active card sits in the middle, open; the arrows or a click on another card move it (--i and .is-active, css/style.css).
 Array.prototype.forEach.call(document.querySelectorAll('.factors'), function (sec) {

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>e-Invoice | Myconsult</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Site header (theme template part, not an ACF block)
+     logo: custom logo (assets/Myconsult-logo.svg); menu: wp_nav_menu('primary') (2nd level = dropdown; a 2nd-level item with children = a titled column);
+     button: ACF options page, header_cta (link) -->
+<header class="header">
+  <a class="header__logo" href="/"><img src="assets/Myconsult-logo.svg" alt="Myconsult" width="114" height="33"></a>
+  <nav class="header__nav" aria-label="Main">
+    <ul>
+      <li><a href="#" class="button_label" data-delay="0.3">About</a></li>
+      <li class="has-sub"><a href="#" class="button_label" data-delay="0.35" aria-haspopup="true">Accounting Software</a>
+        <div class="header__sub">
+          <ul>
+            <li><a href="#">AutoCount</a></li>
+            <li><a href="#">SQL Accounting</a></li>
+            <li><a href="#">Compare AutoCount vs SQL</a></li>
+          </ul>
+        </div>
+      </li>
+      <li><a href="#" class="button_label" data-delay="0.4">Payroll Software</a></li>
+      <li><a href="#" class="button_label" data-delay="0.45">Outsourced Accounting</a></li>
+      <li><a href="#" class="button_label" data-delay="0.5">E-Invoice</a></li>
+      <li class="has-sub"><a href="#" class="button_label" data-delay="0.55" aria-haspopup="true">Knowledge Hub</a>
+        <div class="header__sub">
+          <div class="header__sub-group">
+            <span class="header__sub-title">By product</span>
+            <ul>
+              <li><a href="#">AutoCount</a></li>
+              <li><a href="#">SQL Accounting</a></li>
+              <li><a href="#">SQL Payroll</a></li>
+            </ul>
+          </div>
+          <div class="header__sub-group">
+            <span class="header__sub-title">By topic</span>
+            <ul>
+              <li><a href="#">E-Invoice &amp; MyInvois</a></li>
+              <li><a href="#">Implementation &amp; Setup</a></li>
+              <li><a href="#">Outsourced Accounting &amp; Payroll, Compliance</a></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li><a href="#" class="button_label" data-delay="0.6">Case Studies</a></li>
+    </ul>
+  </nav>
+  <a class="btn header__btn" href="#"><span class="button_label" data-delay="0.65">Book a Free Consultation</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+</header>
+
+<!-- ACF block: page-hero, with "Hide orb" on and Glow: violet
+     fields: title (textarea, line breaks kept), breadcrumb (text, optional), breadcrumb_parent (link, empty here),
+             heading (textarea, empty here), text (textarea, line breaks kept; a blank line starts a new paragraph), hide_orb (true/false), glow (select: violet | blue) -->
+<section class="page-hero page-hero--plain">
+  <nav class="h5 page-hero__crumbs" aria-label="Breadcrumb" data-delay="0"><a href="index.html">Home</a> / <span aria-current="page">e-Invoice and MyInvois</span></nav>
+  <h1 class="h1 page-hero__title" data-delay="0.2">e-Invoice and MyInvois setup for<br>AutoCount and SQL Accounting</h1>
+  <p class="body page-hero__text" data-delay="0.7">Under LHDN’s e-Invoice rules, a business above the threshold must validate its invoices through LHDN’s MyInvois system, and each<br>validated document carries a QR code. Doing this by hand, one invoice at a time on the MyInvois portal, is slow and error-prone.<br>Connecting your accounting software sends invoices for validation as you issue them.<br><br>Myconsult connects AutoCount and SQL Accounting to MyInvois, sets up your documents to carry the QR code, and trains your team to<br>handle validation day to day. We have connected over 300 companies to MyInvois.</p>
+</section>
+
+<!-- ACF block: phases (slider: three cards show at a time, the arrows step the row one card along; js/main.js)
+     fields: chip (text, optional), title (text), text (textarea, optional), phases (repeater: chip (text), title (textarea, line breaks kept),
+             label (text), value (text)), note (textarea, optional, centred under the arrows) -->
+<section class="phases">
+  <span class="chip">Intro</span>
+  <i class="stem" aria-hidden="true"></i>
+  <h2 class="h2">Who must e-Invoice</h2>
+  <p class="body phases__text">Last updated: 3 October 2026, based on LHDN e-Invoice General Guideline version 4.6 (30 August 2026).</p>
+  <div class="phases__track">
+      <article class="phase">
+        <span class="chip">Phase 1</span>
+        <h3 class="h3">More than<br>RM100 million</h3>
+        <p class="phase__when"><span class="h5">Mandatory from</span><span class="h4">1 August 2024</span></p>
+      </article>
+      <article class="phase">
+        <span class="chip">Phase 2</span>
+        <h3 class="h3">More than<br>RM25 million to<br>RM100 million</h3>
+        <p class="phase__when"><span class="h5">Mandatory from</span><span class="h4">1 January 2025</span></p>
+      </article>
+      <article class="phase">
+        <span class="chip">Phase 3</span>
+        <h3 class="h3">More than<br>RM5 million to<br>RM25 million</h3>
+        <p class="phase__when"><span class="h5">Mandatory from</span><span class="h4">1 July 2025</span></p>
+      </article>
+      <article class="phase">
+        <span class="chip">Phase 4</span>
+        <h3 class="h3">RM3 million to<br>RM5 million</h3>
+        <p class="phase__when"><span class="h5">Mandatory from</span><span class="h4">1 January 2026</span></p>
+      </article>
+  </div>
+  <div class="services__nav" hidden>
+    <button class="btn services__arrow services__arrow--prev" type="button" data-dir="-1" aria-label="Previous phases"><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></button>
+    <button class="btn services__arrow" type="button" data-dir="1" aria-label="Next phases"><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></button>
+  </div>
+  <p class="body phases__note">On 30 August 2026, LHDN raised the exemption threshold from RM1 million to RM3 million. If your turnover is below RM3 million and you meet LHDN’s criteria, you are currently exempt. The threshold has changed several times, so check before assuming it applies to you, and be ready if it moves again.</p>
+</section>
+
+<!-- ACF block: why-choose, with "Flat" on (no dome: the section above has no glow) and no chip
+     fields: chip (text, empty here), title (text), text (textarea), list_chip (text, empty here),
+             items, labelled "Columns" (repeater: chip (text, optional), title (textarea, line breaks kept), text (textarea)), rule (true/false, off here), flat (true/false),
+             note (textarea, line breaks kept), note_link (link, after the note), notes (repeater, empty here) -->
+<section class="why why--flat">
+  <h2 class="h2">Under RM3 million is the first test, not the only one</h2>
+  <p class="body why__text">Even below RM3 million, three things decide whether you are exempt.</p>
+  <div class="why__card">
+    <article class="why__item">
+      <h3 class="h3">Who owns you</h3>
+      <p class="body">The exemption does not apply if you have a related company, subsidiary or holding company at RM3 million or more. A holding company with no sales of its own can be caught because its subsidiary is above the line.</p>
+    </article>
+    <article class="why__item">
+      <h3 class="h3">Which year<br>mandated you</h3>
+      <p class="body">Businesses that started e-Invoicing under the old RM1 million threshold, but were below RM3 million in their determining year, may now stop if they meet the other criteria. A business that was above RM3 million in its determining year stays in, even if revenue later falls.</p>
+    </article>
+    <article class="why__item">
+      <h3 class="h3">How many businesses<br>are in your name</h3>
+      <p class="body">All sole proprietorships under the same individual are added together, whatever the trade or location. A Sdn Bhd you own personally is not added to them.</p>
+    </article>
+  </div>
+  <p class="body why__note">These are the cases we see most often. Confirm your own position with your tax agent.<br>Not sure where you stand? We can check your position in a free consultation.<br>Official source: <a href="https://www.hasil.gov.my/en/e-invoice/" target="_blank" rel="noopener">LHDN e-Invoice guidelines and FAQs at hasil.gov.my</a></p>
+</section>
+
+<!-- ACF block: cards, with Glow on (blue at the sides and bottom; the why-choose block after it curves its dome over the glow)
+     fields: title (text), cards (repeater: title (textarea, line breaks kept), text (textarea)), note (empty here), glow (true/false) -->
+<section class="cards-section cards-section--glow">
+  <h2 class="h2">What we set up</h2>
+  <div class="cards">
+    <article class="cards__item">
+      <h3 class="h3">Connect your system<br>to MyInvois</h3>
+      <p class="body">Your AutoCount or SQL Accounting sends invoices to LHDN for validation as you issue them.</p>
+    </article>
+    <article class="cards__item">
+      <h3 class="h3">QR codes on your<br>documents</h3>
+      <p class="body">Every document that needs e-Invoice submission is set up to print the validation QR code.</p>
+    </article>
+    <article class="cards__item">
+      <h3 class="h3">One-on-one team<br>training</h3>
+      <p class="body">Your team learns how validation works, what to do when a submission is rejected, and how to handle credit notes and cancellations.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ACF block: why-choose, with "Rule" on, a chip on each column, and notes (dome top, cut out of the cards block's glow above)
+     fields: as above; notes (repeater, max 2: chip (text), title (text), text (textarea, blank line = new paragraph), button (link), button_2 (link, optional)) -->
+<section class="why why--rule">
+  <span class="chip">Services</span>
+  <i class="stem" aria-hidden="true"></i>
+  <h2 class="h2">Pricing</h2>
+  <div class="why__card">
+    <article class="why__item">
+      <span class="chip">Situation A</span>
+      <h3 class="h3">New AutoCount or SQL<br>Accounting client</h3>
+      <p class="body">Included in Training &amp; Implementation</p>
+    </article>
+    <article class="why__item">
+      <span class="chip">Situation B</span>
+      <h3 class="h3">Already using AutoCount<br>or SQL Accounting</h3>
+      <p class="body">RM2,000</p>
+    </article>
+    <article class="why__item">
+      <span class="chip">Situation C</span>
+      <h3 class="h3">Outsourced accounting<br>client needing self-billed<br>e-Invoices</h3>
+      <p class="body">Quoted with your monthly accounting fee</p>
+    </article>
+  </div>
+  <div class="notes">
+    <div class="note">
+      <span class="chip">Self-billed e-Invoices</span>
+      <p class="body">Some transactions require the buyer, not the seller, to issue the e-Invoice: for example, purchases from individuals or foreign suppliers who cannot issue one. For Myconsult’s outsourced accounting clients, we prepare and submit these each month as part of the service.</p>
+    </div>
+    <div class="note">
+      <span class="chip">Missed e-Invoices? The SVDP window is open</span>
+      <p class="body">LHDN’s Special Voluntary Disclosure Programme (SVDP) runs from 7 July 2026 to 31 December 2027. It lets businesses submit e-Invoices they should have issued but did not, with penalty relief. Doing it correctly starts with reconciling your accounting records against what was actually submitted to MyInvois.</p>
+      <p class="body">Step-by-step guides from inside each system:</p>
+      <div class="note__btns"><a class="btn" href="#"><span class="button_label">SVDP in SQL Accounting</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a><a class="btn" href="#"><span class="button_label">SVDP in AutoCount</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACF block: faq (as on the other pages), with no box under the questions
+     fields: title (textarea, line breaks kept), items (repeater: question (text), answer (textarea)); the first question is always open,
+             cta_title (textarea, empty here), cta_text (textarea), cta_button (link)
+     PLACEHOLDER answers: only "How much does e-Invoice setup cost?" is in the design; the others are written from this page -->
+<section class="faq">
+  <h2 class="h2">Frequently Asked<br>Questions.</h2>
+  <div class="faq__list">
+    <details class="faq__item" name="faq" data-reveal open>
+      <summary><span class="h4">Does my business need to issue e-Invoices?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">If your turnover is RM3 million or more, yes. Below RM3 million you are currently exempt if you meet LHDN’s criteria, but a related company, the year you were mandated or other sole proprietorships in your name can still bring you in. We can check your position in a free consultation.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">How much does e-Invoice setup cost?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Myconsult includes e-Invoice setup in Training &amp; Implementation for new AutoCount and SQL Accounting clients. Businesses already using either system can add it for RM2,000.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">Do AutoCount and SQL Accounting support e-Invoicing?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Yes. Both connect to MyInvois, so invoices are sent to LHDN for validation as you issue them, and your documents print the validation QR code.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">What is a self-billed e-Invoice?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Some transactions require the buyer, not the seller, to issue the e-Invoice: for example, purchases from individuals or foreign suppliers who cannot issue one. For our outsourced accounting clients, we prepare and submit these each month.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">What does e-Invoice setup include?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Connecting your AutoCount or SQL Accounting to MyInvois, setting up your documents to print the validation QR code, and one-on-one training for your team on validation, rejected submissions, credit notes and cancellations.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">We started e-Invoicing under the old RM1 million threshold. Can we stop?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Possibly. Businesses that started e-Invoicing under the old RM1 million threshold, but were below RM3 million in their determining year, may now stop if they meet the other criteria. Confirm your own position with your tax agent.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">What is the e-Invoice SVDP?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">LHDN’s Special Voluntary Disclosure Programme runs from 7 July 2026 to 31 December 2027. It lets businesses submit e-Invoices they should have issued but did not, with penalty relief.</p>
+    </details>
+  </div>
+</section>
+
+<!-- Site footer (theme template part, not an ACF block)
+     ACF options page: cta_title (text), cta_button (link; opens the booking popup), phone (text), email (email),
+     contact_address (textarea), copyright (text); menus: wp_nav_menu('footer-solutions'), ('footer'), ('legal') -->
+<footer class="footer">
+  <div class="footer__brand" data-reveal>
+    <img class="footer__orb" src="assets/footer-orb.png" alt="" width="205" height="205">
+    <img class="footer__logo" src="assets/Myconsult-logo.svg" alt="Myconsult" width="114" height="33">
+  </div>
+
+  <div class="footer__main">
+    <div class="footer__card" data-reveal>
+      <div class="footer__cta">
+        <h2 class="h2">Book an Appointment</h2>
+        <a class="btn" href="#" data-booking><span class="button_label">Book a Free Consultation</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+      </div>
+      <div class="footer__contact">
+        <span class="chip">Contact details</span>
+        <p class="body"><a href="tel:+60376241906">03-7624 1906</a><br><a href="mailto:info@myconsult.com.my">info@myconsult.com.my</a></p>
+        <p class="body">D-12-3A, Menara Mitraland, Kota Damansara, 47810 Petaling Jaya, Selangor</p>
+      </div>
+    </div>
+
+    <div class="footer__links" data-reveal data-delay="0.15">
+      <span class="chip">Solutions</span>
+      <ul class="footer__solutions">
+        <li><a class="h3" href="#">Business Process Automation</a></li>
+        <li><a class="h3" href="#">Accounting &amp; Financial Solutions</a></li>
+        <li><a class="h3" href="#">Payroll &amp; HR Solutions</a></li>
+      </ul>
+      <ul class="footer__nav">
+        <li><a class="button_label" href="#">About</a></li>
+        <li><a class="button_label" href="#">Accounting Software</a></li>
+        <li><a class="button_label" href="#">Payroll Software</a></li>
+        <li><a class="button_label" href="#">Outsourced Accounting</a></li>
+        <li><a class="button_label" href="#">e-Invoice</a></li>
+        <li><a class="button_label" href="#">Knowledge Hub</a></li>
+        <li><a class="button_label" href="#">Case Studies</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__legal">
+    <p class="body">&copy; 2026 Myconsult Sdn Bhd.</p>
+    <a class="body" href="#">Privacy Policy</a>
+    <a class="body" href="#">Terms &amp; Conditions</a>
+  </div>
+
+  <dialog class="booking" data-script="https://asset-tidycal.b-cdn.net/js/embed.js" aria-label="Book an appointment" data-lenis-prevent>
+    <button class="booking__close" type="button" aria-label="Close"></button>
+    <div class="tidycal-embed" data-path="husna/30-minute-meeting"></div>
+  </dialog>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

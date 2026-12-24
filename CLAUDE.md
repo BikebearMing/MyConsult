@@ -8,7 +8,8 @@ SQL Accounting (live as page ID 109, child of Accounting Software; prototype `sq
 AutoCount vs SQL Accounting (live as page ID 113, child of Accounting Software; prototype `autocount-vs-sql.html`; some copy is placeholder),
 Support (live as page ID 118, child of Accounting Software; prototype `support.html`; sections: hero, compare plans (systems, wide), how support works (cards, glow), switching support (why-choose, four columns, notes), first year included (text), FAQ (only the price answer is real copy)),
 SQL Payroll (live as page ID 126, top level for now; prototype `sql-payroll.html`; breadcrumb parent Payroll Software is `#`, that page does not exist yet),
-Outsourced Accounting (live as page ID 132, top level; prototype `outsourced-accounting.html`; most FAQ answers are placeholder).
+Outsourced Accounting (live as page ID 132, top level; prototype `outsourced-accounting.html`; most FAQ answers are placeholder),
+e-Invoice (live as page ID 134, top level; prototype `e-invoice.html`; dates read off a blurry mock, check them).
 
 ## How the project is set up
 
@@ -27,7 +28,7 @@ Content (text, images, links) does **not** live in the repo. It lives in the Wor
 ## Repo map
 
 ```
-index.html, about.html, accounting-software.html, autocount.html, sql-accounting.html, autocount-vs-sql.html, support.html, sql-payroll.html, outsourced-accounting.html
+index.html, about.html, accounting-software.html, autocount.html, sql-accounting.html, autocount-vs-sql.html, support.html, sql-payroll.html, outsourced-accounting.html, e-invoice.html
                            prototype pages; each <section> starts with a comment naming its ACF block and fields
 css/style.css              all styles (desktop, vw-based, see Conventions)
 js/main.js                 Lenis smooth scroll, GSAP text/section reveals, logo marquee, card-image fade-ins
@@ -61,7 +62,7 @@ dist/myconsult.zip         last built theme (build output)
 | `extras` | title, items, labelled "Columns" (repeater: icon (Media Library image, white, shown 32 px), title (line breaks kept), text); four to a row; notes (repeater, max 2: chip, title (optional, serif), text), two columns under the card; a single note sits centred (`.notes:has(> .note:only-child)`, shared by all notes) |
 | `systems` | chip, title, cards (repeater: title, rows (repeater: label (optional), text (line breaks kept)), price_label, price (price line shows only when filled), prices (optional price list: price, label after it; used instead of price_label/price)), notes (repeater, max 2: chip, title, text, button; one note with only a button is a centred button). Two cards sit centred, three or more fill the width (four: four columns); wide (cards fill the width, rows in two columns lined up across the cards by a subgrid: `.systems--wide`), note, note_link (optional centred line under the cards), box_title, box_button (optional one-row box under the notes), glow (violet and pink at the bottom; a systems block straight after it gets a dome: `.systems--glow + .systems`) |
 | `what-we-do` | chip, title, cards (repeater: image_back, image_front (Media Library images; position and tilt come from the card's place in the row), title (line breaks kept), links (repeater: link), note (line breaks kept, optional)) |
-| `why-choose` | chip, title, text, list_chip, items, labelled "Columns" (repeater: title (line breaks kept), text), rule (dotted line between each column's title and text: `.why--rule`), note (line breaks kept), note_link (optional line under the card), notes (repeater, max 2: chip, title, text (blank line = new paragraph), button), two columns under the card. Four columns span the full width. Straight under a hide_orb page hero it drops its own dome (`.page-hero--plain + .why`) |
+| `why-choose` | chip (optional), title, text, list_chip, items, labelled "Columns" (repeater: chip (optional), title (line breaks kept), text), rule (dotted line between each column's title and text: `.why--rule`), note (line breaks kept), note_link (optional line under the card), notes (repeater, max 2: chip, title, text (blank line = new paragraph), button, button_2 (a second button beside the first)), two columns under the card. Four columns span the full width. flat (no dome, for a section without a glow above: `.why--flat`). Straight under a hide_orb page hero it drops its own dome (`.page-hero--plain + .why`) |
 | `leadership` | title, people (repeater: photo, name, role (line breaks kept), bio, linkedin, youtube; an icon shows only when its link is filled) |
 | `partners` | title, groups (repeater: title, text (both keep line breaks), logos (repeater: logo, name)), cert_logo, cert_label, cert_text |
 | `about-intro` | location (optional, pin icon), chip (optional, sits in the title's first-line indent), title (line breaks kept), text, stats (repeater: value, label (line breaks kept)), button (link) |
@@ -70,6 +71,7 @@ dist/myconsult.zip         last built theme (build output)
 | `case-studies` | chip, title, cases (repeater: image, title, text, solution, results, link) |
 | `factors` | title, cards (repeater: title (line breaks kept), text (blank line = new paragraph)), active (the card open at first, from 1). Slider: the open card is centred and shows its text, the others only their title; arrows or a click move it (`js/main.js`) |
 | `notes` | title, notes (repeater, max 2: chip, title, text, button (optional)), glow (blue glow at the sides and bottom; follow it with a why-choose block, whose dome curves over it) |
+| `phases` | chip, title, text, phases, labelled "Cards" (repeater: chip, title (line breaks kept), label, value), note. Slider: three show at a time, the arrows step one card along (`js/main.js`) |
 | `steps` | title, steps (repeater: label (chip; the number 01, 02… is added), text), three to a row with dotted lines between columns and rows; glow (the notes block's blue glow: `.steps-section--glow`) |
 | `text` | chip (optional), title, text (blank line = new paragraph), centred |
 | `cards` | title, cards (repeater: title (line breaks kept), text), three to a row (four cards: four); note (optional centred line under the cards); glow (the notes block's blue glow: `.cards-section--glow`) |

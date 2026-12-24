@@ -2,19 +2,21 @@
 // Dome-topped section: intro, then one card of up to three columns (four span the full width), then an optional note
 // ("Rule": a dotted line between each title and text), the note keeps its line breaks,
 // and optional notes in two columns (chip or title, text with blank-line paragraphs, button).
+// "Flat": no dome, for a section without a glow above. Columns and the chip are optional; notes can carry two buttons.
 // Straight under a "Hide orb" page hero it sits on the hero's dome instead (css: .page-hero--plain + .why).
 $link = get_field('note_link');
 $notes = get_field('notes') ?: [];
 ?>
-<section class="why<?= get_field('rule') ? ' why--rule' : '' ?>"<?= mc_anchor($block) ?>>
-  <span class="chip"><?= esc_html(get_field('chip')) ?></span>
-  <i class="stem" aria-hidden="true"></i>
+<section class="why<?= get_field('rule') ? ' why--rule' : '' ?><?= get_field('flat') ? ' why--flat' : '' ?>"<?= mc_anchor($block) ?>>
+  <?php if (get_field('chip')): ?><span class="chip"><?= esc_html(get_field('chip')) ?></span>
+  <i class="stem" aria-hidden="true"></i><?php endif; ?>
   <h2 class="h2"><?= esc_html(get_field('title')) ?></h2>
   <?php if (get_field('text')): ?><p class="body why__text"><?= esc_html(get_field('text')) ?></p><?php endif; ?>
   <?php if (get_field('list_chip')): ?><span class="chip why__chip"><?= esc_html(get_field('list_chip')) ?></span><?php endif; ?>
   <div class="why__card">
     <?php foreach (get_field('items') ?: [] as $i): ?>
     <article class="why__item">
+      <?php if (!empty($i['chip'])): ?><span class="chip"><?= esc_html($i['chip']) ?></span><?php endif; ?>
       <h3 class="h3"><?= wp_kses_post($i['title']) ?></h3>
       <p class="body"><?= esc_html($i['text']) ?></p>
     </article>
@@ -30,7 +32,8 @@ $notes = get_field('notes') ?: [];
       <?php if ($n['chip']): ?><span class="chip"><?= esc_html($n['chip']) ?></span><?php endif; ?>
       <?php if ($n['title']): ?><h3 class="h4"><?= esc_html($n['title']) ?></h3><?php endif; ?>
       <?= mc_paras($n['text']) ?>
-      <?= mc_btn($n['button']) ?>
+      <?php if (!empty($n['button_2']['url'])): ?><div class="note__btns"><?= mc_btn($n['button']) ?><?= mc_btn($n['button_2']) ?></div>
+      <?php else: ?><?= mc_btn($n['button']) ?><?php endif; ?>
     </div>
     <?php endforeach; ?>
   </div>

@@ -6,7 +6,8 @@
             "key": "field_why_choose_chip",
             "label": "Chip",
             "name": "chip",
-            "type": "text"
+            "type": "text",
+            "instructions": "Optional."
         },
         {
             "key": "field_why_choose_title",
@@ -39,6 +40,13 @@
             "max": 3,
             "sub_fields": [
                 {
+                    "key": "field_why_choose_items_chip",
+                    "label": "Chip",
+                    "name": "chip",
+                    "type": "text",
+                    "instructions": "Optional. Above the title."
+                },
+                {
                     "key": "field_why_choose_items_title",
                     "label": "Title",
                     "name": "title",
@@ -65,6 +73,14 @@
             "type": "true_false",
             "ui": 1,
             "instructions": "A dotted line between each column's title and text (pricing)."
+        },
+        {
+            "key": "field_why_choose_flat",
+            "label": "Flat",
+            "name": "flat",
+            "type": "true_false",
+            "ui": 1,
+            "instructions": "No dome: for a Why choose block under a section without a glow."
         },
         {
             "key": "field_why_choose_note",
@@ -123,6 +139,14 @@
                     "type": "link",
                     "return_format": "array",
                     "instructions": "Optional. Link to #book to open the booking popup."
+                },
+                {
+                    "key": "field_why_choose_notes_button_2",
+                    "label": "Second button",
+                    "name": "button_2",
+                    "type": "link",
+                    "return_format": "array",
+                    "instructions": "Optional. Sits beside the first."
                 }
             ]
         }
@@ -137,5 +161,5 @@
         ]
     ],
     "active": true,
-    "modified": 1798900000
+    "modified": 1799000000
 }
