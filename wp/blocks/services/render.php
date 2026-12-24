@@ -6,7 +6,7 @@
 ?>
 <section class="services"<?= mc_anchor($block) ?>>
   <span class="chip"><?= esc_html(get_field('chip')) ?></span>
-  <i class="stem" aria-hidden="true" style="--h: 4.583vw"></i>
+  <i class="stem" aria-hidden="true"></i>
   <h2 class="h2 services__title"><?= esc_html(get_field('title')) ?></h2>
   <p class="body services__text"><?= esc_html(get_field('text')) ?></p>
   <div class="services__slider">

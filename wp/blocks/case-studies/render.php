@@ -3,7 +3,7 @@
 ?>
 <section class="cases"<?= mc_anchor($block) ?>>
   <span class="chip"><?= esc_html(get_field('chip')) ?></span>
-  <i class="stem" aria-hidden="true" style="--h: 2.535vw"></i>
+  <i class="stem" aria-hidden="true"></i>
   <h2 class="h2"><?= esc_html(get_field('title')) ?></h2>
   <?php foreach (get_field('cases') ?: [] as $c): ?>
   <article class="case">

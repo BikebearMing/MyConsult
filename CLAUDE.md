@@ -52,7 +52,7 @@ dist/myconsult.zip         last built theme (build output)
 | Block (`acf/...`) | Fields |
 |---|---|
 | `hero` | eyebrow, title, text, arc_left_label, arc_right_label (side cards are decorative, hard-coded) |
-| `page-hero` | title (falls back to the page title), breadcrumb (optional; the last breadcrumb, falls back to the title), breadcrumb_parent (optional link: a middle breadcrumb), heading, text (line breaks kept), hide_orb (no ring/orb, text right under the title, dome lower: `.page-hero--plain`), glow (violet | blue; blue only with hide_orb: `.page-hero--blue`); ring and orb are decorative |
+| `page-hero` | title (line breaks kept; falls back to the page title), breadcrumb (optional; the last breadcrumb, falls back to the title), breadcrumb_parent (optional link: a middle breadcrumb), heading, text (line breaks kept), hide_orb (no ring/orb, text right under the title, dome lower: `.page-hero--plain`), glow (violet | blue; blue only with hide_orb: `.page-hero--blue`); ring and orb are decorative |
 | `extras` | title, items, labelled "Columns" (repeater: icon (Media Library image, white, shown 32 px), title (line breaks kept), text); four to a row; notes (repeater, max 2: chip, text), two columns under the card |
 | `systems` | chip, title, cards (repeater: title, rows (repeater: label (optional), text (line breaks kept)), price_label, price (price line shows only when filled)), notes (repeater, max 2: title, text, button). Two cards sit centred, three or more fill the width |
 | `what-we-do` | chip, title, cards (repeater: image_back, image_front (Media Library images; position and tilt come from the card's place in the row), title (line breaks kept), links (repeater: link), note (line breaks kept, optional)) |
@@ -77,6 +77,13 @@ dist/myconsult.zip         last built theme (build output)
 
 - **Sizing:** the design is 1440 px wide. Every size is written as `design px / 1440 * 100vw` and commented with the
   design px value, e.g. `width: 13.611vw; /* 196 */`. Keep doing this.
+- **Spacing scale** (`:root` in `css/style.css`): the designer's spacing drifts by a few px between sections, so use the
+  tokens, not the px measured off the mock. `--space-xs` 7, `--space-s` 20 (text under a heading or card title, between cards),
+  `--space-m` 40 (heading to cards, card to notes/box, card padding top/bottom and after a divider), `--space-btn` 32 (text to button),
+  `--space-section` 120 (one section's content to the next section's chip/heading), `--gutter` 24 (full-width card rows),
+  `--card-pad-x` 30, `--card-radius`, `--card-bg`, `--stem` 62 (every section chip has the same stem; no inline `--h`).
+  Exceptions kept on purpose: the dome/glow geometry (services, cases, what, footer), the FAQ's 150 to the footer, and
+  bespoke layouts (hero, about intro, case and leader card insides). A section chip (`.chip:has(+ .stem)`) is 12px.
 - **Fonts:** Instrument Serif (headings, `.h1–.h3`), Inter Tight (body/UI, `.body`, `.h4`, `.button_label`),
   Space Mono (labels, chips, numbers). Loaded from Google Fonts.
 - **Block names** use hyphens (`about-intro`). WordPress block names can't contain underscores.
