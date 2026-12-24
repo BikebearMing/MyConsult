@@ -1,0 +1,56 @@
+{
+    "key": "group_timeline",
+    "title": "Block: Timeline (step slider)",
+    "fields": [
+        {
+            "key": "field_timeline_chip",
+            "label": "Chip",
+            "name": "chip",
+            "type": "text",
+            "instructions": "Optional. Shown above the title, with the stem."
+        },
+        {
+            "key": "field_timeline_title",
+            "label": "Title",
+            "name": "title",
+            "type": "text"
+        },
+        {
+            "key": "field_timeline_steps",
+            "label": "Steps",
+            "name": "steps",
+            "type": "repeater",
+            "layout": "block",
+            "button_label": "Add step",
+            "min": 1,
+            "instructions": "Three show at a time; with more, arrows appear and step the row along.",
+            "sub_fields": [
+                {
+                    "key": "field_timeline_steps_title",
+                    "label": "Title",
+                    "name": "title",
+                    "type": "text"
+                },
+                {
+                    "key": "field_timeline_steps_text",
+                    "label": "Text",
+                    "name": "text",
+                    "type": "textarea",
+                    "rows": 3,
+                    "new_lines": ""
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/timeline"
+            }
+        ]
+    ],
+    "active": true,
+    "modified": 1799200000
+}

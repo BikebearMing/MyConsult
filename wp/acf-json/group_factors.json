@@ -3,6 +3,13 @@
     "title": "Block: Factors (card slider)",
     "fields": [
         {
+            "key": "field_factors_chip",
+            "label": "Chip",
+            "name": "chip",
+            "type": "text",
+            "instructions": "Optional. Shown above the title, with the stem."
+        },
+        {
             "key": "field_factors_title",
             "label": "Title",
             "name": "title",
@@ -45,6 +52,23 @@
             "min": 1,
             "default_value": 2,
             "instructions": "Counted from 1. The open card sits in the middle; visitors move it with the arrows or by clicking a card."
+        },
+        {
+            "key": "field_factors_compact",
+            "label": "Compact",
+            "name": "compact",
+            "type": "true_false",
+            "ui": 1,
+            "instructions": "Shorter cards; the open card shows its title at the top and its text at the bottom."
+        },
+        {
+            "key": "field_factors_note",
+            "label": "Note",
+            "name": "note",
+            "type": "textarea",
+            "rows": 3,
+            "new_lines": "",
+            "instructions": "Optional. A centred line under the arrows."
         }
     ],
     "location": [
@@ -57,5 +81,5 @@
         ]
     ],
     "active": true,
-    "modified": 1798200000
+    "modified": 1799200000
 }

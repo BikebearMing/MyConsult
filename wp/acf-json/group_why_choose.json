@@ -53,7 +53,7 @@
                     "type": "textarea",
                     "rows": 2,
                     "new_lines": "br",
-                    "instructions": "Line breaks are kept."
+                    "instructions": "Optional. Line breaks are kept."
                 },
                 {
                     "key": "field_why_choose_items_text",
@@ -81,6 +81,14 @@
             "type": "true_false",
             "ui": 1,
             "instructions": "No dome: for a Why choose block under a section without a glow."
+        },
+        {
+            "key": "field_why_choose_bare",
+            "label": "No card",
+            "name": "bare",
+            "type": "true_false",
+            "ui": 1,
+            "instructions": "The columns sit straight on the page, with no card behind them. Two columns sit centred."
         },
         {
             "key": "field_why_choose_note",
@@ -161,5 +169,5 @@
         ]
     ],
     "active": true,
-    "modified": 1799000000
+    "modified": 1799200000
 }

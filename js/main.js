@@ -19,10 +19,11 @@ Array.prototype.forEach.call(document.querySelectorAll('.services'), function (s
   go(0);
 });
 
-// ---------- phases slider ----------
+// ---------- phases and timeline slider ----------
 // The same as the services slider: three cards show at a time (the next peeks in), the arrows step the row one card along (--i).
-Array.prototype.forEach.call(document.querySelectorAll('.phases'), function (sec) {
-  var track = sec.querySelector('.phases__track'), nav = sec.querySelector('.services__nav');
+// The timeline (Implementation: how it works) steps the same way.
+Array.prototype.forEach.call(document.querySelectorAll('.phases, .timeline'), function (sec) {
+  var track = sec.querySelector('.phases__track, .timeline__track'), nav = sec.querySelector('.services__nav');
   if (!track || !nav) return;
   var cards = track.children, max = cards.length - 3, i = 0;
   if (max < 1) return;

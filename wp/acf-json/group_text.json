@@ -23,6 +23,14 @@
             "rows": 6,
             "new_lines": "",
             "instructions": "A blank line starts a new paragraph."
+        },
+        {
+            "key": "field_text_link",
+            "label": "Link",
+            "name": "link",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Optional. Added to the end of the text."
         }
     ],
     "location": [
@@ -35,5 +43,5 @@
         ]
     ],
     "active": true,
-    "modified": 1798700000
+    "modified": 1799200000
 }

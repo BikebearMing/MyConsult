@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implementation | Myconsult</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Site header (theme template part, not an ACF block)
+     logo: custom logo (assets/Myconsult-logo.svg); menu: wp_nav_menu('primary') (2nd level = dropdown; a 2nd-level item with children = a titled column);
+     button: ACF options page, header_cta (link) -->
+<header class="header">
+  <a class="header__logo" href="/"><img src="assets/Myconsult-logo.svg" alt="Myconsult" width="114" height="33"></a>
+  <nav class="header__nav" aria-label="Main">
+    <ul>
+      <li><a href="#" class="button_label" data-delay="0.3">About</a></li>
+      <li class="has-sub"><a href="#" class="button_label" data-delay="0.35" aria-haspopup="true">Accounting Software</a>
+        <div class="header__sub">
+          <ul>
+            <li><a href="#">AutoCount</a></li>
+            <li><a href="#">SQL Accounting</a></li>
+            <li><a href="#">Compare AutoCount vs SQL</a></li>
+          </ul>
+        </div>
+      </li>
+      <li><a href="#" class="button_label" data-delay="0.4">Payroll Software</a></li>
+      <li><a href="#" class="button_label" data-delay="0.45">Outsourced Accounting</a></li>
+      <li><a href="#" class="button_label" data-delay="0.5">E-Invoice</a></li>
+      <li class="has-sub"><a href="#" class="button_label" data-delay="0.55" aria-haspopup="true">Knowledge Hub</a>
+        <div class="header__sub">
+          <div class="header__sub-group">
+            <span class="header__sub-title">By product</span>
+            <ul>
+              <li><a href="#">AutoCount</a></li>
+              <li><a href="#">SQL Accounting</a></li>
+              <li><a href="#">SQL Payroll</a></li>
+            </ul>
+          </div>
+          <div class="header__sub-group">
+            <span class="header__sub-title">By topic</span>
+            <ul>
+              <li><a href="#">E-Invoice &amp; MyInvois</a></li>
+              <li><a href="#">Implementation &amp; Setup</a></li>
+              <li><a href="#">Outsourced Accounting &amp; Payroll, Compliance</a></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li><a href="#" class="button_label" data-delay="0.6">Case Studies</a></li>
+    </ul>
+  </nav>
+  <a class="btn header__btn" href="#"><span class="button_label" data-delay="0.65">Book a Free Consultation</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+</header>
+
+<!-- ACF block: page-hero, with "Hide orb" on and Glow: blue
+     fields: title (textarea, line breaks kept), breadcrumb (text, optional), breadcrumb_parent (link, empty here),
+             heading (textarea, empty here), text (textarea, line breaks kept; a blank line starts a new paragraph), hide_orb (true/false), glow (select: violet | blue) -->
+<section class="page-hero page-hero--plain page-hero--blue">
+  <nav class="h5 page-hero__crumbs" aria-label="Breadcrumb" data-delay="0"><a href="index.html">Home</a> / <span aria-current="page">Implementation</span></nav>
+  <h1 class="h1 page-hero__title" data-delay="0.2">AutoCount and SQL<br>Accounting implementation</h1>
+  <p class="body page-hero__text" data-delay="0.7">Buying accounting software is the easy part. Implementation is what makes it work: setting up your company database, training your<br>team, and designing the invoices and documents your customers will see.<br><br>At Myconsult, a basic setup takes one to two weeks. Most businesses go live in three to four weeks. Complex implementations, for<br>groups with multiple companies or businesses that need the system customised to their processes, can take up to two months.<br><br>The most common mistake we see is underestimating this step. Our job is to scope it honestly upfront, so you know what is involved<br>before you commit. Myconsult has completed more than 1,000 AutoCount and SQL Accounting implementations since 2013.</p>
+</section>
+
+<!-- ACF block: factors, with a chip, "Compact" on (shorter cards, the open card's text at the bottom) and a note
+     fields: chip (text, optional), title (text), cards (repeater: title (line breaks kept), text (textarea; a blank line starts a new paragraph)),
+             active (number: the card open at first, counted from 1), compact (true/false), note (textarea, optional, centred under the arrows)
+     PLACEHOLDER: only "Form customisation" has its text in the design; "Training" and "e-Invoice setup" show only their titles,
+     and the 1st and 5th cards (titles too) are not visible. -->
+<section class="factors factors--compact">
+  <span class="chip">Implementation</span>
+  <i class="stem" aria-hidden="true"></i>
+  <h2 class="h2">What’s included</h2>
+  <div class="factors__track" style="--i: 2">
+    <article class="factor">
+      <h3 class="h3">Database setup</h3>
+      <div class="factor__body">
+        <p class="body">We set up your company file, chart of accounts, tax codes and document numbering, then load your master lists and opening balances.</p>
+      </div>
+    </article>
+    <article class="factor">
+      <h3 class="h3">Training</h3>
+      <div class="factor__body">
+        <p class="body">Hands-on sessions for your team on the work they do every day: sales, purchases, stock, banking and month-end reports.</p>
+      </div>
+    </article>
+    <article class="factor is-active">
+      <h3 class="h3">Form customisation</h3>
+      <div class="factor__body">
+        <p class="body">Up to five documents, such as invoices, delivery orders and purchase orders, designed to match your business. Additional forms are quoted separately.</p>
+      </div>
+    </article>
+    <article class="factor">
+      <h3 class="h3">e-Invoice setup</h3>
+      <div class="factor__body">
+        <p class="body">We connect your system to LHDN’s MyInvois and set up your documents to carry the validation QR code.</p>
+      </div>
+    </article>
+    <article class="factor">
+      <h3 class="h3">First year of support</h3>
+      <div class="factor__body">
+        <p class="body">Your first year of support is included: Premium if 15% of your software price comes to more than RM1,300, otherwise Basic.</p>
+      </div>
+    </article>
+  </div>
+  <div class="factors__nav" hidden>
+    <button class="btn services__arrow services__arrow--prev" type="button" data-dir="-1" aria-label="Previous factor"><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></button>
+    <button class="btn services__arrow" type="button" data-dir="1" aria-label="Next factor"><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></button>
+  </div>
+  <p class="body factors__note">Form customisation is usually what decides how long an implementation takes. A business with one standard invoice moves faster than one with several document designs for different customers.</p>
+</section>
+
+<!-- ACF block: systems, three cards (full width), rows only (no price line), and a note
+     fields: chip (text), title (text), cards (repeater: title (text), rows (repeater: label (text), text (textarea)), price_label, price (empty here)),
+             wide (true/false, off here), note (textarea), note_link (link, empty here)
+     CHECK: the 3rd card's price ("From RM3,000") is read off a blurry mock. -->
+<section class="systems">
+  <span class="chip">Price</span>
+  <i class="stem" aria-hidden="true"></i>
+  <h2 class="h2">Implementation packages</h2>
+  <div class="systems__grid">
+    <article class="system-card">
+      <h3 class="h3">Basic Training</h3>
+      <dl class="system-card__rows">
+        <div><dt class="h5">Suits</dt><dd class="body">Businesses that only need to start using the software</dd></div>
+        <div><dt class="h5">Typical timeline</dt><dd class="body">1–2 weeks</dd></div>
+        <div><dt class="h5">Included</dt><dd class="body">Half-day basic training</dd></div>
+        <div><dt class="h5">Price</dt><dd class="body">Included with your software</dd></div>
+      </dl>
+    </article>
+    <article class="system-card">
+      <h3 class="h3">Training &amp; Implementation</h3>
+      <dl class="system-card__rows">
+        <div><dt class="h5">Suits</dt><dd class="body">Most SMEs</dd></div>
+        <div><dt class="h5">Typical timeline</dt><dd class="body">3–4 weeks</dd></div>
+        <div><dt class="h5">Includes</dt><dd class="body">Database setup, 12–16 hours of training, 5 customised forms and your first year of support</dd></div>
+        <div><dt class="h5">Price</dt><dd class="body">From RM2,000, plus software</dd></div>
+      </dl>
+    </article>
+    <article class="system-card">
+      <h3 class="h3">Complex implementation</h3>
+      <dl class="system-card__rows">
+        <div><dt class="h5">Suits</dt><dd class="body">Groups with multiple companies, or businesses needing the system customised to their processes</dd></div>
+        <div><dt class="h5">Typical timeline</dt><dd class="body">Up to 2 months</dd></div>
+        <div><dt class="h5">Includes</dt><dd class="body">Everything in Training &amp; Implementation, across each company, plus system customisation</dd></div>
+        <div><dt class="h5">Price</dt><dd class="body">From RM3,000, plus software; quoted after scoping</dd></div>
+      </dl>
+    </article>
+  </div>
+  <p class="body systems__note">Your final price depends on users, modules and how many documents need customising.</p>
+</section>
+
+<!-- ACF block: why-choose, with "Flat" and "No card" on, two columns of a chip and text (no titles), and a note
+     fields: chip (text, empty here), title (text), text (textarea), list_chip (text, empty here),
+             items, labelled "Columns" (repeater: chip (text, optional), title (textarea, optional, empty here), text (textarea)), rule, flat, bare ("No card"),
+             note (textarea, line breaks kept), note_link (link, empty here), notes (repeater, empty here) -->
+<section class="why why--flat why--bare">
+  <h2 class="h2">What makes an implementation complex</h2>
+  <p class="body why__text">An implementation is Complex when either applies:</p>
+  <div class="why__card">
+    <article class="why__item">
+      <span class="chip">Multiple companies</span>
+      <p class="body">Each company needs its own database, setup and documents.</p>
+    </article>
+    <article class="why__item">
+      <span class="chip">System customisation</span>
+      <p class="body">The software needs adjusting beyond standard settings to fit how your business works.</p>
+    </article>
+  </div>
+  <p class="body why__note">We check this during scoping, so the package and price are agreed in writing before work starts.</p>
+</section>
+
+<!-- ACF block: timeline (slider: three steps show at a time, the arrows step the row one along; js/main.js)
+     fields: chip (text, optional, empty here), title (text), steps (repeater: title (text), text (textarea))
+     PLACEHOLDER: only the first three steps are in the design; steps 4 to 6 are written from this page. -->
+<section class="timeline">
+  <h2 class="h2">How it works</h2>
+  <div class="timeline__view">
+  <div class="timeline__track">
+    <article class="tstep">
+      <span class="tstep__dot" aria-hidden="true"><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></span>
+      <h3 class="h4">Consultation</h3>
+      <p class="body">We understand how you sell, buy and stock, and recommend AutoCount or SQL Accounting to fit.</p>
+    </article>
+    <article class="tstep">
+      <span class="tstep__dot" aria-hidden="true"><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></span>
+      <h3 class="h4">Scoping</h3>
+      <p class="body">We agree the package, the documents to customise and the go-live date, in writing.</p>
+    </article>
+    <article class="tstep">
+      <span class="tstep__dot" aria-hidden="true"><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></span>
+      <h3 class="h4">Database setup</h3>
+      <p class="body">We build your company file. You supply your master lists and opening balances; how quickly these arrive is the biggest factor in the timeline.</p>
+    </article>
+    <article class="tstep">
+      <span class="tstep__dot" aria-hidden="true"><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></span>
+      <h3 class="h4">Form customisation</h3>
+      <p class="body">We design your invoices, delivery orders and other documents to match your business, and you approve each one.</p>
+    </article>
+    <article class="tstep">
+      <span class="tstep__dot" aria-hidden="true"><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></span>
+      <h3 class="h4">Training</h3>
+      <p class="body">Your team learns on your own data, so the work they practise is the work they will do.</p>
+    </article>
+    <article class="tstep">
+      <span class="tstep__dot" aria-hidden="true"><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></span>
+      <h3 class="h4">Go-live</h3>
+      <p class="body">You start using the system for real, and your first year of support begins.</p>
+    </article>
+  </div>
+  </div>
+  <div class="services__nav" hidden>
+    <button class="btn services__arrow services__arrow--prev" type="button" data-dir="-1" aria-label="Previous steps"><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></button>
+    <button class="btn services__arrow" type="button" data-dir="1" aria-label="Next steps"><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></button>
+  </div>
+</section>
+
+<!-- ACF block: why-choose, as "What makes an implementation complex" (Flat, No card, chips and text), with no text or note -->
+<section class="why why--flat why--bare">
+  <h2 class="h2">Moving from another system</h2>
+  <div class="why__card">
+    <article class="why__item">
+      <span class="chip">A fresh setup, not a conversion.</span>
+      <p class="body">Moving from one accounting system to another is a fresh setup, not a file conversion. Your master data and opening balances carry across; your transaction history usually stays in the old system for reference.</p>
+    </article>
+    <article class="why__item">
+      <span class="chip">A well-planned transition.</span>
+      <p class="body">We have moved many businesses off ABSS (formerly MYOB), Excel and other systems, and we were an MYOB dealer ourselves for ten years. We will tell you upfront what moves, what stays, and the best date to switch, usually the start of a month or financial year.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ACF block: text, with a link at the end of the text
+     fields: chip (text, optional, empty here), title (text), text (textarea, blank line = new paragraph), link (link, optional: added to the end of the text) -->
+<section class="text-section">
+  <h2 class="h2">After go-live: support plans</h2>
+  <p class="body">Your first year of support is included with Training &amp; Implementation: Premium if 15% of your software price comes to more than RM1,300, otherwise Basic. After that, you choose which plan to renew. <a class="text-section__link" href="support.html">Compare support plans</a></p>
+</section>
+
+<!-- ACF block: faq (as on the other pages), with the box under the questions
+     fields: title (textarea, line breaks kept), items (repeater: question (text), answer (textarea)); the first question is always open,
+             cta_title (textarea, line breaks kept), cta_text (textarea), cta_button (link; #book opens the booking popup)
+     PLACEHOLDER answers: only "How much does accounting software implementation cost in Malaysia?" is in the design; the others are written from this page -->
+<section class="faq">
+  <h2 class="h2">Frequently Asked<br>Questions.</h2>
+  <div class="faq__list">
+    <details class="faq__item" name="faq" data-reveal open>
+      <summary><span class="h4">How long does it take to implement AutoCount or SQL Accounting?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">A basic setup takes one to two weeks. Most businesses go live in three to four weeks. Complex implementations, for groups with multiple companies or businesses that need the system customised, can take up to two months. How quickly your master lists and opening balances arrive is the biggest factor.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">How much does accounting software implementation cost in Malaysia?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">At Myconsult, SQL Accounting starts from RM1,499 with basic training, and AutoCount software from RM2,499. Full implementation, covering database setup, training and form customisation, starts from RM2,000.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">What is form customisation?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Designing the documents your customers and suppliers see, such as invoices, delivery orders and purchase orders, to match your business. Training &amp; Implementation includes up to five; additional forms are quoted separately.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">Can I move my data from ABSS or another system?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Yes. Your master data and opening balances carry across to the new system; your transaction history usually stays in the old system for reference. We will tell you upfront what moves and the best date to switch.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">Is e-Invoice setup included?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Yes, for new AutoCount and SQL Accounting clients: e-Invoice setup is included in Training &amp; Implementation. Businesses already using either system can add it for RM2,000.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">Is training included?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Yes. Every software purchase includes half-day basic training, and Training &amp; Implementation includes 12 to 16 hours of training for your team.</p>
+    </details>
+  </div>
+  <div class="faq__cta" data-reveal>
+    <h2 class="h2">Know what you’re<br>signing up for<br>before you start</h2>
+    <div class="faq__cta-body">
+      <p class="body">Tell us how your business runs. We will recommend the right system and package, and give you a realistic go-live date.</p>
+      <a class="btn" href="#book"><span class="button_label">Book A Free Consultation</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- Site footer (theme template part, not an ACF block)
+     ACF options page: cta_title (text), cta_button (link; opens the booking popup), phone (text), email (email),
+     contact_address (textarea), copyright (text); menus: wp_nav_menu('footer-solutions'), ('footer'), ('legal') -->
+<footer class="footer">
+  <div class="footer__brand" data-reveal>
+    <img class="footer__orb" src="assets/footer-orb.png" alt="" width="205" height="205">
+    <img class="footer__logo" src="assets/Myconsult-logo.svg" alt="Myconsult" width="114" height="33">
+  </div>
+
+  <div class="footer__main">
+    <div class="footer__card" data-reveal>
+      <div class="footer__cta">
+        <h2 class="h2">Book an Appointment</h2>
+        <a class="btn" href="#" data-booking><span class="button_label">Book a Free Consultation</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+      </div>
+      <div class="footer__contact">
+        <span class="chip">Contact details</span>
+        <p class="body"><a href="tel:+60376241906">03-7624 1906</a><br><a href="mailto:info@myconsult.com.my">info@myconsult.com.my</a></p>
+        <p class="body">D-12-3A, Menara Mitraland, Kota Damansara, 47810 Petaling Jaya, Selangor</p>
+      </div>
+    </div>
+
+    <div class="footer__links" data-reveal data-delay="0.15">
+      <span class="chip">Solutions</span>
+      <ul class="footer__solutions">
+        <li><a class="h3" href="#">Business Process Automation</a></li>
+        <li><a class="h3" href="#">Accounting &amp; Financial Solutions</a></li>
+        <li><a class="h3" href="#">Payroll &amp; HR Solutions</a></li>
+      </ul>
+      <ul class="footer__nav">
+        <li><a class="button_label" href="#">About</a></li>
+        <li><a class="button_label" href="#">Accounting Software</a></li>
+        <li><a class="button_label" href="#">Payroll Software</a></li>
+        <li><a class="button_label" href="#">Outsourced Accounting</a></li>
+        <li><a class="button_label" href="#">e-Invoice</a></li>
+        <li><a class="button_label" href="#">Knowledge Hub</a></li>
+        <li><a class="button_label" href="#">Case Studies</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__legal">
+    <p class="body">&copy; 2026 Myconsult Sdn Bhd.</p>
+    <a class="body" href="#">Privacy Policy</a>
+    <a class="body" href="#">Terms &amp; Conditions</a>
+  </div>
+
+  <dialog class="booking" data-script="https://asset-tidycal.b-cdn.net/js/embed.js" aria-label="Book an appointment" data-lenis-prevent>
+    <button class="booking__close" type="button" aria-label="Close"></button>
+    <div class="tidycal-embed" data-path="husna/30-minute-meeting"></div>
+  </dialog>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>
