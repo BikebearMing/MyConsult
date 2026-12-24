@@ -340,6 +340,9 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 .faq__cta-body .body { max-width: 19.097vw; color: var(--text-muted); }                   /* 275 wide */
 .faq__cta-body .btn { margin-top: 2.292vw; }                                              /* 33 below the copy */
 .faq:has(.faq__cta) { padding-bottom: 4.403vw; }                                          /* 63 from the box to the footer */
+/* box with no text (AutoCount): one row, title left, button right */
+.faq__cta--row { display: flex; align-items: center; justify-content: space-between; margin-top: 3.611vw; padding: 1.389vw 1.667vw 1.389vw 2.708vw; } /* 52 below the list; 81 tall, button 24 from the right */
+.faq__cta--row .h2 { font-size: 2.431vw; line-height: 1.14; }                            /* h3 size */
 
 /* ---------- header (fixed, 1274 wide pill centred 7 from the top) ---------- */
 .header { position: fixed; z-index: 50; top: 0.486vw; left: 50%; translate: -50% 0; width: 88.472vw; height: 3.056vw;   /* 7, 1274, 44 (14 + label line + 14) */
@@ -451,8 +454,25 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
     radial-gradient(ellipse 42% 68% at 0% 92%, rgba(160, 70, 235, 0.9), rgba(160, 70, 235, 0) 75%),
     radial-gradient(ellipse 42% 64% at 100% 92%, rgba(225, 95, 150, 0.8), rgba(225, 95, 150, 0) 75%),
     linear-gradient(180deg, rgba(20, 28, 60, 0), #141C3C 22%, #1B2350 55%, #2A2A5C); }
-.page-hero--plain .page-hero__title { max-width: 53.472vw; margin-inline: auto; }       /* 770: "for" ends the first line */
+.page-hero--plain .page-hero__title { max-width: 59.028vw; margin-inline: auto; }       /* 850: wide enough for "from an authorised dealer" (800), narrow enough that a second line starts */
 .page-hero--plain .page-hero__text { max-width: 35.833vw; margin-top: 2.431vw; }         /* 516 wide, 35 below the title */
+/* "Glow: blue" (AutoCount): the same stage and dome in blue */
+.page-hero--plain.page-hero--blue::before {
+  background:
+    radial-gradient(circle 161.25vw at 50% 199.583vw, var(--bg) calc(100% - 1px), transparent 100%),
+    radial-gradient(ellipse 34% 105% at 0% 62%, rgba(6, 100, 165, 0.95), rgba(6, 100, 165, 0) 85%),
+    radial-gradient(ellipse 34% 105% at 100% 62%, rgba(6, 100, 165, 0.95), rgba(6, 100, 165, 0) 85%),
+    linear-gradient(180deg, rgba(1, 21, 34, 0), #021A2C 30%, #062B48 75%, #083556); }
+
+/* why-choose straight under a plain page hero (AutoCount): it sits on the hero's dome, so it has no dome or overlap of its own */
+.page-hero--plain + .why { margin-top: 0; padding-top: 3.403vw; padding-bottom: 7.847vw; overflow: visible; }  /* chip 74 below the dome top; 113 from the note to the next heading */
+.page-hero--plain + .why::before { content: none; }
+.page-hero--plain + .why .stem { --h: 5.694vw; }                                                 /* 82 */
+.page-hero--plain + .why .why__item { padding-bottom: 5.278vw; }                                /* 76: the card is 300 tall with three-line texts */
+.page-hero--plain + .why .why__item .h3 { min-height: 5.556vw; }                                /* two lines (80), so the texts line up */
+.why__note { margin-top: 1.875vw; color: var(--text-muted); }                                  /* 27 below the card */
+.why__note a { color: inherit; text-decoration: none; transition: color 0.3s; }
+.why__note a:is(:hover, :focus-visible) { color: var(--pink); }
 
 /* ---------- systems: two comparison cards on the page hero's dome (844 wide, 16 apart) ---------- */
 .systems { position: relative; padding: 0 0 6.944vw; text-align: center; }               /* positioned, so it paints over the hero's glow layer (which runs past the hero); 100 below the cards */
@@ -460,13 +480,21 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 .systems .stem { --h: 4.306vw; margin: 1.181vw auto 0.819vw; }                            /* 62 long, 17 below the chip */
 .systems__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.111vw; width: 58.611vw; margin: 3.958vw auto 0; text-align: left; } /* 844, 57 below the heading */
 .system-card { display: flex; flex-direction: column; padding: 2.361vw 1.944vw 2.778vw; border-radius: 0.694vw; background: #0F1E30; } /* 34 top, 28 sides, 40 bottom */
-.system-card__rows { margin: 1.389vw 0 0; }                                               /* 20 below the title */
+.system-card__rows { margin: 1.389vw 0 2.431vw; }                                         /* 20 below the title; the rule at least 35 below */
 .system-card__rows > div + div { margin-top: 1.528vw; }                                   /* 22 between rows */
 .system-card :is(dt, .system-card__price .h5) { font-size: 0.625vw; line-height: 1.5; text-transform: uppercase; letter-spacing: 0.04em; } /* 9px mono labels */
 .system-card dd { margin: 0.417vw 0 0; color: var(--text-muted); }                        /* 6 below the label */
 .system-card__price { display: flex; align-items: center; gap: 1.944vw; margin-top: auto; padding-top: 0.694vw; }  /* 28 label to price, 10 below the rule */
-.system-card__rows + .system-card__price { margin-top: 2.431vw; border-top: 1px dotted rgba(255, 255, 255, 0.35); } /* rule 35 below the rows */
+.system-card__rows + .system-card__price { border-top: 1px dotted rgba(255, 255, 255, 0.35); } /* margin-top: auto keeps the price line at the bottom of shorter cards */
 .system-card__price .h3 { color: #939AA2; }                                              /* muted text on the card, opaque: the heading reveal drops alpha */
+.system-card dd:first-child { margin-top: 0; }                                            /* a row with no label */
+/* three or more cards (AutoCount pricing): the full width, 20 from the sides, 15 apart */
+.systems__grid:has(> :nth-child(3)) { grid-template-columns: repeat(3, 1fr); gap: 1.042vw; width: auto; margin: 2.639vw 1.389vw 0; } /* 38 below the heading */
+.systems__grid:has(> :nth-child(3)) .system-card { padding: 2.569vw 2.083vw 2.431vw; }    /* 37 top, 30 sides, 35 bottom */
+.systems__grid:has(> :nth-child(3)) .system-card__rows { margin: 2.639vw 0 3.194vw; }     /* 38 below the title; the rule at least 46 below */
+.systems__grid:has(> :nth-child(3)) .system-card__price { gap: 1.389vw; }                 /* 20 label to price */
+.systems:has(.systems__grid > :nth-child(3)) .stem { --h: 5.347vw; }                       /* 77 */
+.systems .notes { margin-top: 3.264vw; }                                                /* 47 below the cards */
 
 /* ---------- extras: one card of four columns (icon, title, text), 20 from the sides ---------- */
 .extras { padding: 0 1.389vw 15.208vw; text-align: center; }                              /* 219 from the card to the FAQ */
@@ -475,8 +503,19 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 .extras__item:first-child { padding-left: 1.528vw; }                                      /* 22 from the card edge */
 .extras__item + .extras__item::before { content: ""; position: absolute; left: 0; top: 3.194vw; bottom: 3.056vw; border-left: 1px dotted rgba(255, 255, 255, 0.35); } /* 46 from the top, 44 from the bottom */
 .extras__icon { display: block; width: 2.222vw; height: 2.222vw; object-fit: contain; }   /* 32 */
-.extras__item .h3 { max-width: 15.278vw; min-height: 5.556vw; margin-top: 1.875vw; }       /* 220 wide, so longer titles wrap; two lines (80) tall, so the texts line up; 27 below the icon */
-.extras__item .body { max-width: 18.056vw; margin-top: 1.25vw; color: var(--text-muted); } /* 260 wide, 18 below the title */
+.extras__item .h3 { max-width: 19.097vw; min-height: 5.556vw; margin-top: 1.875vw; }       /* 275 wide, so longer titles wrap; two lines (80) tall, so the texts line up; 27 below the icon */
+.extras__item .body { max-width: 18.056vw; min-height: 5.556vw; margin-top: 1.25vw; color: var(--text-muted); } /* 260 wide, 18 below the title; four lines tall, so the card is 322 */
+.extras:has(.notes) { padding-bottom: 6.944vw; }                                         /* 100 to the footer */
+.extras .notes { margin-top: 3.611vw; }                                                   /* 52 below the card */
+
+/* ---------- notes: up to two columns under a card (extras, systems), each an optional chip or title, text and button ---------- */
+.notes { display: grid; grid-template-columns: 26.389vw 26.389vw; justify-content: center; column-gap: 6.667vw; text-align: left; } /* 380 columns, 96 apart */
+.note { position: relative; display: flex; flex-direction: column; align-items: flex-start; }
+.note + .note::before { content: ""; position: absolute; left: -3.333vw; top: 0; bottom: 0; border-left: 1px dotted rgba(255, 255, 255, 0.35); } /* in the middle of the gap */
+.note .chip { padding: 0.417vw 0.59vw; }                                                  /* 9px, chip 22 tall */
+.note .body { margin-top: 1.25vw; color: var(--text-muted); }                             /* 18 below the chip */
+.note .h4 + .body { margin-top: 0.486vw; }                                                /* 7 below a title */
+.note .btn { margin-top: 2.292vw; }                                                       /* 33 below the text */
 
 /* ---------- arrow link: label + pink pill with the dot arrow; the whole thing is the link ---------- */
 .arrow-link { display: inline-flex; align-items: center; gap: 0.729vw; color: #fff; text-decoration: none; text-transform: uppercase; }  /* 10.5 label to pill */

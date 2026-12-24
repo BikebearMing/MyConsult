@@ -58,7 +58,8 @@
             "name": "cta_text",
             "type": "textarea",
             "rows": 3,
-            "new_lines": ""
+            "new_lines": "",
+            "instructions": "Leave empty for a one-row box: title on the left, button on the right."
         },
         {
             "key": "field_faq_cta_button",
@@ -78,5 +79,5 @@
         ]
     ],
     "active": true,
-    "modified": 1795681059
+    "modified": 1798110000
 }

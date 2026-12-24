@@ -1,5 +1,7 @@
 <?php
-// Dome-topped section: intro, then one card of up to three columns.
+// Dome-topped section: intro, then one card of up to three columns, then an optional note.
+// Straight under a "Hide orb" page hero it sits on the hero's dome instead (css: .page-hero--plain + .why).
+$link = get_field('note_link');
 ?>
 <section class="why"<?= mc_anchor($block) ?>>
   <span class="chip"><?= esc_html(get_field('chip')) ?></span>
@@ -15,4 +17,7 @@
     </article>
     <?php endforeach; ?>
   </div>
+  <?php if (get_field('note') || !empty($link['url'])): ?>
+  <p class="body why__note"><?= esc_html(get_field('note')) ?><?php if (!empty($link['url'])): ?> <a href="<?= esc_url($link['url']) ?>"<?= $link['target'] ? ' target="_blank" rel="noopener"' : '' ?>><?= esc_html($link['title']) ?></a><?php endif; ?></p>
+  <?php endif; ?>
 </section>

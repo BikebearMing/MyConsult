@@ -1,5 +1,6 @@
 <?php
-// Title, then one card of icon columns (four to a row, dotted dividers between them).
+// Title, then one card of icon columns (four to a row, dotted dividers between them), then optional notes in two columns.
+$notes = get_field('notes') ?: [];
 ?>
 <section class="extras"<?= mc_anchor($block) ?>>
   <h2 class="h2"><?= esc_html(get_field('title')) ?></h2>
@@ -12,4 +13,14 @@
     </article>
     <?php endforeach; ?>
   </div>
+  <?php if ($notes): ?>
+  <div class="notes">
+    <?php foreach ($notes as $n): ?>
+    <div class="note">
+      <?php if ($n['chip']): ?><span class="chip"><?= esc_html($n['chip']) ?></span><?php endif; ?>
+      <p class="body"><?= esc_html($n['text']) ?></p>
+    </div>
+    <?php endforeach; ?>
+  </div>
+  <?php endif; ?>
 </section>

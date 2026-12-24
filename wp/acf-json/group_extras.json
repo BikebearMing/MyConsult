@@ -45,6 +45,32 @@
                     "new_lines": ""
                 }
             ]
+        },
+        {
+            "key": "field_extras_notes",
+            "label": "Notes",
+            "name": "notes",
+            "type": "repeater",
+            "layout": "table",
+            "button_label": "Add note",
+            "max": 2,
+            "instructions": "Optional. Shown in two columns under the card.",
+            "sub_fields": [
+                {
+                    "key": "field_extras_notes_chip",
+                    "label": "Chip",
+                    "name": "chip",
+                    "type": "text"
+                },
+                {
+                    "key": "field_extras_notes_text",
+                    "label": "Text",
+                    "name": "text",
+                    "type": "textarea",
+                    "rows": 4,
+                    "new_lines": ""
+                }
+            ]
         }
     ],
     "location": [
@@ -57,5 +83,5 @@
         ]
     ],
     "active": true,
-    "modified": 1798085000
+    "modified": 1798100000
 }

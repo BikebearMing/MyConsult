@@ -13,6 +13,7 @@ $toggle = '<span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20
     <?php endforeach; ?>
   </div>
   <?php if (get_field('cta_title')): // optional box under the questions ?>
+  <?php if (get_field('cta_text')): ?>
   <div class="faq__cta" data-reveal>
     <h2 class="h2"><?= wp_kses_post(get_field('cta_title')) ?></h2>
     <div class="faq__cta-body">
@@ -20,5 +21,11 @@ $toggle = '<span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20
       <?= mc_btn(get_field('cta_button')) ?>
     </div>
   </div>
+  <?php else: // no text: one row, title left, button right ?>
+  <div class="faq__cta faq__cta--row" data-reveal>
+    <h2 class="h2"><?= wp_kses_post(get_field('cta_title')) ?></h2>
+    <?= mc_btn(get_field('cta_button')) ?>
+  </div>
+  <?php endif; ?>
   <?php endif; ?>
 </section>

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoCount | Myconsult</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Site header (theme template part, not an ACF block)
+     logo: custom logo (assets/Myconsult-logo.svg); menu: wp_nav_menu('primary') (2nd level = dropdown; a 2nd-level item with children = a titled column);
+     button: ACF options page, header_cta (link) -->
+<header class="header">
+  <a class="header__logo" href="/"><img src="assets/Myconsult-logo.svg" alt="Myconsult" width="114" height="33"></a>
+  <nav class="header__nav" aria-label="Main">
+    <ul>
+      <li><a href="#" class="button_label" data-delay="0.3">About</a></li>
+      <li class="has-sub"><a href="#" class="button_label" data-delay="0.35" aria-haspopup="true">Accounting Software</a>
+        <div class="header__sub">
+          <ul>
+            <li><a href="#">AutoCount</a></li>
+            <li><a href="#">SQL Accounting</a></li>
+            <li><a href="#">Compare AutoCount vs SQL</a></li>
+          </ul>
+        </div>
+      </li>
+      <li><a href="#" class="button_label" data-delay="0.4">Payroll Software</a></li>
+      <li><a href="#" class="button_label" data-delay="0.45">Outsourced Accounting</a></li>
+      <li><a href="#" class="button_label" data-delay="0.5">E-Invoice</a></li>
+      <li class="has-sub"><a href="#" class="button_label" data-delay="0.55" aria-haspopup="true">Knowledge Hub</a>
+        <div class="header__sub">
+          <div class="header__sub-group">
+            <span class="header__sub-title">By product</span>
+            <ul>
+              <li><a href="#">AutoCount</a></li>
+              <li><a href="#">SQL Accounting</a></li>
+              <li><a href="#">SQL Payroll</a></li>
+            </ul>
+          </div>
+          <div class="header__sub-group">
+            <span class="header__sub-title">By topic</span>
+            <ul>
+              <li><a href="#">E-Invoice &amp; MyInvois</a></li>
+              <li><a href="#">Implementation &amp; Setup</a></li>
+              <li><a href="#">Outsourced Accounting &amp; Payroll, Compliance</a></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li><a href="#" class="button_label" data-delay="0.6">Case Studies</a></li>
+    </ul>
+  </nav>
+  <a class="btn header__btn" href="#"><span class="button_label" data-delay="0.65">Book a Free Consultation</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+</header>
+
+<!-- ACF block: page-hero, with "Hide orb" on and Glow: blue
+     fields: title (text), breadcrumb (text, optional), breadcrumb_parent (link, optional: a middle breadcrumb),
+             heading (textarea, empty here), text (textarea, line breaks kept), hide_orb (true/false), glow (select: violet | blue) -->
+<section class="page-hero page-hero--plain page-hero--blue">
+  <nav class="h5 page-hero__crumbs" aria-label="Breadcrumb" data-delay="0"><a href="index.html">Home</a> / <a href="accounting-software.html">Accounting Software Hub</a> / <span aria-current="page">AutoCount</span></nav>
+  <h1 class="h1 page-hero__title" data-delay="0.2">AutoCount Accounting, from an authorised dealer</h1>
+  <p class="body page-hero__text" data-delay="0.7">AutoCount is a Malaysian accounting system built for businesses with<br>stock, outlets and plans to grow. Myconsult has been an authorised<br>AutoCount dealer since 2013.</p>
+</section>
+
+<!-- ACF block: why-choose (straight under a "Hide orb" page hero it sits on the hero's dome: no dome of its own)
+     fields: chip (text), title (text), text (textarea), list_chip (text, empty here), items (repeater: title (line breaks kept), text (textarea)),
+             note (text, optional), note_link (link, optional; added to the end of the note) -->
+<section class="why">
+  <span class="chip">Services</span>
+  <i class="stem" aria-hidden="true"></i>
+  <h2 class="h2">Who AutoCount suits</h2>
+  <p class="body why__text">We usually recommend AutoCount when:</p>
+  <div class="why__card">
+    <article class="why__item">
+      <h3 class="h3">You sell directly to<br>consumers.</h3>
+      <p class="body">Retail and F&amp;B businesses benefit from its multi-outlet handling and integrated POS, so counter sales reach the accounts without rekeying.</p>
+    </article>
+    <article class="why__item">
+      <h3 class="h3">Your stock is<br>complicated.</h3>
+      <p class="body">Consignment stock and batch number tracking are where AutoCount pulls ahead.</p>
+    </article>
+    <article class="why__item">
+      <h3 class="h3">You plan to grow.</h3>
+      <p class="body">If you expect to add outlets, stock lines or staff, starting on AutoCount avoids migrating systems later.</p>
+    </article>
+  </div>
+  <p class="body why__note">If your business is a service business with no stock and simple needs, SQL Accounting is often the better fit. <a href="#">See AutoCount vs SQL Accounting</a></p>
+</section>
+
+<!-- ACF block: extras, with notes
+     fields: title (text), items (repeater: icon (image), title (line breaks kept), text (textarea)),
+             notes (repeater, optional: chip (text), text (textarea)), shown in two columns under the card
+     The prototype icons (assets/icons/outlet|inventory|grow|einvoice-ready.svg) are placeholders; on the live site they are Media Library uploads. -->
+<section class="extras">
+  <h2 class="h2">What AutoCount does well</h2>
+  <div class="extras__card">
+    <article class="extras__item">
+      <img class="extras__icon" src="assets/icons/outlet.svg" alt="" width="32" height="32">
+      <h3 class="h3">Multi-outlet retail and F&amp;B</h3>
+      <p class="body">with POS sales flowing into the accounts.</p>
+    </article>
+    <article class="extras__item">
+      <img class="extras__icon" src="assets/icons/inventory.svg" alt="" width="32" height="32">
+      <h3 class="h3">Inventory depth</h3>
+      <p class="body">consignment stock and batch tracking, alongside everyday stock in and out.</p>
+    </article>
+    <article class="extras__item">
+      <img class="extras__icon" src="assets/icons/grow.svg" alt="" width="32" height="32">
+      <h3 class="h3">Room to grow</h3>
+      <p class="body">the same system as you add outlets, users and stock lines.</p>
+    </article>
+    <article class="extras__item">
+      <img class="extras__icon" src="assets/icons/einvoice-ready.svg" alt="" width="32" height="32">
+      <h3 class="h3">e-Invoice ready</h3>
+      <p class="body">connects to LHDN’s MyInvois portal.</p>
+    </article>
+  </div>
+  <div class="notes">
+    <div class="note">
+      <span class="chip">On-premise or cloud</span>
+      <p class="body">AutoCount runs on your own server, with remote access set up through Serverlink if your team works outside the office. If you would rather not invest in hardware, AutoCount Cloud is an option.</p>
+    </div>
+    <div class="note">
+      <span class="chip">Proof</span>
+      <p class="body">a six-outlet retailer moved from ABSS and Excel to AutoCount with Myconsult and is still running it six years later.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ACF block: systems, with three cards and notes
+     fields: chip (text), title (text),
+             cards (repeater: title (text), rows (repeater: label (text, optional), text (textarea, line breaks kept)), price_label (text), price (text)),
+             notes (repeater, optional, max 2: title (text), text (textarea), button (link)), shown in two columns under the cards
+     Three or more cards fill the width (css: .systems__grid:has(> :nth-child(3))). -->
+<section class="systems">
+  <span class="chip">Software</span>
+  <i class="stem" aria-hidden="true"></i>
+  <h2 class="h2">Pricing and getting started</h2>
+  <div class="systems__grid">
+    <article class="system-card">
+      <h3 class="h3">Training &amp; Implementation</h3>
+      <dl class="system-card__rows">
+        <div><dd class="body">Database setup<br>12–15 hours of training<br>5 customised forms<br>Your first year of support</dd></div>
+      </dl>
+      <p class="system-card__price"><span class="h5">From</span> <span class="h3">RM2,000</span></p>
+    </article>
+    <article class="system-card">
+      <h3 class="h3">AutoCount software</h3>
+      <dl class="system-card__rows">
+        <div><dd class="body">Including half-day basic training</dd></div>
+      </dl>
+      <p class="system-card__price"><span class="h5">From</span> <span class="h3">RM2,499</span></p>
+    </article>
+    <article class="system-card">
+      <h3 class="h3">Complex implementation</h3>
+      <dl class="system-card__rows">
+        <div><dd class="body">For multiple companies or system customisation</dd></div>
+      </dl>
+      <p class="system-card__price"><span class="h5">From</span> <span class="h3">RM3,000</span></p>
+    </article>
+  </div>
+  <div class="notes">
+    <div class="note">
+      <h3 class="h4">Flexible Pricing Based on Your Needs</h3>
+      <p class="body">Your software price depends on the number of users and modules.</p>
+      <a class="btn" href="#"><span class="button_label">Implementation Details · Support Plans</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+    </div>
+    <div class="note">
+      <h3 class="h4">Seamless Support, Zero Switching Fees</h3>
+      <p class="body">Already on AutoCount through another dealer? We can take over your support with no switching fee.</p>
+      <a class="btn" href="#"><span class="button_label">Support Plans</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ACF block: faq (as on the other pages); the box under the questions has no text, so it is one row (faq__cta--row)
+     fields: title (textarea, line breaks kept), items (repeater: question (text), answer (textarea), open toggle),
+             cta_title (textarea, line breaks kept), cta_text (textarea, empty here), cta_button (link)
+     PLACEHOLDER answers: only the second answer comes from the design; the other four are written from this page's own copy. -->
+<section class="faq">
+  <h2 class="h2">Frequently Asked<br>Questions.</h2>
+  <div class="faq__list">
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">How much does AutoCount cost in Malaysia?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">AutoCount software starts from RM2,499, including half-day basic training. Training and implementation start from RM2,000, and complex implementations from RM3,000. The final price depends on the number of users and modules.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal open>
+      <summary><span class="h4">Is AutoCount suitable for retail and F&amp;B businesses?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Yes. Myconsult usually recommends AutoCount for retail and F&amp;B because of its multi-outlet handling and integrated POS.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">Can AutoCount handle consignment stock and batch tracking?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Yes. Consignment stock and batch number tracking are where AutoCount pulls ahead, alongside everyday stock in and out.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">Is AutoCount cloud-based?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">AutoCount usually runs on your own server, with remote access set up through Serverlink. If you would rather not invest in hardware, AutoCount Cloud is an option.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">How long does it take to implement AutoCount?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">It depends on your setup. A standard implementation covers database setup, 12–15 hours of training and 5 customised forms, and we agree the timeline with you before we start.</p>
+    </details>
+  </div>
+  <div class="faq__cta faq__cta--row" data-reveal>
+    <h2 class="h2">Full product specifications</h2>
+    <a class="btn" href="https://www.autocountsoft.com" target="_blank" rel="noopener"><span class="button_label">Autocountsoft.com</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+  </div>
+</section>
+
+<!-- Site footer (theme template part, not an ACF block)
+     ACF options page: cta_title (text), cta_button (link; opens the booking popup), phone (text), email (email),
+     contact_address (textarea), copyright (text); menus: wp_nav_menu('footer-solutions'), ('footer'), ('legal') -->
+<footer class="footer">
+  <div class="footer__brand" data-reveal>
+    <img class="footer__orb" src="assets/footer-orb.png" alt="" width="205" height="205">
+    <img class="footer__logo" src="assets/Myconsult-logo.svg" alt="Myconsult" width="114" height="33">
+  </div>
+
+  <div class="footer__main">
+    <div class="footer__card" data-reveal>
+      <div class="footer__cta">
+        <h2 class="h2">Book an Appointment</h2>
+        <a class="btn" href="#" data-booking><span class="button_label">Book a Free Consultation</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+      </div>
+      <div class="footer__contact">
+        <span class="chip">Contact details</span>
+        <p class="body"><a href="tel:+60376241906">03-7624 1906</a><br><a href="mailto:info@myconsult.com.my">info@myconsult.com.my</a></p>
+        <p class="body">D-12-3A, Menara Mitraland, Kota Damansara, 47810 Petaling Jaya, Selangor</p>
+      </div>
+    </div>
+
+    <div class="footer__links" data-reveal data-delay="0.15">
+      <span class="chip">Solutions</span>
+      <ul class="footer__solutions">
+        <li><a class="h3" href="#">Business Process Automation</a></li>
+        <li><a class="h3" href="#">Accounting &amp; Financial Solutions</a></li>
+        <li><a class="h3" href="#">Payroll &amp; HR Solutions</a></li>
+      </ul>
+      <ul class="footer__nav">
+        <li><a class="button_label" href="#">About</a></li>
+        <li><a class="button_label" href="#">Accounting Software</a></li>
+        <li><a class="button_label" href="#">Payroll Software</a></li>
+        <li><a class="button_label" href="#">Outsourced Accounting</a></li>
+        <li><a class="button_label" href="#">e-Invoice</a></li>
+        <li><a class="button_label" href="#">Knowledge Hub</a></li>
+        <li><a class="button_label" href="#">Case Studies</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__legal">
+    <p class="body">&copy; 2026 Myconsult Sdn Bhd.</p>
+    <a class="body" href="#">Privacy Policy</a>
+    <a class="body" href="#">Terms &amp; Conditions</a>
+  </div>
+
+  <dialog class="booking" data-script="https://asset-tidycal.b-cdn.net/js/embed.js" aria-label="Book an appointment" data-lenis-prevent>
+    <button class="booking__close" type="button" aria-label="Close"></button>
+    <div class="tidycal-embed" data-path="husna/30-minute-meeting"></div>
+  </dialog>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

@@ -56,6 +56,21 @@
                     "new_lines": ""
                 }
             ]
+        },
+        {
+            "key": "field_why_choose_note",
+            "label": "Note",
+            "name": "note",
+            "type": "text",
+            "instructions": "Optional line under the card."
+        },
+        {
+            "key": "field_why_choose_note_link",
+            "label": "Note link",
+            "name": "note_link",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Optional. Added to the end of the note."
         }
     ],
     "location": [
@@ -68,5 +83,5 @@
         ]
     ],
     "active": true,
-    "modified": 1795668135
+    "modified": 1798100000
 }

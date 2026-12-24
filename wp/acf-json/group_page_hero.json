@@ -17,6 +17,14 @@
             "instructions": "Optional. The last breadcrumb, when it should differ from the title (e.g. a short page name above a longer heading). Leave empty to use the title."
         },
         {
+            "key": "field_page_hero_breadcrumb_parent",
+            "label": "Breadcrumb parent",
+            "name": "breadcrumb_parent",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Optional. A middle breadcrumb between Home and this page (e.g. Accounting Software Hub on the AutoCount page)."
+        },
+        {
             "key": "field_page_hero_heading",
             "label": "Heading",
             "name": "heading",
@@ -41,6 +49,20 @@
             "ui": 1,
             "default_value": 0,
             "instructions": "Hides the ring and orb: the text sits under the title and the dome moves down (as on Accounting Software). Leave Heading empty with this on."
+        },
+        {
+            "key": "field_page_hero_glow",
+            "label": "Glow",
+            "name": "glow",
+            "type": "select",
+            "choices": {
+                "violet": "Violet and pink",
+                "blue": "Blue"
+            },
+            "default_value": "violet",
+            "return_format": "value",
+            "ui": 0,
+            "instructions": "Colour of the glow above the dome. Only used with Hide orb on."
         }
     ],
     "location": [
@@ -53,5 +75,5 @@
         ]
     ],
     "active": true,
-    "modified": 1798090000
+    "modified": 1798100000
 }

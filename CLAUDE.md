@@ -2,7 +2,8 @@
 
 Marketing site for MyConsult, a Malaysian accounting consultancy. Live on WordPress at
 https://myconsult.bear-demo.com (staging/demo host). Pages: Home (live), About (live as page ID 44, slug `about`; prototype `about.html`),
-Accounting Software (prototype `accounting-software.html`: page-hero, systems, extras, faq; not yet created in WordPress).
+Accounting Software (live as page ID 94, slug `accounting-software`; prototype `accounting-software.html`),
+AutoCount (prototype `autocount.html`; not yet in WordPress).
 
 ## How the project is set up
 
@@ -13,7 +14,7 @@ There are two copies of the site, and the work flows one way:
    `wp/build.sh` zips `wp/` together with the prototype's `css/`, `js/` and `assets/` into `dist/myconsult.zip`.
 
 CSS and JS exist **only** in `css/` and `js/`; the theme has no copy of them. Section markup is the exception: it lives in two places,
-`index.html` / `about.html` / `accounting-software.html` and the theme's `render.php` files, so a markup change must be made in both.
+the prototype pages and the theme's `render.php` files, so a markup change must be made in both.
 
 Content (text, images, links) does **not** live in the repo. It lives in the WordPress Home page's blocks and the
 "Site settings" options page, and the client edits it there.
@@ -21,7 +22,7 @@ Content (text, images, links) does **not** live in the repo. It lives in the Wor
 ## Repo map
 
 ```
-index.html, about.html, accounting-software.html
+index.html, about.html, accounting-software.html, autocount.html
                            prototype pages; each <section> starts with a comment naming its ACF block and fields
 css/style.css              all styles (desktop, vw-based, see Conventions)
 js/main.js                 Lenis smooth scroll, GSAP text/section reveals, logo marquee, card-image fade-ins
@@ -51,18 +52,18 @@ dist/myconsult.zip         last built theme (build output)
 | Block (`acf/...`) | Fields |
 |---|---|
 | `hero` | eyebrow, title, text, arc_left_label, arc_right_label (side cards are decorative, hard-coded) |
-| `page-hero` | title (falls back to the page title), breadcrumb (optional; the last breadcrumb, falls back to the title), heading, text (line breaks kept), hide_orb (no ring/orb, text right under the title, dome lower: `.page-hero--plain`); ring and orb are decorative |
-| `extras` | title, items, labelled "Columns" (repeater: icon (Media Library image, white, shown 32 px), title (line breaks kept), text); four to a row |
-| `systems` | chip, title, cards (repeater: title, rows (repeater: label, text (line breaks kept)), price_label, price (price line shows only when filled)) |
+| `page-hero` | title (falls back to the page title), breadcrumb (optional; the last breadcrumb, falls back to the title), breadcrumb_parent (optional link: a middle breadcrumb), heading, text (line breaks kept), hide_orb (no ring/orb, text right under the title, dome lower: `.page-hero--plain`), glow (violet | blue; blue only with hide_orb: `.page-hero--blue`); ring and orb are decorative |
+| `extras` | title, items, labelled "Columns" (repeater: icon (Media Library image, white, shown 32 px), title (line breaks kept), text); four to a row; notes (repeater, max 2: chip, text), two columns under the card |
+| `systems` | chip, title, cards (repeater: title, rows (repeater: label (optional), text (line breaks kept)), price_label, price (price line shows only when filled)), notes (repeater, max 2: title, text, button). Two cards sit centred, three or more fill the width |
 | `what-we-do` | chip, title, cards (repeater: image_back, image_front (Media Library images; position and tilt come from the card's place in the row), title (line breaks kept), links (repeater: link), note (line breaks kept, optional)) |
-| `why-choose` | chip, title, text, list_chip, items, labelled "Columns" (repeater: title (line breaks kept), text) |
+| `why-choose` | chip, title, text, list_chip, items, labelled "Columns" (repeater: title (line breaks kept), text), note, note_link (optional line under the card). Straight under a hide_orb page hero it drops its own dome (`.page-hero--plain + .why`) |
 | `leadership` | title, people (repeater: photo, name, role (line breaks kept), bio, linkedin, youtube; an icon shows only when its link is filled) |
 | `partners` | title, groups (repeater: title, text (both keep line breaks), logos (repeater: logo, name)), cert_logo, cert_label, cert_text |
 | `about-intro` | location (optional, pin icon), chip (optional, sits in the title's first-line indent), title (line breaks kept), text, stats (repeater: value, label (line breaks kept)), button (link) |
 | `logos` | label, logos (repeater: logo image, name, gap in design px) |
 | `services` | chip, title, text, slides, labelled "Cards" (repeater: image_back, image_front, title, points repeater, button) |
 | `case-studies` | chip, title, cases (repeater: image, title, text, solution, results, link) |
-| `faq` | title (line breaks kept), items (repeater: question, answer, open toggle), optional box under the questions: cta_title (line breaks kept), cta_text, cta_button |
+| `faq` | title (line breaks kept), items (repeater: question, answer, open toggle), optional box under the questions: cta_title (line breaks kept), cta_text, cta_button (with no cta_text the box is one row: `.faq__cta--row`) |
 
 - **Site settings** (options page): header_cta, cta_title, cta_address, cta_button, phone, email, contact_address,
   copyright (the year is added automatically).
@@ -84,6 +85,7 @@ dist/myconsult.zip         last built theme (build output)
 - **Editing fields:** edit the JSON in `wp/acf-json/` (bump `modified`), rebuild and deploy. Editing field groups in
   wp-admin writes to the server's copy, which the next theme upload overwrites. If someone changed fields in wp-admin,
   use ACF's sync/export first.
+- **Notes** (`.notes` / `.note`): the two-column chip-or-title + text + button row under a card, shared by `extras` and `systems`.
 - **Blue glow + curve between sections** (home services/case studies, about what-we-do/why-choose): the upper section carries the
   whole gradient (`transparent calc(100% - Nvw), #045A93`, to its very bottom, with 8vw extra bottom padding); the lower section has
   no background, `margin-top: -8vw`, and a `::before` dome, so the curve is cut out of one continuous gradient. Don't split the

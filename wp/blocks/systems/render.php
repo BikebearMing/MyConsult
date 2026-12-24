@@ -1,5 +1,7 @@
 <?php
-// Sits on the page hero's dome: chip, title, then comparison cards (labelled rows, optional price line).
+// Chip, title, then comparison cards (labelled rows, optional price line), then optional notes in two columns.
+// Two cards sit centred; three or more fill the width (css: .systems__grid:has(> :nth-child(3))).
+$notes = get_field('notes') ?: [];
 ?>
 <section class="systems"<?= mc_anchor($block) ?>>
   <?php if (get_field('chip')): ?><span class="chip"><?= esc_html(get_field('chip')) ?></span>
@@ -12,7 +14,7 @@
       <?php if (!empty($c['rows'])): ?>
       <dl class="system-card__rows">
         <?php foreach ($c['rows'] as $r): ?>
-        <div><dt class="h5"><?= esc_html($r['label']) ?></dt><dd class="body"><?= wp_kses_post($r['text']) ?></dd></div>
+        <div><?php if ($r['label']): ?><dt class="h5"><?= esc_html($r['label']) ?></dt><?php endif; ?><dd class="body"><?= wp_kses_post($r['text']) ?></dd></div>
         <?php endforeach; ?>
       </dl>
       <?php endif; ?>
@@ -20,4 +22,15 @@
     </article>
     <?php endforeach; ?>
   </div>
+  <?php if ($notes): ?>
+  <div class="notes">
+    <?php foreach ($notes as $n): ?>
+    <div class="note">
+      <?php if ($n['title']): ?><h3 class="h4"><?= esc_html($n['title']) ?></h3><?php endif; ?>
+      <p class="body"><?= esc_html($n['text']) ?></p>
+      <?= mc_btn($n['button']) ?>
+    </div>
+    <?php endforeach; ?>
+  </div>
+  <?php endif; ?>
 </section>

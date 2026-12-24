@@ -1,6 +1,13 @@
-<?php $title = get_field('title') ?: get_the_title(); $crumb = get_field('breadcrumb') ?: $title; $plain = get_field('hide_orb'); // the ring and orb are decorative (theme asset) ?>
-<section class="page-hero<?= $plain ? ' page-hero--plain' : '' ?>"<?= mc_anchor($block) ?>>
-  <nav class="h5 page-hero__crumbs" aria-label="Breadcrumb" data-delay="0"><a href="<?= esc_url(home_url('/')) ?>">Home</a> / <span aria-current="page"><?= esc_html($crumb) ?></span></nav>
+<?php
+$title = get_field('title') ?: get_the_title();
+$crumb = get_field('breadcrumb') ?: $title;
+$parent = get_field('breadcrumb_parent');
+$plain = get_field('hide_orb');
+$cls = 'page-hero' . ($plain ? ' page-hero--plain' : '') . ($plain && get_field('glow') === 'blue' ? ' page-hero--blue' : '');
+// the ring and orb are decorative (theme asset)
+?>
+<section class="<?= $cls ?>"<?= mc_anchor($block) ?>>
+  <nav class="h5 page-hero__crumbs" aria-label="Breadcrumb" data-delay="0"><a href="<?= esc_url(home_url('/')) ?>">Home</a> / <?php if (!empty($parent['url'])): ?><a href="<?= esc_url($parent['url']) ?>"><?= esc_html($parent['title']) ?></a> / <?php endif; ?><span aria-current="page"><?= esc_html($crumb) ?></span></nav>
   <h1 class="h1 page-hero__title" data-delay="0.2"><?= esc_html($title) ?></h1>
   <?php if (!$plain): ?>
   <div class="page-hero__orb" aria-hidden="true" data-reveal data-delay="0.5">
