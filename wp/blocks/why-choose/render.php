@@ -7,7 +7,7 @@ $link = get_field('note_link');
   <span class="chip"><?= esc_html(get_field('chip')) ?></span>
   <i class="stem" aria-hidden="true"></i>
   <h2 class="h2"><?= esc_html(get_field('title')) ?></h2>
-  <p class="body why__text"><?= esc_html(get_field('text')) ?></p>
+  <?php if (get_field('text')): ?><p class="body why__text"><?= esc_html(get_field('text')) ?></p><?php endif; ?>
   <?php if (get_field('list_chip')): ?><span class="chip why__chip"><?= esc_html(get_field('list_chip')) ?></span><?php endif; ?>
   <div class="why__card">
     <?php foreach (get_field('items') ?: [] as $i): ?>

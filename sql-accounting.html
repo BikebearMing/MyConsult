@@ -173,17 +173,17 @@
 </section>
 
 <!-- ACF block: faq (as on the other pages); the box under the questions has no text, so it is one row (faq__cta--row)
-     fields: title (textarea, line breaks kept), items (repeater: question (text), answer (textarea), open toggle),
+     fields: title (textarea, line breaks kept), items (repeater: question (text), answer (textarea)); the first question is always open,
              cta_title (textarea, line breaks kept), cta_text (textarea, empty here), cta_button (link)
      PLACEHOLDER answers: only the second answer comes from the design; the other five are written from this page's own copy. -->
 <section class="faq">
   <h2 class="h2">Frequently Asked<br>Questions.</h2>
   <div class="faq__list">
-    <details class="faq__item" name="faq" data-reveal>
+    <details class="faq__item" name="faq" data-reveal open>
       <summary><span class="h4">How much does SQL Accounting cost in Malaysia?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
       <p class="faq__answer">SQL Accounting software starts from RM1,499 for a single company, including half-day basic training. Training and implementation start from RM2,000, and complex implementations from RM3,000. SQL Cloud subscriptions start from RM79 a month.</p>
     </details>
-    <details class="faq__item" name="faq" data-reveal open>
+    <details class="faq__item" name="faq" data-reveal>
       <summary><span class="h4">Is SQL Accounting suitable for service businesses?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
       <p class="faq__answer">Yes. Myconsult usually recommends SQL Accounting for service businesses, because they have no stock and do not need AutoCount’s inventory features.</p>
     </details>

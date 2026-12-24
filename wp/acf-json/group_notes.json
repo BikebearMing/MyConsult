@@ -1,0 +1,73 @@
+{
+    "key": "group_notes",
+    "title": "Block: Notes",
+    "fields": [
+        {
+            "key": "field_notes_title",
+            "label": "Title",
+            "name": "title",
+            "type": "text"
+        },
+        {
+            "key": "field_notes_notes",
+            "label": "Notes",
+            "name": "notes",
+            "type": "repeater",
+            "layout": "block",
+            "button_label": "Add note",
+            "max": 2,
+            "instructions": "Shown in two columns.",
+            "sub_fields": [
+                {
+                    "key": "field_notes_notes_chip",
+                    "label": "Chip",
+                    "name": "chip",
+                    "type": "text",
+                    "instructions": "Optional."
+                },
+                {
+                    "key": "field_notes_notes_title",
+                    "label": "Title",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "Optional."
+                },
+                {
+                    "key": "field_notes_notes_text",
+                    "label": "Text",
+                    "name": "text",
+                    "type": "textarea",
+                    "rows": 4,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_notes_notes_button",
+                    "label": "Button",
+                    "name": "button",
+                    "type": "link",
+                    "return_format": "array",
+                    "instructions": "Optional. Link to #book to open the booking popup."
+                }
+            ]
+        },
+        {
+            "key": "field_notes_glow",
+            "label": "Blue glow",
+            "name": "glow",
+            "type": "true_false",
+            "ui": 1,
+            "instructions": "Blue glow at the sides and bottom; put a Why choose block straight after it, whose dome curves over the glow."
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/notes"
+            }
+        ]
+    ],
+    "active": true,
+    "modified": 1798200000
+}

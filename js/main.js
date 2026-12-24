@@ -19,6 +19,25 @@ Array.prototype.forEach.call(document.querySelectorAll('.services'), function (s
   go(0);
 });
 
+// ---------- factors slider ----------
+// The active card sits in the middle, open; the arrows or a click on another card move it (--i and .is-active, css/style.css).
+Array.prototype.forEach.call(document.querySelectorAll('.factors'), function (sec) {
+  var track = sec.querySelector('.factors__track'), nav = sec.querySelector('.factors__nav');
+  if (!track || !nav || track.children.length < 2) return;
+  var cards = track.children, i = Math.max(0, Array.prototype.indexOf.call(cards, track.querySelector('.is-active')));
+  var prev = nav.querySelector('[data-dir="-1"]'), next = nav.querySelector('[data-dir="1"]');
+  function go(n) {
+    i = Math.max(0, Math.min(cards.length - 1, n));
+    track.style.setProperty('--i', i);
+    prev.disabled = i === 0; next.disabled = i === cards.length - 1;
+    Array.prototype.forEach.call(cards, function (c, k) { c.classList.toggle('is-active', k === i); c.querySelector('.factor__body').inert = k !== i; });
+  }
+  nav.hidden = false;
+  nav.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) go(i + +b.dataset.dir); });
+  track.addEventListener('click', function (e) { var c = e.target.closest('.factor'); if (c) go(Array.prototype.indexOf.call(cards, c)); });
+  go(i);
+});
+
 (function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.gsap || !window.Lenis) return;
 

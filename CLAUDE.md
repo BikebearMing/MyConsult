@@ -3,7 +3,9 @@
 Marketing site for MyConsult, a Malaysian accounting consultancy. Live on WordPress at
 https://myconsult.bear-demo.com (staging/demo host). Pages: Home (live), About (live as page ID 44, slug `about`; prototype `about.html`),
 Accounting Software (live as page ID 94, slug `accounting-software`; prototype `accounting-software.html`),
-AutoCount (prototype `autocount.html`; not yet in WordPress).
+AutoCount (live as page ID 105, child of Accounting Software; prototype `autocount.html`),
+SQL Accounting (live as page ID 109, child of Accounting Software; prototype `sql-accounting.html`),
+AutoCount vs SQL Accounting (prototype `autocount-vs-sql.html`; not yet in WordPress, copy is placeholder).
 
 ## How the project is set up
 
@@ -22,7 +24,7 @@ Content (text, images, links) does **not** live in the repo. It lives in the Wor
 ## Repo map
 
 ```
-index.html, about.html, accounting-software.html, autocount.html
+index.html, about.html, accounting-software.html, autocount.html, sql-accounting.html, autocount-vs-sql.html
                            prototype pages; each <section> starts with a comment naming its ACF block and fields
 css/style.css              all styles (desktop, vw-based, see Conventions)
 js/main.js                 Lenis smooth scroll, GSAP text/section reveals, logo marquee, card-image fade-ins
@@ -63,7 +65,10 @@ dist/myconsult.zip         last built theme (build output)
 | `logos` | label, logos (repeater: logo image, name, gap in design px) |
 | `services` | chip, title, text, slides, labelled "Cards" (repeater: image_back, image_front, title, points repeater, button) |
 | `case-studies` | chip, title, cases (repeater: image, title, text, solution, results, link) |
-| `faq` | title (line breaks kept), items (repeater: question, answer, open toggle), optional box under the questions: cta_title (line breaks kept), cta_text, cta_button (with no cta_text the box is one row: `.faq__cta--row`) |
+| `factors` | title, cards (repeater: title (line breaks kept), text (blank line = new paragraph)), active (the card open at first, from 1). Slider: the open card is centred and shows its text, the others only their title; arrows or a click move it (`js/main.js`) |
+| `notes` | title, notes (repeater, max 2: chip, title, text, button (optional)), glow (blue glow at the sides and bottom; follow it with a why-choose block, whose dome curves over it) |
+| `text` | title, text (blank line = new paragraph), centred |
+| `faq` | title (line breaks kept), items (repeater: question, answer; the first is always open), optional box under the questions: cta_title (line breaks kept), cta_text, cta_button (with no cta_text the box is one row: `.faq__cta--row`) |
 
 - **Site settings** (options page): header_cta, cta_title, cta_address, cta_button, phone, email, contact_address,
   copyright (the year is added automatically).
@@ -92,7 +97,7 @@ dist/myconsult.zip         last built theme (build output)
 - **Editing fields:** edit the JSON in `wp/acf-json/` (bump `modified`), rebuild and deploy. Editing field groups in
   wp-admin writes to the server's copy, which the next theme upload overwrites. If someone changed fields in wp-admin,
   use ACF's sync/export first.
-- **Notes** (`.notes` / `.note`): the two-column chip-or-title + text + button row under a card, shared by `extras` and `systems`.
+- **Notes** (`.notes` / `.note`): the two-column chip-or-title + text + button row under a card, shared by `extras`, `systems` and the `notes` block. A button linking to `#book` opens the booking popup (`js/booking.js`).
 - **Blue glow + curve between sections** (home services/case studies, about what-we-do/why-choose): the upper section carries the
   whole gradient (`transparent calc(100% - Nvw), #045A93`, to its very bottom, with 8vw extra bottom padding); the lower section has
   no background, `margin-top: -8vw`, and a `::before` dome, so the curve is cut out of one continuous gradient. Don't split the

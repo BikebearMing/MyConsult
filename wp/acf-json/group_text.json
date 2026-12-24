@@ -1,0 +1,32 @@
+{
+    "key": "group_text",
+    "title": "Block: Text",
+    "fields": [
+        {
+            "key": "field_text_title",
+            "label": "Title",
+            "name": "title",
+            "type": "text"
+        },
+        {
+            "key": "field_text_text",
+            "label": "Text",
+            "name": "text",
+            "type": "textarea",
+            "rows": 6,
+            "new_lines": "",
+            "instructions": "A blank line starts a new paragraph."
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/text"
+            }
+        ]
+    ],
+    "active": true,
+    "modified": 1798200000
+}

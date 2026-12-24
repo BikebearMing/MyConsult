@@ -1,0 +1,61 @@
+{
+    "key": "group_factors",
+    "title": "Block: Factors (card slider)",
+    "fields": [
+        {
+            "key": "field_factors_title",
+            "label": "Title",
+            "name": "title",
+            "type": "text"
+        },
+        {
+            "key": "field_factors_cards",
+            "label": "Cards",
+            "name": "cards",
+            "type": "repeater",
+            "layout": "block",
+            "button_label": "Add card",
+            "min": 2,
+            "sub_fields": [
+                {
+                    "key": "field_factors_cards_title",
+                    "label": "Title",
+                    "name": "title",
+                    "type": "textarea",
+                    "rows": 2,
+                    "new_lines": "br",
+                    "instructions": "Line breaks are kept."
+                },
+                {
+                    "key": "field_factors_cards_text",
+                    "label": "Text",
+                    "name": "text",
+                    "type": "textarea",
+                    "rows": 6,
+                    "new_lines": "",
+                    "instructions": "A blank line starts a new paragraph. Shown only on the open card."
+                }
+            ]
+        },
+        {
+            "key": "field_factors_active",
+            "label": "Card open at first",
+            "name": "active",
+            "type": "number",
+            "min": 1,
+            "default_value": 2,
+            "instructions": "Counted from 1. The open card sits in the middle; visitors move it with the arrows or by clicking a card."
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/factors"
+            }
+        ]
+    ],
+    "active": true,
+    "modified": 1798200000
+}

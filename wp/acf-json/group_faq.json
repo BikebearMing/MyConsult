@@ -32,14 +32,6 @@
                     "type": "textarea",
                     "rows": 4,
                     "new_lines": ""
-                },
-                {
-                    "key": "field_faq_items_open",
-                    "label": "Open",
-                    "name": "open",
-                    "type": "true_false",
-                    "ui": 1,
-                    "instructions": "Open on page load."
                 }
             ]
         },
@@ -79,5 +71,5 @@
         ]
     ],
     "active": true,
-    "modified": 1798110000
+    "modified": 1798300000
 }

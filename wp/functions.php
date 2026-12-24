@@ -87,3 +87,12 @@ function mc_menu($location) {
 function mc_anchor($block) {
   return empty($block['anchor']) ? '' : ' id="' . esc_attr($block['anchor']) . '"';
 }
+
+// Textarea -> <p class="body"> paragraphs: a blank line starts a new paragraph (factors, text blocks).
+function mc_paras($text) {
+  $out = '';
+  foreach (preg_split('/\R\s*\R/', trim((string) $text)) as $p) {
+    if (trim($p) !== '') $out .= '<p class="body">' . esc_html(trim($p)) . '</p>';
+  }
+  return $out;
+}

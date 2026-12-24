@@ -128,17 +128,17 @@
 </section>
 
 <!-- ACF block: faq (same block and classes as the home and about pages; no CTA box here)
-     fields: title (textarea, line breaks kept), items (repeater: question (text), answer (textarea), open toggle),
+     fields: title (textarea, line breaks kept), items (repeater: question (text), answer (textarea)); the first question is always open,
              cta_title, cta_text, cta_button (left empty: the box shows only when it has a title)
      PLACEHOLDER answers: only the second answer comes from the design; the other four are written from this page's own copy. -->
 <section class="faq">
   <h2 class="h2">Frequently Asked<br>Questions.</h2>
   <div class="faq__list">
-    <details class="faq__item" name="faq" data-reveal>
+    <details class="faq__item" name="faq" data-reveal open>
       <summary><span class="h4">What accounting software does Myconsult sell?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
       <p class="faq__answer">AutoCount and SQL Accounting. Myconsult has been an authorised dealer for both since 2013, with more than 1,000 implementations.</p>
     </details>
-    <details class="faq__item" name="faq" data-reveal open>
+    <details class="faq__item" name="faq" data-reveal>
       <summary><span class="h4">Which is better for my business, AutoCount or SQL Accounting?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
       <p class="faq__answer">Myconsult usually recommends AutoCount for retail, F&amp;B and stock-heavy or fast-growing businesses, and SQL Accounting for service businesses with simpler, stable needs.</p>
     </details>
