@@ -1,11 +1,12 @@
 <?php
 // Dome-topped section: intro, then one card of up to three columns (four span the full width), then an optional note
+// ("Rule": a dotted line between each title and text), the note keeps its line breaks,
 // and optional notes in two columns (chip or title, text with blank-line paragraphs, button).
 // Straight under a "Hide orb" page hero it sits on the hero's dome instead (css: .page-hero--plain + .why).
 $link = get_field('note_link');
 $notes = get_field('notes') ?: [];
 ?>
-<section class="why"<?= mc_anchor($block) ?>>
+<section class="why<?= get_field('rule') ? ' why--rule' : '' ?>"<?= mc_anchor($block) ?>>
   <span class="chip"><?= esc_html(get_field('chip')) ?></span>
   <i class="stem" aria-hidden="true"></i>
   <h2 class="h2"><?= esc_html(get_field('title')) ?></h2>
@@ -20,7 +21,7 @@ $notes = get_field('notes') ?: [];
     <?php endforeach; ?>
   </div>
   <?php if (get_field('note') || !empty($link['url'])): ?>
-  <p class="body why__note"><?= esc_html(get_field('note')) ?><?php if (!empty($link['url'])): ?> <a href="<?= esc_url($link['url']) ?>"<?= $link['target'] ? ' target="_blank" rel="noopener"' : '' ?>><?= esc_html($link['title']) ?></a><?php endif; ?></p>
+  <p class="body why__note"><?= nl2br(esc_html(get_field('note'))) ?><?php if (!empty($link['url'])): ?> <a href="<?= esc_url($link['url']) ?>"<?= $link['target'] ? ' target="_blank" rel="noopener"' : '' ?>><?= esc_html($link['title']) ?></a><?php endif; ?></p>
   <?php endif; ?>
   <?php if ($notes): ?>
   <div class="notes">

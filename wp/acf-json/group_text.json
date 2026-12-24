@@ -3,6 +3,13 @@
     "title": "Block: Text",
     "fields": [
         {
+            "key": "field_text_chip",
+            "label": "Chip",
+            "name": "chip",
+            "type": "text",
+            "instructions": "Optional. Shown above the title, with the stem."
+        },
+        {
             "key": "field_text_title",
             "label": "Title",
             "name": "title",
@@ -28,5 +35,5 @@
         ]
     ],
     "active": true,
-    "modified": 1798200000
+    "modified": 1798700000
 }

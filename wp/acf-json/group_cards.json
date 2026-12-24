@@ -15,7 +15,7 @@
             "type": "repeater",
             "layout": "block",
             "button_label": "Add card",
-            "instructions": "Three to a row.",
+            "instructions": "Three to a row; four cards sit four to a row.",
             "sub_fields": [
                 {
                     "key": "field_cards_cards_title",
@@ -37,6 +37,15 @@
             ]
         },
         {
+            "key": "field_cards_note",
+            "label": "Note",
+            "name": "note",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "",
+            "instructions": "Optional. A centred line under the cards."
+        },
+        {
             "key": "field_cards_glow",
             "label": "Blue glow",
             "name": "glow",
@@ -55,5 +64,5 @@
         ]
     ],
     "active": true,
-    "modified": 1798400000
+    "modified": 1798800000
 }

@@ -600,6 +600,8 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 /* four columns (support: switching steps): the card spans the width, 24 from the sides as .extras; titles two lines tall (80), so the texts line up */
 .why__card:has(> :nth-child(4)) { grid-template-columns: repeat(4, 1fr); margin-inline: calc(var(--gutter) - 5.694vw); }
 .why__card:has(> :nth-child(4)) .why__item .h3 { min-height: 5.556vw; }
+/* "Rule" (Outsourced Accounting pricing): a dotted line between each column's title and text, 40 under the titles */
+.why--rule .why__item .body { margin-top: var(--space-m); padding-top: var(--space-s); border-top: 1px dotted rgba(255, 255, 255, 0.35); }
 .why__item { position: relative; padding: var(--space-m) 1.389vw var(--space-m) var(--space-m); } /* copy 40 after the divider */
 .why__item:first-child { padding-left: var(--card-pad-x); }
 .why__item + .why__item::before { content: ""; position: absolute; left: 0; top: var(--space-m); bottom: var(--space-m); border-left: 1px dotted rgba(255, 255, 255, 0.35); }
@@ -657,24 +659,39 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 @media (prefers-reduced-motion: reduce) { .factors__track, .factor { transition: none; } .factor .h3 { animation: none; } }
 .factors__nav { display: flex; justify-content: center; gap: 1.181vw; margin-top: var(--space-m); }
 
-/* the cards section (below) shares the notes section's glow, so its padding comes first */
+/* the cards and steps sections (below) share the notes section's glow, so their padding comes first */
 .cards-section { padding: 0 var(--gutter) var(--space-section); text-align: center; }
+.steps-section { padding: 0 5.694vw var(--space-section); text-align: center; }               /* 82 from the sides */
 
 /* ---------- notes section: a title, then the shared two-column notes (chip or title, text, button) ---------- */
 .notes-section { padding: 0 var(--gutter) var(--space-section); text-align: center; }
 /* "Glow" on: blue at the sides and the bottom, which the next section's dome (why-choose) curves over */
-.notes-section--glow, .cards-section--glow { padding-top: var(--space-section); padding-bottom: 20vw;
+.notes-section--glow, .cards-section--glow, .steps-section--glow { padding-top: var(--space-section); padding-bottom: 20vw;
   background: radial-gradient(ellipse 34% 75% at 50% 42%, var(--bg) 30%, rgba(1, 21, 34, 0) 100%),
               linear-gradient(to bottom, rgba(4, 90, 147, 0) 0, rgba(4, 90, 147, 0.8) 55%, #045A93); }
 
 /* ---------- text section: a title and centred paragraphs ---------- */
-.text-section { padding: 0 var(--sidepadding-m) var(--space-section); text-align: center; }
+.text-section { position: relative; padding: 0 var(--sidepadding-m) var(--space-section); text-align: center; }   /* positioned, so it paints over a plain hero's glow layer (Outsourced Accounting) */
 .text-section .body { max-width: 44.444vw; margin: var(--space-s) auto 0; color: var(--text-muted); }   /* 640 wide */
 .factors:has(+ .notes-section--glow) { padding-bottom: 0; }                               /* the glow starts under the arrows and holds the gap itself */
-.systems:has(+ .cards-section--glow) { padding-bottom: 0; }
+.systems:has(+ .cards-section--glow), .cards-section:has(+ .steps-section--glow) { padding-bottom: 0; }   /* the glow section holds the gap itself */
 
 /* ---------- cards section: a title, then cards of a title and text, three to a row ---------- */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-s); margin-top: var(--space-m); text-align: left; }
 .cards__item { padding: var(--space-m); border-radius: var(--card-radius); background: rgba(15, 30, 48, 0.7); }   /* --card-bg, see-through over the glow */
 .cards__item .h3 { min-height: 8.333vw; }                                                  /* three lines (120), so the texts line up */
 .cards__item .body { margin-top: var(--space-s); color: var(--text-muted); }
+.cards:has(> :nth-child(4)) { grid-template-columns: repeat(4, 1fr); }                     /* four cards (Outsourced Accounting) */
+.cards:has(> :nth-child(4)) .cards__item .h3 { min-height: 5.556vw; }                     /* titles two lines (80) */
+.cards__note { max-width: 44.444vw; margin: var(--space-s) auto 0; color: var(--text-muted); }   /* 640 wide, centred under the cards */
+
+/* ---------- steps: a title, then numbered steps three to a row, dotted lines between columns and rows ---------- */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); row-gap: 5.556vw; margin-top: var(--space-m); text-align: left; } /* the row line sits in the middle of the 80 gap */
+.step { --pl: 3.333vw; position: relative; padding: 0 3.125vw var(--space-s) var(--pl); }  /* 48 after the divider, 45 before the next */
+.step:nth-child(3n+1) { --pl: 0px; }
+.step:not(:nth-child(3n+1))::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 1px dotted rgba(255, 255, 255, 0.35); }
+.step:not(:nth-last-child(-n+3))::after { content: ""; position: absolute; left: var(--pl); right: 3.125vw; bottom: calc(-1 * var(--space-m)); border-top: 1px dotted rgba(255, 255, 255, 0.35); }
+.step__head { display: flex; align-items: center; gap: 0.694vw; }                          /* number 10 from the chip */
+.step__num { font: 400 0.694vw/1 var(--font-mono); color: var(--text-muted); }              /* 10px */
+.step .chip { padding: 0.417vw 0.59vw; }                                                   /* as the notes' chips */
+.step .body { margin-top: var(--space-s); color: var(--text-muted); }

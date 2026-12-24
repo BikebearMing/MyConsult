@@ -59,11 +59,21 @@
             "instructions": "Up to three columns; four span the full width."
         },
         {
+            "key": "field_why_choose_rule",
+            "label": "Rule",
+            "name": "rule",
+            "type": "true_false",
+            "ui": 1,
+            "instructions": "A dotted line between each column's title and text (pricing)."
+        },
+        {
             "key": "field_why_choose_note",
             "label": "Note",
             "name": "note",
-            "type": "text",
-            "instructions": "Optional line under the card."
+            "type": "textarea",
+            "instructions": "Optional line under the card. Line breaks are kept.",
+            "rows": 2,
+            "new_lines": ""
         },
         {
             "key": "field_why_choose_note_link",
@@ -127,5 +137,5 @@
         ]
     ],
     "active": true,
-    "modified": 1798400000
+    "modified": 1798900000
 }

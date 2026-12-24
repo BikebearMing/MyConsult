@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outsourced Accounting | Myconsult</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Site header (theme template part, not an ACF block)
+     logo: custom logo (assets/Myconsult-logo.svg); menu: wp_nav_menu('primary') (2nd level = dropdown; a 2nd-level item with children = a titled column);
+     button: ACF options page, header_cta (link) -->
+<header class="header">
+  <a class="header__logo" href="/"><img src="assets/Myconsult-logo.svg" alt="Myconsult" width="114" height="33"></a>
+  <nav class="header__nav" aria-label="Main">
+    <ul>
+      <li><a href="#" class="button_label" data-delay="0.3">About</a></li>
+      <li class="has-sub"><a href="#" class="button_label" data-delay="0.35" aria-haspopup="true">Accounting Software</a>
+        <div class="header__sub">
+          <ul>
+            <li><a href="#">AutoCount</a></li>
+            <li><a href="#">SQL Accounting</a></li>
+            <li><a href="#">Compare AutoCount vs SQL</a></li>
+          </ul>
+        </div>
+      </li>
+      <li><a href="#" class="button_label" data-delay="0.4">Payroll Software</a></li>
+      <li><a href="#" class="button_label" data-delay="0.45">Outsourced Accounting</a></li>
+      <li><a href="#" class="button_label" data-delay="0.5">E-Invoice</a></li>
+      <li class="has-sub"><a href="#" class="button_label" data-delay="0.55" aria-haspopup="true">Knowledge Hub</a>
+        <div class="header__sub">
+          <div class="header__sub-group">
+            <span class="header__sub-title">By product</span>
+            <ul>
+              <li><a href="#">AutoCount</a></li>
+              <li><a href="#">SQL Accounting</a></li>
+              <li><a href="#">SQL Payroll</a></li>
+            </ul>
+          </div>
+          <div class="header__sub-group">
+            <span class="header__sub-title">By topic</span>
+            <ul>
+              <li><a href="#">E-Invoice &amp; MyInvois</a></li>
+              <li><a href="#">Implementation &amp; Setup</a></li>
+              <li><a href="#">Outsourced Accounting &amp; Payroll, Compliance</a></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li><a href="#" class="button_label" data-delay="0.6">Case Studies</a></li>
+    </ul>
+  </nav>
+  <a class="btn header__btn" href="#"><span class="button_label" data-delay="0.65">Book a Free Consultation</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+</header>
+
+<!-- ACF block: page-hero, with "Hide orb" on and Glow: violet
+     fields: title (textarea, line breaks kept), breadcrumb (text, optional), breadcrumb_parent (link, empty here),
+             heading (textarea, empty here), text (textarea, line breaks kept; a blank line starts a new paragraph), hide_orb (true/false), glow (select: violet | blue) -->
+<section class="page-hero page-hero--plain">
+  <nav class="h5 page-hero__crumbs" aria-label="Breadcrumb" data-delay="0"><a href="index.html">Home</a> / <span aria-current="page">Outsourced Accounting</span></nav>
+  <h1 class="h1 page-hero__title" data-delay="0.2">Outsourced accounting and<br>payroll for Malaysian SMEs</h1>
+  <p class="body page-hero__text" data-delay="0.7">Myconsult’s outsourced accounting service keeps your books, prepares your accounts on a monthly,<br>bi-monthly or quarterly cycle, and runs your payroll. You send us the documents; we send back<br>finished accounts and Myconsult HealthCheck, a plain-language report on your balance sheet and<br>income statement.<br><br>It suits Malaysian SMEs that need proper books but not a full-time accountant, and owners who want<br>to understand their numbers, not just file them.</p>
+</section>
+
+<!-- ACF block: text, with a chip (a title and centred paragraphs; straight under a "Hide orb" page hero it sits on the hero's dome)
+     fields: chip (text, optional), title (text), text (textarea, blank line = new paragraph) -->
+<section class="text-section">
+  <span class="chip">Intro</span>
+  <i class="stem" aria-hidden="true"></i>
+  <h2 class="h2">What Expertise Supports Your Business?</h2>
+  <p class="body">The service is led by Lok Siao Chze, Myconsult’s Chief Compliance Officer, who holds a degree in Accounting and Finance and has been an ACCA member since 2004. Our team works in AutoCount, SQL Accounting, Xero and QuickBooks, so in most cases we work in the system you already use.</p>
+  <p class="body">If your current system cannot produce the reports or checks your business needs, we will recommend moving to one that can, and explain why before anything changes.</p>
+</section>
+
+<!-- ACF block: extras, with one note (a single note sits centred under the card)
+     fields: title (text), items (repeater: icon (image; white on transparent, shown 32 px), title (line breaks kept), text (textarea)),
+             notes (repeater, optional, max 2: chip (text, optional), title (text, optional), text (textarea)), two columns under the card, or centred if there is one -->
+<section class="extras">
+  <h2 class="h2">What you send us</h2>
+  <div class="extras__card">
+    <article class="extras__item">
+      <img class="extras__icon" src="assets/icons/sales.svg" alt="" width="32" height="32">
+      <h3 class="h3">Sales</h3>
+      <p class="body">invoices issued and any credit notes</p>
+    </article>
+    <article class="extras__item">
+      <img class="extras__icon" src="assets/icons/purchases.svg" alt="" width="32" height="32">
+      <h3 class="h3">Purchases and expenses</h3>
+      <p class="body">supplier bills, receipts and claims</p>
+    </article>
+    <article class="extras__item">
+      <img class="extras__icon" src="assets/icons/statements.svg" alt="" width="32" height="32">
+      <h3 class="h3">Bank and credit card statements</h3>
+      <p class="body">for every business account and card, with the receipts behind any card spending (the item clients most often forget)</p>
+    </article>
+    <article class="extras__item">
+      <img class="extras__icon" src="assets/icons/payroll-changes.svg" alt="" width="32" height="32">
+      <h3 class="h3">Payroll changes</h3>
+      <p class="body">if we run your payroll: new joiners, leavers, overtime, allowances and unpaid leave</p>
+    </article>
+  </div>
+  <div class="notes">
+    <div class="note">
+      <p class="body">Send them by the 7th of the month after each period ends through whichever channel suits you: a shared folder, WhatsApp or email. If anything is missing, we tell you what and by when, rather than closing the books with gaps.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ACF block: cards, with four cards and a note (four to a row: titles two lines tall)
+     fields: title (text), cards (repeater: title (textarea, line breaks kept), text (textarea)), three to a row (four with four cards),
+             note (textarea, optional, centred under the cards), glow (true/false, off here) -->
+<section class="cards-section">
+  <h2 class="h2">What you get back</h2>
+  <div class="cards">
+    <article class="cards__item">
+      <h3 class="h3">Management<br>accounts</h3>
+      <p class="body">each cycle: profit and loss statement and balance sheet, prepared from reconciled books.</p>
+    </article>
+    <article class="cards__item">
+      <h3 class="h3">A HealthCheck<br>report</h3>
+      <p class="body">emailed as a PDF. It reads your balance sheet and income statement and tells you in plain terms how the business is doing. Because the numbers come from books we maintain and reconcile, the report is built on figures you can trust.</p>
+    </article>
+    <article class="cards__item">
+      <h3 class="h3">Payroll</h3>
+      <p class="body">if you take it: payslips each month and statutory submissions for EPF, SOCSO, EIS and PCB.</p>
+    </article>
+    <article class="cards__item">
+      <h3 class="h3">Self-billed<br>e-Invoices</h3>
+      <p class="body">if your business needs them, submitted to MyInvois each month.</p>
+    </article>
+  </div>
+  <p class="body cards__note">Accounts are returned by the 20th of the month after each period ends.</p>
+</section>
+
+<!-- ACF block: steps, with Glow on (blue at the sides and bottom, like the notes block's glow)
+     fields: title (text), steps (repeater: label (text, the chip; the number is added), text (textarea)), three to a row with dotted dividers, glow (true/false) -->
+<section class="steps-section steps-section--glow">
+  <h2 class="h2">How it works</h2>
+  <div class="steps">
+    <article class="step">
+      <div class="step__head"><span class="step__num">01</span><span class="chip">Consultation</span></div>
+      <p class="body">We agree your cycle (monthly, bi-monthly or quarterly), what is in scope, and which system your books will live in.</p>
+    </article>
+    <article class="step">
+      <div class="step__head"><span class="step__num">02</span><span class="chip">Onboarding</span></div>
+      <p class="body">We take over from your previous bookkeeper or set up fresh, starting from your opening balances.</p>
+    </article>
+    <article class="step">
+      <div class="step__head"><span class="step__num">03</span><span class="chip">You send documents</span></div>
+      <p class="body">by the cut-off each cycle.</p>
+    </article>
+    <article class="step">
+      <div class="step__head"><span class="step__num">04</span><span class="chip">We record and reconcile</span></div>
+      <p class="body">and tell you straight away if anything is missing.</p>
+    </article>
+    <article class="step">
+      <div class="step__head"><span class="step__num">05</span><span class="chip">You receive your accounts</span></div>
+      <p class="body">and HealthCheck report by the 20th.</p>
+    </article>
+    <article class="step">
+      <div class="step__head"><span class="step__num">06</span><span class="chip">Year end</span></div>
+      <p class="body">Your books are ready to hand to your auditor and tax agent.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ACF block: why-choose, with four columns (the card spans the width), "Rule" on and a note (dome top, cut out of the steps block's glow above)
+     fields: chip (text), title (text), text (textarea, empty here), list_chip (text, empty here),
+             items, labelled "Columns" (repeater: title (textarea, line breaks kept), text (textarea)), rule (true/false: a dotted line between each title and text),
+             note (textarea, line breaks kept), note_link (link, empty here), notes (repeater, empty here) -->
+<section class="why why--rule">
+  <span class="chip">Services</span>
+  <i class="stem" aria-hidden="true"></i>
+  <h2 class="h2">Pricing</h2>
+  <div class="why__card">
+    <article class="why__item">
+      <h3 class="h3">Outsourced accounting</h3>
+      <p class="body">RM800 per month</p>
+    </article>
+    <article class="why__item">
+      <h3 class="h3">Payroll</h3>
+      <p class="body">RM350 per month</p>
+    </article>
+    <article class="why__item">
+      <h3 class="h3">HealthCheck report</h3>
+      <p class="body">Included for plans above RM1,500 per month; RM100 per month otherwise</p>
+    </article>
+    <article class="why__item">
+      <h3 class="h3">Self-billed e-Invoice submission</h3>
+      <p class="body">Quoted with your accounting fee</p>
+    </article>
+  </div>
+  <p class="body why__note">Prices are for a single company with straightforward transaction volume.<br>Your quote depends on how many transactions you have each cycle and how often you need accounts.<br><br>Not included:<br>We do not provide audit, tax filing or company secretarial services.<br>We prepare your books so they are ready for your auditor, tax agent and company secretary, and work alongside them.</p>
+</section>
+
+<!-- ACF block: faq, with the box under the questions (title, text, button; the button links to #book, which opens the booking popup)
+     fields: title (textarea, line breaks kept), items (repeater: question (text), answer (textarea)); the first question is always open,
+             cta_title (textarea, line breaks kept), cta_text (textarea), cta_button (link)
+     PLACEHOLDER answers: only "What does Myconsult’s outsourced accounting include?" is in the design; the others are written from this page -->
+<section class="faq">
+  <h2 class="h2">Frequently Asked<br>Questions.</h2>
+  <div class="faq__list">
+    <details class="faq__item" name="faq" data-reveal open>
+      <summary><span class="h4">How much does outsourced accounting cost in Malaysia?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">At Myconsult, outsourced accounting starts from RM800 a month and payroll from RM350 a month, for a single company with straightforward transaction volume. Your quote depends on how many transactions you have each cycle and how often you need accounts.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">What does Myconsult’s outsourced accounting include?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Bookkeeping, bank reconciliation and management accounts (profit and loss and balance sheet) on a monthly, bi-monthly or quarterly cycle, plus a Myconsult HealthCheck report explaining the numbers in plain terms.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">When will I receive my accounts from Myconsult?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">By the 20th of the month after each period ends, as long as your documents reach us by the 7th.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">Do I need accounting software to use Myconsult’s outsourced accounting?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Our team works in AutoCount, SQL Accounting, Xero and QuickBooks, so in most cases we work in the system you already use. If your current system cannot produce the reports or checks your business needs, we will recommend one that can, and explain why before anything changes.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">Can Myconsult take over from my current bookkeeper?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Yes. We take over from your previous bookkeeper or set up fresh, starting from your opening balances.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">Does Myconsult file my taxes or do my audit?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">No. We do not provide audit, tax filing or company secretarial services. We prepare your books so they are ready for your auditor, tax agent and company secretary, and work alongside them.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">Can I take payroll without outsourced accounting?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Yes. Payroll is priced on its own, from RM350 a month: payslips each month and statutory submissions for EPF, SOCSO, EIS and PCB.</p>
+    </details>
+  </div>
+  <div class="faq__cta" data-reveal>
+    <h2 class="h2">Want books you<br>can actually read?</h2>
+    <div class="faq__cta-body">
+      <p class="body">Tell us how many transactions you have a month and when you need your accounts. We will quote a fixed monthly fee.</p>
+      <a class="btn" href="#book"><span class="button_label">Book A Free Consultation</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- Site footer (theme template part, not an ACF block)
+     ACF options page: cta_title (text), cta_button (link; opens the booking popup), phone (text), email (email),
+     contact_address (textarea), copyright (text); menus: wp_nav_menu('footer-solutions'), ('footer'), ('legal') -->
+<footer class="footer">
+  <div class="footer__brand" data-reveal>
+    <img class="footer__orb" src="assets/footer-orb.png" alt="" width="205" height="205">
+    <img class="footer__logo" src="assets/Myconsult-logo.svg" alt="Myconsult" width="114" height="33">
+  </div>
+
+  <div class="footer__main">
+    <div class="footer__card" data-reveal>
+      <div class="footer__cta">
+        <h2 class="h2">Book an Appointment</h2>
+        <a class="btn" href="#" data-booking><span class="button_label">Book a Free Consultation</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+      </div>
+      <div class="footer__contact">
+        <span class="chip">Contact details</span>
+        <p class="body"><a href="tel:+60376241906">03-7624 1906</a><br><a href="mailto:info@myconsult.com.my">info@myconsult.com.my</a></p>
+        <p class="body">D-12-3A, Menara Mitraland, Kota Damansara, 47810 Petaling Jaya, Selangor</p>
+      </div>
+    </div>
+
+    <div class="footer__links" data-reveal data-delay="0.15">
+      <span class="chip">Solutions</span>
+      <ul class="footer__solutions">
+        <li><a class="h3" href="#">Business Process Automation</a></li>
+        <li><a class="h3" href="#">Accounting &amp; Financial Solutions</a></li>
+        <li><a class="h3" href="#">Payroll &amp; HR Solutions</a></li>
+      </ul>
+      <ul class="footer__nav">
+        <li><a class="button_label" href="#">About</a></li>
+        <li><a class="button_label" href="#">Accounting Software</a></li>
+        <li><a class="button_label" href="#">Payroll Software</a></li>
+        <li><a class="button_label" href="#">Outsourced Accounting</a></li>
+        <li><a class="button_label" href="#">e-Invoice</a></li>
+        <li><a class="button_label" href="#">Knowledge Hub</a></li>
+        <li><a class="button_label" href="#">Case Studies</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__legal">
+    <p class="body">&copy; 2026 Myconsult Sdn Bhd.</p>
+    <a class="body" href="#">Privacy Policy</a>
+    <a class="body" href="#">Terms &amp; Conditions</a>
+  </div>
+
+  <dialog class="booking" data-script="https://asset-tidycal.b-cdn.net/js/embed.js" aria-label="Book an appointment" data-lenis-prevent>
+    <button class="booking__close" type="button" aria-label="Close"></button>
+    <div class="tidycal-embed" data-path="husna/30-minute-meeting"></div>
+  </dialog>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 <?php
-// A title, then cards of a title and text, three to a row. "Blue glow" adds the notes block's glow at the sides and bottom
+// A title, then cards of a title and text, three to a row (four cards: four to a row), then an optional centred note. "Blue glow" adds the notes block's glow at the sides and bottom
 // (css: .cards-section--glow).
 ?>
 <section class="cards-section<?= get_field('glow') ? ' cards-section--glow' : '' ?>"<?= mc_anchor($block) ?>>
@@ -12,4 +12,5 @@
     </article>
     <?php endforeach; ?>
   </div>
+  <?php if (get_field('note')): ?><p class="body cards__note"><?= esc_html(get_field('note')) ?></p><?php endif; ?>
 </section>

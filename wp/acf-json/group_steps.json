@@ -1,0 +1,57 @@
+{
+    "key": "group_steps",
+    "title": "Block: Steps",
+    "fields": [
+        {
+            "key": "field_steps_title",
+            "label": "Title",
+            "name": "title",
+            "type": "text"
+        },
+        {
+            "key": "field_steps_steps",
+            "label": "Steps",
+            "name": "steps",
+            "type": "repeater",
+            "layout": "table",
+            "button_label": "Add step",
+            "instructions": "Three to a row; the numbers (01, 02...) are added automatically.",
+            "sub_fields": [
+                {
+                    "key": "field_steps_steps_label",
+                    "label": "Label",
+                    "name": "label",
+                    "type": "text",
+                    "instructions": "Shown as a chip."
+                },
+                {
+                    "key": "field_steps_steps_text",
+                    "label": "Text",
+                    "name": "text",
+                    "type": "textarea",
+                    "rows": 3,
+                    "new_lines": ""
+                }
+            ]
+        },
+        {
+            "key": "field_steps_glow",
+            "label": "Blue glow",
+            "name": "glow",
+            "type": "true_false",
+            "ui": 1,
+            "instructions": "Blue glow at the sides and bottom, as on the Notes block; put a Why choose block straight after it, whose dome curves over the glow."
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/steps"
+            }
+        ]
+    ],
+    "active": true,
+    "modified": 1798800000
+}
