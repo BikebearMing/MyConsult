@@ -61,10 +61,11 @@
                     "name": "text",
                     "type": "textarea",
                     "rows": 4,
-                    "new_lines": ""
+                    "new_lines": "",
+                    "instructions": "Optional."
                 }
             ],
-            "instructions": "Up to three columns; four span the full width."
+            "instructions": "Up to three columns; four or five span the full width."
         },
         {
             "key": "field_why_choose_rule",
@@ -89,6 +90,22 @@
             "type": "true_false",
             "ui": 1,
             "instructions": "The columns sit straight on the page, with no card behind them. Two columns sit centred."
+        },
+        {
+            "key": "field_why_choose_sans",
+            "label": "Sans titles",
+            "name": "sans",
+            "type": "true_false",
+            "ui": 1,
+            "instructions": "Column titles in the sans font, smaller (Careers: benefits)."
+        },
+        {
+            "key": "field_why_choose_numbered",
+            "label": "Numbered",
+            "name": "numbered",
+            "type": "true_false",
+            "ui": 1,
+            "instructions": "A number (01, 02…) before each column title (Careers: how we hire)."
         },
         {
             "key": "field_why_choose_note",
@@ -193,5 +210,5 @@
         ]
     ],
     "active": true,
-    "modified": 1799400000
+    "modified": 1799500000
 }

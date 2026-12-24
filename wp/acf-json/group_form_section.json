@@ -15,6 +15,23 @@
             "type": "number",
             "min": 1,
             "instructions": "The ID of the form in Forms (Gravity Forms)."
+        },
+        {
+            "key": "field_form_section_side",
+            "label": "Title at the side",
+            "name": "side",
+            "type": "true_false",
+            "ui": 1,
+            "instructions": "The title on the left, the form on the right (as the FAQ)."
+        },
+        {
+            "key": "field_form_section_note",
+            "label": "Note",
+            "name": "note",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "",
+            "instructions": "Optional. A small line under the form; an email address becomes a link."
         }
     ],
     "location": [
@@ -27,5 +44,5 @@
         ]
     ],
     "active": true,
-    "modified": 1799400100
+    "modified": 1799500000
 }

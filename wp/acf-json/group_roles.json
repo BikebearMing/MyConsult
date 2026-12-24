@@ -1,0 +1,27 @@
+{
+    "key": "group_roles",
+    "title": "Block: Roles",
+    "fields": [
+        { "key": "field_roles_title", "label": "Title", "name": "title", "type": "textarea", "rows": 2, "new_lines": "br", "instructions": "Line breaks are kept." },
+        { "key": "field_roles_text", "label": "Text", "name": "text", "type": "textarea", "rows": 4, "new_lines": "", "instructions": "Under the title. A blank line starts a new paragraph." },
+        {
+            "key": "field_roles_roles",
+            "label": "Roles",
+            "name": "roles",
+            "type": "repeater",
+            "layout": "block",
+            "button_label": "Add role",
+            "instructions": "A list on the right; each row links to its page or listing.",
+            "sub_fields": [
+                { "key": "field_roles_roles_chip", "label": "Chip", "name": "chip", "type": "text", "placeholder": "Outsourced accounting" },
+                { "key": "field_roles_roles_title", "label": "Title", "name": "title", "type": "text" },
+                { "key": "field_roles_roles_text", "label": "Text", "name": "text", "type": "text" },
+                { "key": "field_roles_roles_link", "label": "Link", "name": "link", "type": "link", "return_format": "array", "instructions": "Optional. The whole row links here; the arrow shows only with a link." }
+            ]
+        },
+        { "key": "field_roles_glow", "label": "Blue glow", "name": "glow", "type": "true_false", "ui": 1, "instructions": "Blue at the sides and bottom, as the Notes block; follow it with a Why choose block, whose dome curves over it." }
+    ],
+    "location": [ [ { "param": "block", "operator": "==", "value": "acf/roles" } ] ],
+    "active": true,
+    "modified": 1799500000
+}

@@ -1,8 +1,9 @@
 <?php
 // Chip, title, text, then a slider of cards (chip, title, a label and value under a rule). Three show at a time; with more,
 // the arrows appear and step the row one card along (js/main.js). An optional note sits under the arrows.
+// "Small cards": narrower cards (title and text), four at a time, from the page side. A card's chip, text and label/value are optional.
 ?>
-<section class="phases"<?= mc_anchor($block) ?>>
+<section class="phases<?= get_field('small') ? ' phases--small' : '' ?>"<?= mc_anchor($block) ?>>
   <?php if (get_field('chip')): ?><span class="chip"><?= esc_html(get_field('chip')) ?></span>
   <i class="stem" aria-hidden="true"></i><?php endif; ?>
   <h2 class="h2"><?= esc_html(get_field('title')) ?></h2>
@@ -12,7 +13,8 @@
     <article class="phase">
       <?php if ($p['chip']): ?><span class="chip"><?= esc_html($p['chip']) ?></span><?php endif; ?>
       <h3 class="h3"><?= wp_kses_post($p['title']) ?></h3>
-      <p class="phase__when"><span class="h5"><?= esc_html($p['label']) ?></span><span class="h4"><?= esc_html($p['value']) ?></span></p>
+      <?php if (!empty($p['text'])): ?><div class="phase__text"><?= mc_paras($p['text']) ?></div><?php endif; ?>
+      <?php if ($p['label'] || $p['value']): ?><p class="phase__when"><span class="h5"><?= esc_html($p['label']) ?></span><span class="h4"><?= esc_html($p['value']) ?></span></p><?php endif; ?>
     </article>
     <?php endforeach; ?>
   </div>

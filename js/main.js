@@ -25,7 +25,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.services'), function (s
 Array.prototype.forEach.call(document.querySelectorAll('.phases, .timeline'), function (sec) {
   var track = sec.querySelector('.phases__track, .timeline__track'), nav = sec.querySelector('.services__nav');
   if (!track || !nav) return;
-  var cards = track.children, max = cards.length - 3, i = 0;
+  var cards = track.children, max = cards.length - (sec.classList.contains('phases--small') ? 4 : 3), i = 0;   // small cards: four show
   if (max < 1) return;
   var prev = nav.querySelector('[data-dir="-1"]'), next = nav.querySelector('[data-dir="1"]');
   function go(n) {

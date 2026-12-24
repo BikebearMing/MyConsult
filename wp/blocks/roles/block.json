@@ -1,0 +1,17 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "acf/roles",
+    "title": "Roles",
+    "category": "theme",
+    "icon": "list-view",
+    "supports": {
+        "anchor": true,
+        "align": false,
+        "html": false
+    },
+    "acf": {
+        "mode": "preview",
+        "renderTemplate": "render.php"
+    }
+}

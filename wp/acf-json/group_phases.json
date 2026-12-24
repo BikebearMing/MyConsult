@@ -2,9 +2,28 @@
     "key": "group_phases",
     "title": "Block: Phases",
     "fields": [
-        { "key": "field_phases_chip", "label": "Chip", "name": "chip", "type": "text", "instructions": "Optional." },
-        { "key": "field_phases_title", "label": "Title", "name": "title", "type": "text" },
-        { "key": "field_phases_text", "label": "Text", "name": "text", "type": "textarea", "rows": 2, "new_lines": "", "instructions": "Optional. Under the title." },
+        {
+            "key": "field_phases_chip",
+            "label": "Chip",
+            "name": "chip",
+            "type": "text",
+            "instructions": "Optional."
+        },
+        {
+            "key": "field_phases_title",
+            "label": "Title",
+            "name": "title",
+            "type": "text"
+        },
+        {
+            "key": "field_phases_text",
+            "label": "Text",
+            "name": "text",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "",
+            "instructions": "Optional. Under the title."
+        },
         {
             "key": "field_phases_phases",
             "label": "Cards",
@@ -12,17 +31,78 @@
             "type": "repeater",
             "layout": "block",
             "button_label": "Add card",
-            "instructions": "Three show at a time; with more, arrows step through them.",
+            "instructions": "Three show at a time (Small cards: four); with more, arrows step through them.",
             "sub_fields": [
-                { "key": "field_phases_phases_chip", "label": "Chip", "name": "chip", "type": "text", "placeholder": "Phase 1" },
-                { "key": "field_phases_phases_title", "label": "Title", "name": "title", "type": "textarea", "rows": 3, "new_lines": "br", "instructions": "Line breaks are kept." },
-                { "key": "field_phases_phases_label", "label": "Label", "name": "label", "type": "text", "placeholder": "Mandatory from" },
-                { "key": "field_phases_phases_value", "label": "Value", "name": "value", "type": "text", "placeholder": "1 August 2024" }
+                {
+                    "key": "field_phases_phases_chip",
+                    "label": "Chip",
+                    "name": "chip",
+                    "type": "text",
+                    "placeholder": "Phase 1",
+                    "instructions": "Optional."
+                },
+                {
+                    "key": "field_phases_phases_title",
+                    "label": "Title",
+                    "name": "title",
+                    "type": "textarea",
+                    "rows": 3,
+                    "new_lines": "br",
+                    "instructions": "Line breaks are kept."
+                },
+                {
+                    "key": "field_phases_phases_text",
+                    "label": "Text",
+                    "name": "text",
+                    "type": "textarea",
+                    "rows": 3,
+                    "new_lines": "",
+                    "instructions": "Optional. A blank line starts a new paragraph."
+                },
+                {
+                    "key": "field_phases_phases_label",
+                    "label": "Label",
+                    "name": "label",
+                    "type": "text",
+                    "placeholder": "Mandatory from",
+                    "instructions": "Optional. The label and value sit under a dotted rule."
+                },
+                {
+                    "key": "field_phases_phases_value",
+                    "label": "Value",
+                    "name": "value",
+                    "type": "text",
+                    "placeholder": "1 August 2024"
+                }
             ]
         },
-        { "key": "field_phases_note", "label": "Note", "name": "note", "type": "textarea", "rows": 3, "new_lines": "", "instructions": "Optional. Centred under the arrows." }
+        {
+            "key": "field_phases_small",
+            "label": "Small cards",
+            "name": "small",
+            "type": "true_false",
+            "ui": 1,
+            "instructions": "Narrower cards, four at a time, from the page side (Careers: how we work)."
+        },
+        {
+            "key": "field_phases_note",
+            "label": "Note",
+            "name": "note",
+            "type": "textarea",
+            "rows": 3,
+            "new_lines": "",
+            "instructions": "Optional. Centred under the arrows."
+        }
     ],
-    "location": [ [ { "param": "block", "operator": "==", "value": "acf/phases" } ] ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/phases"
+            }
+        ]
+    ],
     "active": true,
-    "modified": 1799000000
+    "modified": 1799500000
 }

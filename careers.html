@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Careers | Myconsult</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Site header (theme template part, not an ACF block)
+     logo: custom logo (assets/Myconsult-logo.svg); menu: wp_nav_menu('primary') (2nd level = dropdown; a 2nd-level item with children = a titled column);
+     button: ACF options page, header_cta (link) -->
+<header class="header">
+  <a class="header__logo" href="/"><img src="assets/Myconsult-logo.svg" alt="Myconsult" width="114" height="33"></a>
+  <nav class="header__nav" aria-label="Main">
+    <ul>
+      <li><a href="#" class="button_label" data-delay="0.3">About</a></li>
+      <li class="has-sub"><a href="#" class="button_label" data-delay="0.35" aria-haspopup="true">Accounting Software</a>
+        <div class="header__sub">
+          <ul>
+            <li><a href="#">AutoCount</a></li>
+            <li><a href="#">SQL Accounting</a></li>
+            <li><a href="#">Compare AutoCount vs SQL</a></li>
+          </ul>
+        </div>
+      </li>
+      <li><a href="#" class="button_label" data-delay="0.4">Payroll Software</a></li>
+      <li><a href="#" class="button_label" data-delay="0.45">Outsourced Accounting</a></li>
+      <li><a href="#" class="button_label" data-delay="0.5">E-Invoice</a></li>
+      <li class="has-sub"><a href="#" class="button_label" data-delay="0.55" aria-haspopup="true">Knowledge Hub</a>
+        <div class="header__sub">
+          <div class="header__sub-group">
+            <span class="header__sub-title">By product</span>
+            <ul>
+              <li><a href="#">AutoCount</a></li>
+              <li><a href="#">SQL Accounting</a></li>
+              <li><a href="#">SQL Payroll</a></li>
+            </ul>
+          </div>
+          <div class="header__sub-group">
+            <span class="header__sub-title">By topic</span>
+            <ul>
+              <li><a href="#">E-Invoice &amp; MyInvois</a></li>
+              <li><a href="#">Implementation &amp; Setup</a></li>
+              <li><a href="#">Outsourced Accounting &amp; Payroll, Compliance</a></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li><a href="#" class="button_label" data-delay="0.6">Case Studies</a></li>
+    </ul>
+  </nav>
+  <a class="btn header__btn" href="#"><span class="button_label" data-delay="0.65">Book a Free Consultation</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+</header>
+
+<!-- ACF block: page-hero, with "Hide orb" on and Glow: violet
+     fields: title (textarea, line breaks kept), breadcrumb (text, optional), breadcrumb_parent (link, empty here),
+             heading (textarea, empty here), text (textarea, line breaks kept; a blank line starts a new paragraph), hide_orb (true/false), glow (select: violet | blue) -->
+<section class="page-hero page-hero--plain">
+  <nav class="h5 page-hero__crumbs" aria-label="Breadcrumb" data-delay="0"><a href="index.html">Home</a> / <span aria-current="page">Careers</span></nav>
+  <h1 class="h1 page-hero__title" data-delay="0.2">Careers at Myconsult</h1>
+  <p class="body page-hero__text" data-delay="0.7">Myconsult is a small team in Kota Damansara, Selangor, founded in 2003. We implement AutoCount<br>and SQL Accounting for Malaysian businesses and run accounting and payroll on their behalf. Joining<br>us means real client work from your first month, inside a small team where you see how a business<br>actually runs.<br><br>The work suits people who like order: reconciled numbers, a clean setup, a client problem closed<br>properly. Our office hours are 8:30am to 5:30pm, Monday to Friday.</p>
+</section>
+
+<!-- ACF block: phases, with "Small cards" on (four show at a time, from the page side; the arrows step one along)
+     fields: chip (text, optional), title (text), text (textarea, optional), small (true/false),
+             phases, labelled "Cards" (repeater: chip (empty here), title (line breaks kept), text (blank line = new paragraph), label, value (empty here)), note (empty here)
+     PLACEHOLDER: the design shows four values and the start of a fifth ("W…"); values 5 to 7 are written to fill the seven -->
+<section class="phases phases--small">
+  <span class="chip">Intro</span>
+  <i class="stem" aria-hidden="true"></i>
+  <h2 class="h2">How we work</h2>
+  <p class="body phases__text">Seven values shape how we hire, train and review each other:</p>
+  <div class="phases__track">
+    <article class="phase">
+      <h3 class="h3">Moai Spirit</h3>
+      <div class="phase__text"><p class="body">We work together toward the team’s goals and each person’s own goals.</p></div>
+    </article>
+    <article class="phase">
+      <h3 class="h3">Honesty and integrity</h3>
+      <div class="phase__text"><p class="body">We tell clients the truth, including when the answer is a system we do not sell.</p></div>
+    </article>
+    <article class="phase">
+      <h3 class="h3">Continuous learning</h3>
+      <div class="phase__text"><p class="body">Software and regulations keep changing, so we keep learning.</p></div>
+    </article>
+    <article class="phase">
+      <h3 class="h3">Finding joy in organising</h3>
+      <div class="phase__text"><p class="body">We enjoy turning messy records into clean ones.</p></div>
+    </article>
+    <article class="phase">
+      <h3 class="h3">Work-life balance</h3>
+      <div class="phase__text"><p class="body">Clients are served within office hours, so evenings and weekends are yours.</p></div>
+    </article>
+    <article class="phase">
+      <h3 class="h3">Ownership</h3>
+      <div class="phase__text"><p class="body">Each client has one person who looks after them from start to finish.</p></div>
+    </article>
+    <article class="phase">
+      <h3 class="h3">Respect</h3>
+      <div class="phase__text"><p class="body">We listen to clients and to each other, whatever the role or seniority.</p></div>
+    </article>
+  </div>
+  <div class="services__nav" hidden>
+    <button class="btn services__arrow services__arrow--prev" type="button" data-dir="-1" aria-label="Previous"><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></button>
+    <button class="btn services__arrow" type="button" data-dir="1" aria-label="Next"><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></button>
+  </div>
+</section>
+
+<!-- ACF block: why-choose, with "Flat" and "Sans titles" on, five columns (full width)
+     fields: chip (empty here), title (text), text (textarea), items, labelled "Columns" (repeater: chip, title, text (empty here)), flat, sans ("Sans titles"),
+             note (textarea, line breaks kept)
+     PLACEHOLDER: the text under the title repeats the values section's line in the design -->
+<section class="why why--flat why--sans">
+  <h2 class="h2">Benefits</h2>
+  <p class="body why__text">Seven values shape how we hire, train and review each other:</p>
+  <div class="why__card">
+    <article class="why__item">
+      <span class="chip">Health</span>
+      <h3 class="h4">Medical insurance, a full body check-up, dental and optical care</h3>
+    </article>
+    <article class="why__item">
+      <span class="chip">Learning</span>
+      <h3 class="h4">Books and online courses that build your skills</h3>
+    </article>
+    <article class="why__item">
+      <span class="chip">Wellbeing</span>
+      <h3 class="h4">Sports and fitness equipment, including health watches</h3>
+    </article>
+    <article class="why__item">
+      <span class="chip">Work essentials</span>
+      <h3 class="h4">A mobile phone and office attire</h3>
+    </article>
+    <article class="why__item">
+      <span class="chip">Study leave</span>
+      <h3 class="h4">For eligible team members</h3>
+    </article>
+  </div>
+  <p class="body why__note">The design is deliberate: it supports continuous learning and looks after your wellbeing, in the way that suits you.</p>
+</section>
+
+<!-- ACF block: roles, with "Blue glow" on (the next block, a why-choose, curves its dome over it)
+     fields: title (textarea, line breaks kept), text (textarea, blank line = new paragraph),
+             roles (repeater: chip, title, text, link (the whole row; here the application form below)), glow (true/false) -->
+<section class="roles roles--glow">
+  <div class="roles__intro">
+    <h2 class="h2">Roles we hire for</h2>
+    <div class="roles__text"><p class="body">We hire for six roles. Open now: Junior Accounts Executive and Senior Accounts Executive.</p><p class="body">Only open roles get live listings; the rest invite a speculative application.</p></div>
+  </div>
+  <ul class="roles__list">
+    <li class="role" data-reveal>
+      <a class="role__row" href="#apply">
+        <span class="chip">Outsourced accounting</span>
+        <h3 class="h4">Junior Accounts Executive</h3>
+        <p class="body">Fresh accounting graduates up to about 2 years’ experience</p>
+        <span class="role__arrow" aria-hidden="true"><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></span>
+      </a>
+    </li>
+    <li class="role" data-reveal>
+      <a class="role__row" href="#apply">
+        <span class="chip">Outsourced accounting</span>
+        <h3 class="h4">Senior Accounts Executive</h3>
+        <p class="body">Accountants with several years’ experience ready to own a portfolio of clients</p>
+        <span class="role__arrow" aria-hidden="true"><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></span>
+      </a>
+    </li>
+    <li class="role" data-reveal>
+      <a class="role__row" href="#apply">
+        <span class="chip">Software</span>
+        <h3 class="h4">Junior Tech Support</h3>
+        <p class="body">People who enjoy solving AutoCount and SQL problems for clients</p>
+        <span class="role__arrow" aria-hidden="true"><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></span>
+      </a>
+    </li>
+    <li class="role" data-reveal>
+      <a class="role__row" href="#apply">
+        <span class="chip">Outsourced accounting</span>
+        <h3 class="h4">Accounting Intern</h3>
+        <p class="body">Accounting students needing industrial training</p>
+        <span class="role__arrow" aria-hidden="true"><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></span>
+      </a>
+    </li>
+    <li class="role" data-reveal>
+      <a class="role__row" href="#apply">
+        <span class="chip">Software</span>
+        <h3 class="h4">Support Intern</h3>
+        <p class="body">IT or accounting students</p>
+        <span class="role__arrow" aria-hidden="true"><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></span>
+      </a>
+    </li>
+    <li class="role" data-reveal>
+      <a class="role__row" href="#apply">
+        <span class="chip">Marketing</span>
+        <h3 class="h4">Marketing Intern</h3>
+        <p class="body">Students in marketing or media</p>
+        <span class="role__arrow" aria-hidden="true"><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></span>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<!-- ACF block: why-choose, with "No card" and "Numbered" on, five columns (full width; dome top, cut out of the roles block's glow above)
+     fields: chip (text), title (text), items, labelled "Columns" (repeater: chip (empty here), title, text), bare ("No card"), numbered -->
+<section class="why why--bare why--numbered">
+  <span class="chip">Careers</span>
+  <i class="stem" aria-hidden="true"></i>
+  <h2 class="h2">How we hire</h2>
+  <div class="why__card">
+    <article class="why__item">
+      <div class="why__head"><span class="why__num">01</span>
+      <h3 class="h3">Apply</h3>
+      </div>
+      <p class="body">through this page, JobStreet or Indeed.</p>
+    </article>
+    <article class="why__item">
+      <div class="why__head"><span class="why__num">02</span>
+      <h3 class="h3">Pre-screening</h3>
+      </div>
+      <p class="body">A short personality profile (DISC). Accounting candidates also complete a 10-transaction bookkeeping exercise.</p>
+    </article>
+    <article class="why__item">
+      <div class="why__head"><span class="why__num">03</span>
+      <h3 class="h3">Interview</h3>
+      </div>
+      <p class="body">with our founder: about an hour for full-time roles, 30 minutes for internships.</p>
+    </article>
+    <article class="why__item">
+      <div class="why__head"><span class="why__num">04</span>
+      <h3 class="h3">Offer</h3>
+      </div>
+      <p class="body">with the career path and review points set out in writing.</p>
+    </article>
+    <article class="why__item">
+      <div class="why__head"><span class="why__num">05</span>
+      <h3 class="h3">First 90 days</h3>
+      </div>
+      <p class="body">A structured onboarding programme, ending with a review of how you are settling in and what comes next.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ACF block: form-section, with "Title at the side" on (title left, form right, in the FAQ's columns); anchor "apply"
+     fields: title (text), form (number: the Gravity Forms form ID, 3), side (true/false), note (textarea; an email address becomes a link)
+     The form is Gravity Forms' markup for form 3 (copied from its preview, hidden inputs and the uploader's settings left out),
+     so the same CSS styles both; the upload needs Gravity Forms' scripts, so it only works in WordPress. -->
+<section class="form-section form-section--side" id="apply">
+  <div class="form-section__inner">
+    <h2 class="h2">Application Form</h2>
+    <div class="form-section__form">
+    <div class='gf_browser_chrome gform_wrapper gform-theme gform-theme--foundation gform-theme--framework gform-theme--orbital' data-form-theme='orbital' data-form-index='0' id='gform_wrapper_3' >
+    <form method='post' enctype='multipart/form-data'  id='gform_3'  action='#' data-formid='3' novalidate>
+    <div class='gform-body gform_body'><div id='gform_fields_3' class='gform_fields top_label form_sublabel_below description_below validation_below' data-column-layout='fixed'><div id="field_3_1" class="gfield gfield--type-text gfield--width-half gfield_contains_required field_sublabel_below gfield--no-description field_description_below hidden_label field_validation_below gfield_visibility_visible"><label id='gfield_label_3_1' class='gfield_label gform-field-label' for='input_3_1'><span class='gform-field-label__text'>Name</span><span class="gfield_required"><span class="gfield_required gfield_required_text">(Required)</span></span></label><div class='ginput_container ginput_container_text'><input name='input_1' id='input_3_1' type='text' value='' class=''    placeholder='Name' aria-required="true" aria-invalid="false"  autocomplete="name" /></div></div><div id="field_3_2" class="gfield gfield--type-phone gfield--phone-format-international gfield--width-half gfield_contains_required field_sublabel_below gfield--no-description field_description_below hidden_label field_validation_below gfield_visibility_visible"><label id='gfield_label_3_2' class='gfield_label gform-field-label' for='input_3_2'><span class='gform-field-label__text'>Mobile number</span><span class="gfield_required"><span class="gfield_required gfield_required_text">(Required)</span></span></label><div class='ginput_container ginput_container_phone'><input name='input_2' id='input_3_2' type='tel' value='' class=''  placeholder='Mobile number' aria-required="true" aria-invalid="false"  autocomplete="tel"  /></div></div><div id="field_3_3" class="gfield gfield--type-email gfield--width-half gfield_contains_required field_sublabel_below gfield--no-description field_description_below hidden_label field_validation_below gfield_visibility_visible"><label id='gfield_label_3_3' class='gfield_label gform-field-label' for='input_3_3'><span class='gform-field-label__text'>Email</span><span class="gfield_required"><span class="gfield_required gfield_required_text">(Required)</span></span></label><div class='ginput_container ginput_container_email'>
+    <input name='input_3' id='input_3_3' type='email' value='' class=''   placeholder='Email' aria-required="true" aria-invalid="false"  autocomplete="email"/>
+    </div></div><div id="field_3_4" class="gfield gfield--type-text gfield--width-half field_sublabel_below gfield--no-description field_description_below hidden_label field_validation_below gfield_visibility_visible"><label id='gfield_label_3_4' class='gfield_label gform-field-label' for='input_3_4'><span class='gform-field-label__text'>Earliest start date</span></label><div class='ginput_container ginput_container_text'><input name='input_4' id='input_3_4' type='text' value='' class=''    placeholder='Earliest start date'  aria-invalid="false"   /></div></div><div id="field_3_5" class="gfield gfield--type-select gfield--width-half gfield_contains_required field_sublabel_below gfield--no-description field_description_below hidden_label field_validation_below gfield_visibility_visible"><label id='gfield_label_3_5' class='gfield_label gform-field-label' for='input_3_5'><span class='gform-field-label__text'>Role applying for</span><span class="gfield_required"><span class="gfield_required gfield_required_text">(Required)</span></span></label><div class='ginput_container ginput_container_select'><select name='input_5' id='input_3_5' class='gfield_select'    aria-required="true" aria-invalid="false" ><option value='' selected='selected' class='gf_placeholder'>Role applying for</option><option value='Junior Accounts Executive' >Junior Accounts Executive</option><option value='Senior Accounts Executive' >Senior Accounts Executive</option><option value='Junior Tech Support' >Junior Tech Support</option><option value='Accounting Intern' >Accounting Intern</option><option value='Support Intern' >Support Intern</option><option value='Marketing Intern' >Marketing Intern</option><option value='Speculative application' >Speculative application</option></select></div></div><div id="field_3_6" class="gfield gfield--type-fileupload gfield--width-half gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"><label id='gfield_label_3_6' class='gfield_label gform-field-label' for='gform_browse_button_3_6'><span class='gform-field-label__text'>Upload your CV / resume</span><span class="gfield_required"><span class="gfield_required gfield_required_text">(Required)</span></span></label><div class='ginput_container ginput_container_fileupload'><div id='gform_multifile_upload_3_6' class='gform_fileupload_multifile'>
+    <div id='gform_drag_drop_area_3_6' class='gform_drop_area gform-theme-field-control'>
+    <span class='gform_drop_instructions'>Drop files here or </span>
+    <button type='button' id='gform_browse_button_3_6' class='button gform_button_select_files gform-theme-button gform-theme-button--control' aria-describedby="gfield_upload_rules_3_6"  >Select files</button>
+    </div>
+    </div><span class='gfield_description gform_fileupload_rules' id='gfield_upload_rules_3_6'>Accepted file types: pdf, doc, docx, Max. file size: 10 MB, Max. files: 1.</span><ul class='validation_message--hidden-on-empty gform-ul-reset' id='gform_multifile_messages_3_6'></ul> <div id='gform_preview_3_6' class='ginput_preview_list'></div></div></div><fieldset id="field_3_7" class="gfield gfield--type-checkbox gfield--type-choice gfield--width-three-quarter field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible gfield--choice-align-vertical"><legend id='gfield_label_3_7' class='gfield_label gform-field-label gfield_label_before_complex' ><span class='gform-field-label__text'>Languages</span></legend><div class='ginput_container ginput_container_checkbox'><div class='gfield_checkbox ' id='input_3_7'><div class='gchoice gchoice_3_7_1'>
+    <input class='gfield-choice-input' name='input_7.1' type='checkbox'  value='English'  id='choice_3_7_1'    aria-labelledby="label_3_7_1 gfield_label_3_7"/>
+    <label for='choice_3_7_1' id='label_3_7_1' class='gform-field-label gform-field-label--type-inline'>English</label>
+    </div><div class='gchoice gchoice_3_7_2'>
+    <input class='gfield-choice-input' name='input_7.2' type='checkbox'  value='Malay'  id='choice_3_7_2'    />
+    <label for='choice_3_7_2' id='label_3_7_2' class='gform-field-label gform-field-label--type-inline'>Malay</label>
+    </div><div class='gchoice gchoice_3_7_3'>
+    <input class='gfield-choice-input' name='input_7.3' type='checkbox'  value='Chinese'  id='choice_3_7_3'    />
+    <label for='choice_3_7_3' id='label_3_7_3' class='gform-field-label gform-field-label--type-inline'>Chinese</label>
+    </div></div></div></fieldset><div id="field_3_8" class="gfield gfield--type-text gfield--width-quarter field_sublabel_below gfield--no-description field_description_below hidden_label field_validation_below gfield_visibility_visible"><label id='gfield_label_3_8' class='gfield_label gform-field-label' for='input_3_8'><span class='gform-field-label__text'>Other languages</span></label><div class='ginput_container ginput_container_text'><input name='input_8' id='input_3_8' type='text' value='' class=''    placeholder='Others'  aria-invalid="false"   /></div></div><div id="field_3_9" class="gfield gfield--type-textarea gfield--width-full field_sublabel_below gfield--no-description field_description_below hidden_label field_validation_below gfield_visibility_visible"><label id='gfield_label_3_9' class='gfield_label gform-field-label' for='input_3_9'><span class='gform-field-label__text'>Anything else we should know</span></label><div class='ginput_container ginput_container_textarea'><textarea name='input_9' id='input_3_9' class='textarea medium'    placeholder='Anything else we should know'  aria-invalid="false"   rows='10' cols='50'></textarea></div></div><fieldset id="field_3_10" class="gfield gfield--type-consent gfield--type-choice gfield--width-full gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible gfield--choice-align-vertical"><legend id='gfield_label_3_10' class='gfield_label gform-field-label gfield_label_before_complex' ><span class='gform-field-label__text'>Consent</span><span class="gfield_required"><span class="gfield_required gfield_required_text">(Required)</span></span></legend><div class='ginput_container ginput_container_consent'><input name='input_10.1' id='input_3_10_1' type='checkbox' value='1'   aria-labelledby="input_3_10_1_label gfield_label_3_10" aria-required="true" aria-invalid="false"   /> <label id='input_3_10_1_label' class="gform-field-label gform-field-label--type-inline gfield_consent_label" for='input_3_10_1' ><span class='gform-field-label__text'>I agree that Myconsult Sdn Bhd may use my personal data to assess my application for this and similar roles. If I am not hired, my data will be deleted after 12 months.</span></label></div></fieldset></div></div><div class='gform-footer gform_footer top_label'> <button type='submit' id='gform_submit_button_3' class='gform_button btn' data-submission-type='submit' ><span class="button_label">Submit</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></button>
+    </div>
+    </form>
+    </div>
+      <p class="form-section__note">Can’t use the form? Email your CV to <a href="mailto:dax@myconsult.com.my" rel="nofollow">dax@myconsult.com.my</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ACF block: faq (as on the other pages), with no box under the questions
+     fields: title (textarea, line breaks kept), items (repeater: question (text), answer (textarea)); the first question is always open,
+             cta_title, cta_text, cta_button (empty here)
+     PLACEHOLDER answers: only "What are Myconsult’s working hours?" is in the design; the others are written from this page (languages: confirm) -->
+<section class="faq">
+  <h2 class="h2">Frequently Asked<br>Questions.</h2>
+  <div class="faq__list">
+    <details class="faq__item" name="faq" data-reveal open>
+      <summary><span class="h4">Where is Myconsult’s office?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">D-12-3A, Menara Mitraland, Kota Damansara, 47810 Petaling Jaya, Selangor. The team works from the office.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">What are Myconsult’s working hours?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Myconsult works 8:30am to 5:30pm, Monday to Friday.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">Does Myconsult hire fresh graduates?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Yes. The Junior Accounts Executive role is for fresh accounting graduates with up to about two years’ experience.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">Does Myconsult offer internships?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Yes: accounting internships for students needing industrial training, support internships for IT or accounting students, and marketing internships for students in marketing or media.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">What languages do I need to work at Myconsult?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">English, and Malay or Chinese is helpful, as our clients use all three.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">Can I apply if no role is open?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Yes. Only open roles get live listings; for the others, send a speculative application through the form above and we will keep it on file.</p>
+    </details>
+  </div>
+</section>
+
+<!-- Site footer (theme template part, not an ACF block)
+     ACF options page: cta_title (text), cta_button (link; opens the booking popup), phone (text), email (email),
+     contact_address (textarea), copyright (text); menus: wp_nav_menu('footer-solutions'), ('footer'), ('legal') -->
+<footer class="footer">
+  <div class="footer__brand" data-reveal>
+    <img class="footer__orb" src="assets/footer-orb.png" alt="" width="205" height="205">
+    <img class="footer__logo" src="assets/Myconsult-logo.svg" alt="Myconsult" width="114" height="33">
+  </div>
+
+  <div class="footer__main">
+    <div class="footer__card" data-reveal>
+      <div class="footer__cta">
+        <h2 class="h2">Book an Appointment</h2>
+        <a class="btn" href="#" data-booking><span class="button_label">Book a Free Consultation</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+      </div>
+      <div class="footer__contact">
+        <span class="chip">Contact details</span>
+        <p class="body"><a href="tel:+60376241906">03-7624 1906</a><br><a href="mailto:info@myconsult.com.my">info@myconsult.com.my</a></p>
+        <p class="body">D-12-3A, Menara Mitraland, Kota Damansara, 47810 Petaling Jaya, Selangor</p>
+      </div>
+    </div>
+
+    <div class="footer__links" data-reveal data-delay="0.15">
+      <span class="chip">Solutions</span>
+      <ul class="footer__solutions">
+        <li><a class="h3" href="#">Business Process Automation</a></li>
+        <li><a class="h3" href="#">Accounting &amp; Financial Solutions</a></li>
+        <li><a class="h3" href="#">Payroll &amp; HR Solutions</a></li>
+      </ul>
+      <ul class="footer__nav">
+        <li><a class="button_label" href="#">About</a></li>
+        <li><a class="button_label" href="#">Accounting Software</a></li>
+        <li><a class="button_label" href="#">Payroll Software</a></li>
+        <li><a class="button_label" href="#">Outsourced Accounting</a></li>
+        <li><a class="button_label" href="#">e-Invoice</a></li>
+        <li><a class="button_label" href="#">Knowledge Hub</a></li>
+        <li><a class="button_label" href="#">Case Studies</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__legal">
+    <p class="body">&copy; 2026 Myconsult Sdn Bhd.</p>
+    <a class="body" href="#">Privacy Policy</a>
+    <a class="body" href="#">Terms &amp; Conditions</a>
+  </div>
+
+  <dialog class="booking" data-script="https://asset-tidycal.b-cdn.net/js/embed.js" aria-label="Book an appointment" data-lenis-prevent>
+    <button class="booking__close" type="button" aria-label="Close"></button>
+    <div class="tidycal-embed" data-path="husna/30-minute-meeting"></div>
+  </dialog>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

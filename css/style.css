@@ -690,7 +690,7 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 /* ---------- notes section: a title, then the shared two-column notes (chip or title, text, button) ---------- */
 .notes-section { padding: 0 var(--gutter) var(--space-section); text-align: center; }
 /* "Glow" on: blue at the sides and the bottom, which the next section's dome (why-choose) curves over */
-.notes-section--glow, .cards-section--glow, .steps-section--glow { padding-top: var(--space-section); padding-bottom: 20vw;
+.notes-section--glow, .cards-section--glow, .steps-section--glow, .roles--glow { padding-top: var(--space-section); padding-bottom: 20vw;
   background: radial-gradient(ellipse 34% 75% at 50% 42%, var(--bg) 30%, rgba(1, 21, 34, 0) 100%),
               linear-gradient(to bottom, rgba(4, 90, 147, 0) 0, rgba(4, 90, 147, 0.8) 55%, #045A93); }
 
@@ -698,7 +698,7 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 .text-section { position: relative; padding: 0 var(--sidepadding-m) var(--space-section); text-align: center; }   /* positioned, so it paints over a plain hero's glow layer (Outsourced Accounting) */
 .text-section .body { max-width: 44.444vw; margin: var(--space-s) auto 0; color: var(--text-muted); }   /* 640 wide */
 .factors:has(+ .notes-section--glow) { padding-bottom: 0; }                               /* the glow starts under the arrows and holds the gap itself */
-section:has(+ :is(.cards-section--glow, .steps-section--glow)) { padding-bottom: 0; }   /* the glow section holds the gap itself */
+section:has(+ :is(.cards-section--glow, .steps-section--glow, .roles--glow)) { padding-bottom: 0; }   /* the glow section holds the gap itself */
 
 /* ---------- cards section: a title, then cards of a title and text, three to a row ---------- */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--space-s); margin: var(--space-m) 0 calc(-1 * var(--space-s)); text-align: left; }   /* no row gap: the cards' subgrids would take it between their own rows; a second row is spaced by the cards' bottom margin */
@@ -830,7 +830,7 @@ section:has(+ :is(.cards-section--glow, .steps-section--glow)) { padding-bottom:
   color: #fff; font: 400 0.764vw/1.4 var(--font-mono); letter-spacing: 0.04em; }           /* 11px mono, as the search box */
 .gform_wrapper :is(input, textarea)::placeholder { color: rgba(255, 255, 255, 0.6); }
 .gform_wrapper :is(input, select, textarea):focus-visible { outline: 1px solid var(--pink); }
-.gform_wrapper select { appearance: none; padding-right: 2.778vw; cursor: pointer;
+.gform_wrapper .gfield select { appearance: none; padding-right: 2.778vw; cursor: pointer;   /* .gfield: as specific as the field rule above (its :is counts input:not(...)), so the chevron and padding win */
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 1.111vw center / 0.833vw auto no-repeat, rgba(255, 255, 255, 0.06); }
 .gform_wrapper select:has(option.gf_placeholder:checked) { color: rgba(255, 255, 255, 0.6); }   /* the placeholder option */
 .gform_wrapper option { background: #121E2C; color: #fff; }
@@ -952,3 +952,61 @@ section:has(+ :is(.cards-section--glow, .steps-section--glow)) { padding-bottom:
 .gform_wrapper .gform_delete_file::after { content: "Remove"; }                              /* its own text is for screen readers only */
 .gform_wrapper [id^="gform_multifile_messages"] { margin: 0; padding: 0; list-style: none; }
 .gform_wrapper [id^="gform_multifile_messages"] li { margin-top: var(--space-xs); color: var(--pink); font: 400 0.694vw/1.4 var(--font-mono); letter-spacing: 0.04em; }
+
+/* ---------- Careers ---------- */
+/* phases, "Small cards" (how we work): 310 cards of a title and text from the 82 side, four show at a time (js/main.js), the fifth peeks in */
+.phases--small .phases__track { --w: 21.528vw; padding: 0 5.694vw; }                       /* 310 */
+.phase > .h3:first-child { margin-top: 0; }                                                 /* a card with no chip */
+.phases--small .phase .h3 { min-height: 5.556vw; }                                          /* two lines (80), so the texts line up */
+.phase__text { margin-top: var(--space-s); color: var(--text-muted); }
+.phase__text .body + .body { margin-top: var(--space-xs); }
+
+/* why-choose: five columns span the full width (benefits, how we hire) */
+.why__card:has(> :nth-child(5)) { grid-template-columns: repeat(5, 1fr); }
+.why__card:has(> :nth-child(5)) .why__item .body { max-width: 15.278vw; }                   /* 220 */
+/* "Sans titles" (benefits): a chip, then the title in the sans font */
+.why--sans .why__item > .h4 { max-width: 15.278vw; }
+.why__item > .chip + .h4 { margin-top: var(--space-s); }
+/* "Numbered" (how we hire): 01, 02… before each title, on its baseline */
+.why__head { display: flex; align-items: baseline; gap: 1.042vw; }                          /* 15 */
+.why--numbered .why__item .h3 { min-height: 0; }                                          /* one line: the texts start together anyway */
+.why__num { flex: none; font: 400 0.694vw/1 var(--font-mono); color: var(--text-muted); }    /* 10px, as the steps' */
+
+/* ---------- roles: a title and text | a list of roles (chip, title, text, an arrow), in the FAQ's columns ---------- */
+.roles { position: relative; display: grid; grid-template-columns: minmax(22.153vw, max-content) 56.944vw; column-gap: 7.083vw; align-items: start;   /* list 820 wide, 102 from the text, as .faq; the title column at least as wide as the FAQ's (319), so the lists line up */
+  padding: 0 var(--sidepadding-l) var(--space-section); }
+.roles.roles--glow { padding-top: var(--space-section); padding-bottom: 20vw; }                    /* after .roles: the glow's padding, as .notes-section--glow */
+.roles__text { max-width: 20.833vw; margin-top: var(--space-s); color: var(--text-muted); }    /* 300 wide */
+.roles__text .body + .body { margin-top: var(--space-s); }
+.roles__list { margin: 0; padding: 0; list-style: none; border-top: 1px dotted rgba(255, 255, 255, 0.25); }
+.role { border-bottom: 1px dotted rgba(255, 255, 255, 0.25); }
+.role__row { display: grid; grid-template-columns: 1fr auto; column-gap: 2.083vw; justify-items: start; padding: 2.083vw 0; color: inherit; text-decoration: none; }   /* 30 above and below, as the FAQ */
+.role__row > :not(.role__arrow) { grid-column: 1; }
+.role .chip { padding: 0.417vw 0.59vw; }                                                     /* as the notes' chips */
+.role .h4 { margin-top: 0.694vw; transition: color 0.3s; }                                    /* 10 */
+.role .body { margin-top: var(--space-xs); color: var(--text-muted); }
+.role__arrow { grid-column: 2; grid-row: 1 / span 3; align-self: center; display: grid; place-items: center; width: 2.292vw; aspect-ratio: 1; border-radius: 50%;   /* 33, as the FAQ toggles */
+  background: var(--pink); color: #fff; transition: background-color 0.3s; }
+.role__arrow .btn__arrow { width: 0.903vw; }                                                 /* 13 */
+.role__row:is(:hover, :focus-visible) .role__arrow { background: #F2508A; }
+.role__row:is(:hover, :focus-visible) .btn__arrow circle { animation: btn-dot 0.35s calc(var(--i) * 60ms) cubic-bezier(0.3, 0.7, 0.4, 1.4) backwards; }
+.role__row:focus-visible { outline: 2px solid var(--pink); outline-offset: 0.417vw; }
+
+/* form section, "Title at the side" (application form): the title left, the form right, in the FAQ's columns */
+.form-section--side { padding: 0 var(--sidepadding-l) var(--space-section); }
+.form-section--side .form-section__inner { display: grid; grid-template-columns: minmax(22.153vw, max-content) 56.944vw; column-gap: 7.083vw; align-items: start; width: auto; }
+.form-section__note { margin-top: var(--space-m); color: var(--text-muted); font: 400 0.694vw/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; }   /* 10px */
+.form-section__note a { color: #fff; text-decoration: none; transition: color 0.3s; }
+.form-section__note a:is(:hover, :focus-visible) { color: var(--pink); }
+
+/* Gravity Forms: quarter and three-quarter fields (languages | others), 20 apart */
+.gform_wrapper .gfield--width-three-quarter { flex-basis: calc(75% - var(--space-s) / 4); }
+.gform_wrapper .gfield--width-quarter { flex-basis: calc(25% - var(--space-s) * 3 / 4); }
+/* a checkbox field of several choices (languages): the label, then each choice's switch and label in a row, no pill */
+.gform_wrapper .gfield--type-checkbox:has(.gchoice + .gchoice) { flex: 0 0 calc(75% - var(--space-s) / 4); gap: 2.083vw; padding-inline: 0; background: none; }   /* 30 */
+.gform_wrapper .gfield--type-checkbox:has(.gchoice + .gchoice) legend { order: -2; }   /* still floated: a flex item, first */
+.gform_wrapper .gfield--type-checkbox:has(.gchoice + .gchoice) .gfield_checkbox { display: flex; gap: 2.083vw; }
+.gform_wrapper .gfield--type-checkbox:has(.gchoice + .gchoice) .gchoice { display: flex; align-items: center; gap: 0.694vw; }
+/* a full-width consent (application form): its long label wraps inside the pill, which squares off */
+.gform_wrapper .gfield--type-choice.gfield--width-full { flex: 0 1 auto; border-radius: 0.417vw; }
+.gform_wrapper .gfield--type-choice.gfield--width-full label { line-height: 1.5; }
