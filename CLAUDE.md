@@ -9,7 +9,8 @@ AutoCount vs SQL Accounting (live as page ID 113, child of Accounting Software; 
 Support (live as page ID 118, child of Accounting Software; prototype `support.html`; sections: hero, compare plans (systems, wide), how support works (cards, glow), switching support (why-choose, four columns, notes), first year included (text), FAQ (only the price answer is real copy)),
 SQL Payroll (live as page ID 126, top level for now; prototype `sql-payroll.html`; breadcrumb parent Payroll Software is `#`, that page does not exist yet),
 Outsourced Accounting (live as page ID 132, top level; prototype `outsourced-accounting.html`; most FAQ answers are placeholder),
-e-Invoice (live as page ID 134, top level; prototype `e-invoice.html`; dates read off a blurry mock, check them).
+e-Invoice (live as page ID 134, top level; prototype `e-invoice.html`; dates read off a blurry mock, check them),
+Knowledge Hub (live as page ID 136, top level; prototype `knowledge-hub.html`; category cards link to `#`; its search box searches guides = Posts, see Guide search).
 
 ## How the project is set up
 
@@ -28,16 +29,18 @@ Content (text, images, links) does **not** live in the repo. It lives in the Wor
 ## Repo map
 
 ```
-index.html, about.html, accounting-software.html, autocount.html, sql-accounting.html, autocount-vs-sql.html, support.html, sql-payroll.html, outsourced-accounting.html, e-invoice.html
+index.html, about.html, accounting-software.html, autocount.html, sql-accounting.html, autocount-vs-sql.html, support.html, sql-payroll.html, outsourced-accounting.html, e-invoice.html, knowledge-hub.html, search.html (search results, sample data)
                            prototype pages; each <section> starts with a comment naming its ACF block and fields
 css/style.css              all styles (desktop, vw-based, see Conventions)
 js/main.js                 Lenis smooth scroll, GSAP text/section reveals, logo marquee, card-image fade-ins
+js/search.js               live list under a search box (data-live = REST route myconsult/v1/search, in functions.php)
 js/arcs.js + js/orb.js     hero: three.js particles + 3D orb (ES modules), scroll-pinned hero
 assets/                    logo, orb model (.glb), footer orb, case image; about/ = the dashboard card images used by the home services and about what-we-do cards in the prototype (webp, extracted from the design PDF)
 wp/style.css               theme header only
 wp/functions.php           enqueues, menus, block registration, options page, template helpers (mc_btn, mc_arrow, mc_arrow_link, mc_menu, mc_anchor)
 wp/header.php, footer.php  header and footer (content from Site settings + 4 menus)
 wp/index.php               renders the_content (the page's blocks)
+wp/search.php              search results (guides = Posts): plain hero with the count, product filter chips, result cards, pages, the search box again
 wp/blocks/<name>/          block.json + render.php, one per section
 wp/acf-json/               ACF field groups (loaded automatically by ACF from the theme)
 wp/inc/seed.php            one-time content seed on first theme activation (already ran on the live site)
@@ -74,7 +77,7 @@ dist/myconsult.zip         last built theme (build output)
 | `phases` | chip, title, text, phases, labelled "Cards" (repeater: chip, title (line breaks kept), label, value), note. Slider: three show at a time, the arrows step one card along (`js/main.js`) |
 | `steps` | title, steps (repeater: label (chip; the number 01, 02… is added), text), three to a row with dotted lines between columns and rows; glow (the notes block's blue glow: `.steps-section--glow`) |
 | `text` | chip (optional), title, text (blank line = new paragraph), centred |
-| `cards` | title, cards (repeater: title (line breaks kept), text), three to a row (four cards: four); note (optional centred line under the cards); glow (the notes block's blue glow: `.cards-section--glow`) |
+| `cards` | chip (optional), title, cards (repeater: chip, title (line breaks kept), text (blank line = new paragraph), button, link (the whole card is a link; no button then)), three to a row (four cards: four), each card a subgrid so chips, titles, texts and buttons line up; note (optional centred line under the cards); search_title, search_placeholder (optional search box, WordPress search); glow (the notes block's blue glow: `.cards-section--glow`) |
 | `faq` | title (line breaks kept), items (repeater: question, answer; the first is always open), optional box under the questions: cta_title (line breaks kept), cta_text, cta_button (with no cta_text the box is one row: `.faq__cta--row`) |
 
 - **Site settings** (options page): header_cta, cta_title, cta_address, cta_button, phone, email, contact_address,
@@ -86,6 +89,11 @@ dist/myconsult.zip         last built theme (build output)
 - Logos: upload **white logos on transparent background, exported at 3x**. Each displays at a third of its pixel height.
 
 ## Conventions
+
+- **Guide search:** guides are standard Posts for now (categories = products: AutoCount, SQL Accounting, SQL Payroll...).
+  The site search looks at Posts only (`pre_get_posts` in functions.php, nine to a page) and renders `search.php`. A cards block
+  with search_title shows the box (`mc_search_form()`); as you type, `js/search.js` lists up to five guides from the REST route
+  `myconsult/v1/search?q=`. The filter chips list categories that have guides; "Uncategorized" never shows.
 
 - **Sizing:** the design is 1440 px wide. Every size is written as `design px / 1440 * 100vw` and commented with the
   design px value, e.g. `width: 13.611vw; /* 196 */`. Keep doing this.

@@ -669,7 +669,7 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 .factors__nav { display: flex; justify-content: center; gap: 1.181vw; margin-top: var(--space-m); }
 
 /* the cards and steps sections (below) share the notes section's glow, so their padding comes first */
-.cards-section { padding: 0 var(--gutter) var(--space-section); text-align: center; }
+.cards-section { position: relative; padding: 0 var(--gutter) var(--space-section); text-align: center; }   /* positioned: paints over a plain hero's glow layer (Knowledge Hub) */
 .steps-section { padding: 0 5.694vw var(--space-section); text-align: center; }               /* 82 from the sides */
 
 /* ---------- notes section: a title, then the shared two-column notes (chip or title, text, button) ---------- */
@@ -686,11 +686,57 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 section:has(+ :is(.cards-section--glow, .steps-section--glow)) { padding-bottom: 0; }   /* the glow section holds the gap itself */
 
 /* ---------- cards section: a title, then cards of a title and text, three to a row ---------- */
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-s); margin-top: var(--space-m); text-align: left; }
-/* each card is a subgrid of the row (title, text), so the texts line up under the tallest title */
-.cards__item { display: grid; grid-template-rows: subgrid; grid-row: span 2; align-content: start; row-gap: var(--space-s);
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--space-s); margin: var(--space-m) 0 calc(-1 * var(--space-s)); text-align: left; }   /* no row gap: the cards' subgrids would take it between their own rows; a second row is spaced by the cards' bottom margin */
+/* each card is a subgrid of the row (chip, title, text, button), so the parts line up across the cards. Spacing is margins,
+   not gaps, so a card without a chip or button takes no room for it */
+.cards__item { display: grid; grid-template-rows: subgrid; grid-row: span 4; align-content: start; row-gap: 0; margin-bottom: var(--space-s);
   padding: var(--space-m); border-radius: var(--card-radius); background: rgba(15, 30, 48, 0.7); }   /* --card-bg, see-through over the glow */
-.cards__item .body { color: var(--text-muted); }
+.cards__item > .chip { justify-self: start; padding: 0.417vw 0.59vw; }                     /* as the notes' chips */
+.cards__item > .chip + .h3 { margin-top: var(--space-s); }
+.cards__text { margin-top: var(--space-s); }
+.cards__text .body { color: var(--text-muted); }
+.cards__text .body + .body { margin-top: var(--space-s); }
+.cards__item > .btn { justify-self: start; align-self: start; margin-top: var(--space-btn); }
+.cards__item--link { color: inherit; text-decoration: none; transition: background-color 0.3s; }
+.cards__item--link:is(:hover, :focus-visible) { background: #16273D; }
+/* search box (Knowledge Hub): title left, field right, 848 wide */
+.cards__search { display: flex; align-items: center; justify-content: space-between; gap: var(--space-m); width: 58.889vw; margin: var(--space-m) auto 0;
+  padding: var(--space-s) var(--space-s) var(--space-s) var(--space-m); border-radius: var(--card-radius); background: var(--card-bg); text-align: left; }
+.cards__field { position: relative; flex: 0 0 28.819vw; }                                  /* 415 */
+.cards__field input { width: 100%; padding: 0.833vw 3.333vw 0.833vw 1.111vw; border: 0; border-radius: 0.417vw; background: rgba(255, 255, 255, 0.06);
+  color: #fff; font: 400 0.764vw/1.4 var(--font-mono); letter-spacing: 0.04em; }   /* 11px mono, as the design's placeholder */
+.cards__field input::placeholder { color: rgba(255, 255, 255, 0.6); }
+/* clear button (type=search): a solid white cross in place of the browser's blue one */
+.cards__field input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; width: 0.833vw; height: 0.833vw; margin-left: 0.556vw; background: #fff; cursor: pointer;   /* 12 */
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.cards__field input:focus-visible { outline: 1px solid var(--pink); }
+.cards__field button { position: absolute; top: 50%; right: 0.833vw; width: 1.25vw; height: 1.25vw; padding: 0; translate: 0 -50%; border: 0; background: none; color: #fff; cursor: pointer; }
+.cards__field svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+/* live list under the field (js/search.js): up to five guides (product, title), then "See all results" */
+.cards__results { position: absolute; z-index: 5; top: calc(100% + 0.417vw); left: 0; right: 0; padding: 0.417vw; border-radius: 0.417vw;
+  background: #16273D; box-shadow: 0 1.111vw 2.778vw rgba(0, 0, 0, 0.45); }
+.cards__results[hidden] { display: none; }
+.cards__result { display: block; padding: 0.694vw 0.833vw; border-radius: 0.278vw; color: #fff; text-decoration: none; outline: none; }
+.cards__result:is(:hover, :focus-visible) { background: rgba(255, 255, 255, 0.07); }
+.cards__result-chip { display: block; margin-bottom: 0.278vw; color: var(--text-muted); font: 700 0.625vw/1.3 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; }   /* 9px */
+.cards__result-title { font: 400 0.972vw/1.4 var(--font-sans); }                                                   /* 14px */
+.cards__result--all { color: var(--pink); font: 400 0.764vw/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; }
+.cards__result-none { padding: 0.694vw 0.833vw; color: var(--text-muted); font: 400 0.972vw/1.4 var(--font-sans); }
+
+/* ---------- search results (search.php): filter chips, result cards, pages, empty state, the search box again ---------- */
+.search-results__filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.694vw; margin-bottom: var(--space-m); }
+.search-results__filters .chip { padding: 0.556vw 0.972vw; text-decoration: none; transition: background-color 0.3s; }
+.search-results__filters .chip:is(:hover, :focus-visible) { background: rgba(255, 255, 255, 0.16); }
+.search-results__filters .chip.is-active { background: var(--pink); }
+.search-results__pages { display: flex; justify-content: center; gap: 0.694vw; margin-top: var(--space-m); }
+.search-results__pages .page-numbers { display: grid; place-items: center; min-width: 2.292vw; height: 2.292vw; padding: 0 0.556vw; border-radius: 99px;
+  background: var(--card-bg); color: #fff; font: 700 0.764vw/1 var(--font-mono); text-decoration: none; }   /* 33 round, as the slider arrows */
+.search-results__pages .current { background: var(--pink); }
+.search-results__empty { max-width: 44.444vw; margin: 0 auto; }
+.search-results__empty .body { color: var(--text-muted); }
+.search-results__empty .btn { margin-top: var(--space-btn); }
+.search-results .cards__search { margin-top: var(--space-section); }
 .cards:has(> :nth-child(4)) { grid-template-columns: repeat(4, 1fr); }                     /* four cards (Outsourced Accounting) */
 .cards__note { max-width: 44.444vw; margin: var(--space-s) auto 0; color: var(--text-muted); }   /* 640 wide, centred under the cards */
 

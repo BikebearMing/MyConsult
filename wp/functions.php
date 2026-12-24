@@ -29,6 +29,7 @@ add_action('wp_enqueue_scripts', function () {
   wp_enqueue_script('gsap-split', "$cdn/gsap@3.15.0/dist/SplitText.min.js", ['gsap'], null, true);
   wp_enqueue_script('myconsult', "$u/js/main.js", ['lenis', 'gsap-st', 'gsap-split'], mc_ver('js/main.js'), true);
   wp_enqueue_script('myconsult-booking', "$u/js/booking.js", ['myconsult'], mc_ver('js/booking.js'), true);
+  wp_enqueue_script('myconsult-search', "$u/js/search.js", [], mc_ver('js/search.js'), true);
 
   // three.js (orb + particles) only where the hero is; WP prints the importmap for these ids.
   if (!is_singular() || !has_block('acf/hero')) return;
@@ -95,4 +96,49 @@ function mc_paras($text) {
     if (trim($p) !== '') $out .= '<p class="body">' . esc_html(trim($p)) . '</p>';
   }
   return $out;
+}
+
+// ---------- guide search ----------
+// Guides are Posts for now, so the site search (the search box in a cards block, and search.php) looks at Posts only.
+add_action('pre_get_posts', function ($q) {
+  if (!is_admin() && $q->is_main_query() && $q->is_search()) {
+    $q->set('post_type', 'post');
+    $q->set('posts_per_page', 9);
+  }
+});
+
+// The live list under a search box (js/search.js): up to five matching guides, the total, and the results page link.
+add_action('rest_api_init', function () {
+  register_rest_route('myconsult/v1', '/search', [
+    'methods' => 'GET',
+    'permission_callback' => '__return_true',
+    'args' => ['q' => ['required' => true, 'sanitize_callback' => 'sanitize_text_field']],
+    'callback' => function ($req) {
+      $q = new WP_Query(['s' => $req['q'], 'post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => 5, 'ignore_sticky_posts' => true]);
+      $items = array_map(fn($p) => ['title' => html_entity_decode(get_the_title($p), ENT_QUOTES, 'UTF-8'), 'url' => get_permalink($p), 'chip' => mc_guide_chip($p)], $q->posts);
+      return ['total' => (int) $q->found_posts, 'items' => $items, 'all' => add_query_arg('s', rawurlencode($req['q']), home_url('/'))];
+    },
+  ]);
+});
+
+// A guide's product: its first category, unless that is the default one ("Uncategorized").
+function mc_guide_chip($post) {
+  foreach (get_the_category(is_object($post) ? $post->ID : $post) as $c) {
+    if ((int) $c->term_id !== (int) get_option('default_category')) return $c->name;
+  }
+  return '';
+}
+
+// The search box: title left, field right; with JS, matching guides list under the field as you type (js/search.js).
+function mc_search_form($title, $placeholder = '', $value = '') {
+  ob_start(); ?>
+  <form class="cards__search" role="search" action="<?= esc_url(home_url('/')) ?>" method="get" data-live="<?= esc_url(rest_url('myconsult/v1/search')) ?>">
+    <h3 class="h3"><?= esc_html($title) ?></h3>
+    <div class="cards__field">
+      <input type="search" name="s" value="<?= esc_attr($value) ?>" placeholder="<?= esc_attr($placeholder) ?>" aria-label="<?= esc_attr($title) ?>" autocomplete="off">
+      <button type="submit" aria-label="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg></button>
+      <div class="cards__results" hidden></div>
+    </div>
+  </form>
+  <?php return ob_get_clean();
 }
