@@ -5,7 +5,8 @@ https://myconsult.bear-demo.com (staging/demo host). Pages: Home (live), About (
 Accounting Software (live as page ID 94, slug `accounting-software`; prototype `accounting-software.html`),
 AutoCount (live as page ID 105, child of Accounting Software; prototype `autocount.html`),
 SQL Accounting (live as page ID 109, child of Accounting Software; prototype `sql-accounting.html`),
-AutoCount vs SQL Accounting (prototype `autocount-vs-sql.html`; not yet in WordPress, copy is placeholder).
+AutoCount vs SQL Accounting (live as page ID 113, child of Accounting Software; prototype `autocount-vs-sql.html`; some copy is placeholder),
+Support (live as page ID 118, child of Accounting Software; prototype `support.html`; sections: hero, compare plans (systems, wide), how support works (cards, glow), switching support (why-choose, four columns, notes), first year included (text), FAQ (only the price answer is real copy)).
 
 ## How the project is set up
 
@@ -24,7 +25,7 @@ Content (text, images, links) does **not** live in the repo. It lives in the Wor
 ## Repo map
 
 ```
-index.html, about.html, accounting-software.html, autocount.html, sql-accounting.html, autocount-vs-sql.html
+index.html, about.html, accounting-software.html, autocount.html, sql-accounting.html, autocount-vs-sql.html, support.html
                            prototype pages; each <section> starts with a comment naming its ACF block and fields
 css/style.css              all styles (desktop, vw-based, see Conventions)
 js/main.js                 Lenis smooth scroll, GSAP text/section reveals, logo marquee, card-image fade-ins
@@ -56,9 +57,9 @@ dist/myconsult.zip         last built theme (build output)
 | `hero` | eyebrow, title, text, arc_left_label, arc_right_label (side cards are decorative, hard-coded) |
 | `page-hero` | title (line breaks kept; falls back to the page title), breadcrumb (optional; the last breadcrumb, falls back to the title), breadcrumb_parent (optional link: a middle breadcrumb), heading, text (line breaks kept), hide_orb (no ring/orb, text right under the title, dome lower: `.page-hero--plain`), glow (violet | blue; blue only with hide_orb: `.page-hero--blue`); ring and orb are decorative |
 | `extras` | title, items, labelled "Columns" (repeater: icon (Media Library image, white, shown 32 px), title (line breaks kept), text); four to a row; notes (repeater, max 2: chip, text), two columns under the card |
-| `systems` | chip, title, cards (repeater: title, rows (repeater: label (optional), text (line breaks kept)), price_label, price (price line shows only when filled)), notes (repeater, max 2: title, text, button). Two cards sit centred, three or more fill the width |
+| `systems` | chip, title, cards (repeater: title, rows (repeater: label (optional), text (line breaks kept)), price_label, price (price line shows only when filled)), notes (repeater, max 2: title, text, button). Two cards sit centred, three or more fill the width; wide (cards fill the width, rows in two columns lined up across the cards by a subgrid: `.systems--wide`), note, note_link (optional centred line under the cards) |
 | `what-we-do` | chip, title, cards (repeater: image_back, image_front (Media Library images; position and tilt come from the card's place in the row), title (line breaks kept), links (repeater: link), note (line breaks kept, optional)) |
-| `why-choose` | chip, title, text, list_chip, items, labelled "Columns" (repeater: title (line breaks kept), text), note, note_link (optional line under the card). Straight under a hide_orb page hero it drops its own dome (`.page-hero--plain + .why`) |
+| `why-choose` | chip, title, text, list_chip, items, labelled "Columns" (repeater: title (line breaks kept), text), note, note_link (optional line under the card), notes (repeater, max 2: chip, title, text (blank line = new paragraph), button), two columns under the card. Four columns span the full width. Straight under a hide_orb page hero it drops its own dome (`.page-hero--plain + .why`) |
 | `leadership` | title, people (repeater: photo, name, role (line breaks kept), bio, linkedin, youtube; an icon shows only when its link is filled) |
 | `partners` | title, groups (repeater: title, text (both keep line breaks), logos (repeater: logo, name)), cert_logo, cert_label, cert_text |
 | `about-intro` | location (optional, pin icon), chip (optional, sits in the title's first-line indent), title (line breaks kept), text, stats (repeater: value, label (line breaks kept)), button (link) |
@@ -68,6 +69,7 @@ dist/myconsult.zip         last built theme (build output)
 | `factors` | title, cards (repeater: title (line breaks kept), text (blank line = new paragraph)), active (the card open at first, from 1). Slider: the open card is centred and shows its text, the others only their title; arrows or a click move it (`js/main.js`) |
 | `notes` | title, notes (repeater, max 2: chip, title, text, button (optional)), glow (blue glow at the sides and bottom; follow it with a why-choose block, whose dome curves over it) |
 | `text` | title, text (blank line = new paragraph), centred |
+| `cards` | title, cards (repeater: title (line breaks kept), text), three to a row; glow (the notes block's blue glow: `.cards-section--glow`) |
 | `faq` | title (line breaks kept), items (repeater: question, answer; the first is always open), optional box under the questions: cta_title (line breaks kept), cta_text, cta_button (with no cta_text the box is one row: `.faq__cta--row`) |
 
 - **Site settings** (options page): header_cta, cta_title, cta_address, cta_button, phone, email, contact_address,

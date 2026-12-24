@@ -1,7 +1,9 @@
 <?php
-// Dome-topped section: intro, then one card of up to three columns, then an optional note.
+// Dome-topped section: intro, then one card of up to three columns (four span the full width), then an optional note
+// and optional notes in two columns (chip or title, text with blank-line paragraphs, button).
 // Straight under a "Hide orb" page hero it sits on the hero's dome instead (css: .page-hero--plain + .why).
 $link = get_field('note_link');
+$notes = get_field('notes') ?: [];
 ?>
 <section class="why"<?= mc_anchor($block) ?>>
   <span class="chip"><?= esc_html(get_field('chip')) ?></span>
@@ -19,5 +21,17 @@ $link = get_field('note_link');
   </div>
   <?php if (get_field('note') || !empty($link['url'])): ?>
   <p class="body why__note"><?= esc_html(get_field('note')) ?><?php if (!empty($link['url'])): ?> <a href="<?= esc_url($link['url']) ?>"<?= $link['target'] ? ' target="_blank" rel="noopener"' : '' ?>><?= esc_html($link['title']) ?></a><?php endif; ?></p>
+  <?php endif; ?>
+  <?php if ($notes): ?>
+  <div class="notes">
+    <?php foreach ($notes as $n): ?>
+    <div class="note">
+      <?php if ($n['chip']): ?><span class="chip"><?= esc_html($n['chip']) ?></span><?php endif; ?>
+      <?php if ($n['title']): ?><h3 class="h4"><?= esc_html($n['title']) ?></h3><?php endif; ?>
+      <?= mc_paras($n['text']) ?>
+      <?= mc_btn($n['button']) ?>
+    </div>
+    <?php endforeach; ?>
+  </div>
   <?php endif; ?>
 </section>

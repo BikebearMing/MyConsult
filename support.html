@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support | Myconsult</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Site header (theme template part, not an ACF block)
+     logo: custom logo (assets/Myconsult-logo.svg); menu: wp_nav_menu('primary') (2nd level = dropdown; a 2nd-level item with children = a titled column);
+     button: ACF options page, header_cta (link) -->
+<header class="header">
+  <a class="header__logo" href="/"><img src="assets/Myconsult-logo.svg" alt="Myconsult" width="114" height="33"></a>
+  <nav class="header__nav" aria-label="Main">
+    <ul>
+      <li><a href="#" class="button_label" data-delay="0.3">About</a></li>
+      <li class="has-sub"><a href="#" class="button_label" data-delay="0.35" aria-haspopup="true">Accounting Software</a>
+        <div class="header__sub">
+          <ul>
+            <li><a href="#">AutoCount</a></li>
+            <li><a href="#">SQL Accounting</a></li>
+            <li><a href="#">Compare AutoCount vs SQL</a></li>
+          </ul>
+        </div>
+      </li>
+      <li><a href="#" class="button_label" data-delay="0.4">Payroll Software</a></li>
+      <li><a href="#" class="button_label" data-delay="0.45">Outsourced Accounting</a></li>
+      <li><a href="#" class="button_label" data-delay="0.5">E-Invoice</a></li>
+      <li class="has-sub"><a href="#" class="button_label" data-delay="0.55" aria-haspopup="true">Knowledge Hub</a>
+        <div class="header__sub">
+          <div class="header__sub-group">
+            <span class="header__sub-title">By product</span>
+            <ul>
+              <li><a href="#">AutoCount</a></li>
+              <li><a href="#">SQL Accounting</a></li>
+              <li><a href="#">SQL Payroll</a></li>
+            </ul>
+          </div>
+          <div class="header__sub-group">
+            <span class="header__sub-title">By topic</span>
+            <ul>
+              <li><a href="#">E-Invoice &amp; MyInvois</a></li>
+              <li><a href="#">Implementation &amp; Setup</a></li>
+              <li><a href="#">Outsourced Accounting &amp; Payroll, Compliance</a></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li><a href="#" class="button_label" data-delay="0.6">Case Studies</a></li>
+    </ul>
+  </nav>
+  <a class="btn header__btn" href="#"><span class="button_label" data-delay="0.65">Book a Free Consultation</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+</header>
+
+<!-- ACF block: page-hero, with "Hide orb" on and Glow: blue
+     fields: title (textarea, line breaks kept), breadcrumb (text, optional), breadcrumb_parent (link, optional: a middle breadcrumb),
+             heading (textarea, empty here), text (textarea, line breaks kept; a blank line starts a new paragraph), hide_orb (true/false), glow (select: violet | blue)
+-->
+<section class="page-hero page-hero--plain page-hero--blue">
+  <nav class="h5 page-hero__crumbs" aria-label="Breadcrumb" data-delay="0"><a href="index.html">Home</a> / <a href="accounting-software.html">Accounting Software</a> / <span aria-current="page">Support</span></nav>
+  <h1 class="h1 page-hero__title" data-delay="0.2">AutoCount and SQL Accounting<br>support plans</h1>
+  <p class="body page-hero__text" data-delay="0.7">A Myconsult support plan gives your team someone to call when AutoCount or SQL Accounting stops doing what you need: a posting<br>error at month end, an invoice that will not print, an e-invoice that will not submit.<br><br>Basic: we&rsquo;re there when something breaks. Premium: we get to you faster, you get the same person every time, and we chase the vendor<br>for you. If your team can wait a day when something is stuck, Basic is enough. If a day of not being able to invoice costs you real money,<br>choose Premium.</p>
+</section>
+
+<!-- ACF block: systems, with "Wide" on (the cards fill the width, the rows sit in two columns and line up across the cards) and a note
+     fields: chip (text), title (text),
+             cards (repeater: title (text), rows (repeater: label (text, optional), text (textarea, line breaks kept)), price_label (text), price (text, empty here)),
+             notes (repeater, empty here), wide (true/false), note (textarea, centred under the cards), note_link (link, optional, after the note) -->
+<section class="systems systems--wide">
+  <span class="chip">Basic vs Premium</span>
+  <i class="stem" aria-hidden="true"></i>
+  <h2 class="h2">Compare plans</h2>
+  <div class="systems__grid">
+    <article class="system-card">
+      <h3 class="h3">Basic</h3>
+      <dl class="system-card__rows">
+        <div><dt class="h5">Price</dt><dd class="body">RM800 a year</dd></div>
+        <div><dt class="h5">Response</dt><dd class="body">Standard queue, by urgency</dd></div>
+        <div><dt class="h5">Acknowledgement</dt><dd class="body">Within 15 minutes</dd></div>
+        <div><dt class="h5">Version upgrades</dt><dd class="body">Included</dd></div>
+        <div><dt class="h5">Consultant</dt><dd class="body">Next available</dd></div>
+        <div><dt class="h5">Quarterly webinars</dt><dd class="body">Included</dd></div>
+        <div><dt class="h5">Vendor issues (AutoCount / SQL bugs)</dt><dd class="body">Logged, update every 3 days</dd></div>
+        <div><dt class="h5">Hands-on workshops</dt><dd class="body">RM200 per person</dd></div>
+      </dl>
+    </article>
+    <article class="system-card">
+      <h3 class="h3">Premium</h3>
+      <dl class="system-card__rows">
+        <div><dt class="h5">Price</dt><dd class="body">From RM1,300 a year, or 15% of your software price if higher</dd></div>
+        <div><dt class="h5">Response</dt><dd class="body">Priority queue: handled ahead of Basic at every urgency level</dd></div>
+        <div><dt class="h5">Acknowledgement</dt><dd class="body">Within 15 minutes</dd></div>
+        <div><dt class="h5">Version upgrades</dt><dd class="body">Included, priority scheduling</dd></div>
+        <div><dt class="h5">Consultant</dt><dd class="body">Named consultant, with backup</dd></div>
+        <div><dt class="h5">Quarterly webinars</dt><dd class="body">Included, plus Premium Q&amp;A</dd></div>
+        <div><dt class="h5">Vendor issues (AutoCount / SQL bugs)</dt><dd class="body">Chased, update every 2 days</dd></div>
+        <div><dt class="h5">Hands-on workshops</dt><dd class="body">Free</dd></div>
+      </dl>
+    </article>
+  </div>
+  <p class="body systems__note">Renew for two years and get Myconsult HealthCheck. Clients who renew their support plan for two years receive the HealthCheck Dashboard, which rates your margins, collections and cash against healthy ranges for your type of business. <a href="#">Myconsult HealthCheck</a></p>
+</section>
+
+<!-- ACF block: cards, with Glow on (blue at the sides and bottom, like the notes block's glow)
+     fields: title (text), cards (repeater: title (textarea, line breaks kept), text (textarea)), three to a row, glow (true/false) -->
+<section class="cards-section cards-section--glow">
+  <h2 class="h2">How support works</h2>
+  <div class="cards">
+    <article class="cards__item">
+      <h3 class="h3">Every request is acknowledged within 15 minutes</h3>
+      <p class="body">during office hours, 8:30am to 5:30pm, Monday to Friday. Acknowledged means a person has seen it, set its urgency, named who owns it and given you an expected time.</p>
+    </article>
+    <article class="cards__item">
+      <h3 class="h3">Requests are handled by urgency, not by who shouts loudest</h3>
+      <p class="body">A system that will not open comes first, then anything that stops a critical task such as invoicing or payroll, then issues with a workaround, then how-to questions and requests. Premium requests go ahead of Basic at each level.</p>
+    </article>
+    <article class="cards__item">
+      <h3 class="h3">Some problems sit with AutoCount or SQL themselves</h3>
+      <p class="body">When it is a software bug, we log it with the vendor, give you the case reference and a workaround where one exists, and keep updating you until it is fixed. As an authorised dealer since 2013, we can push the vendor&rsquo;s developers in a way an end user cannot.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ACF block: why-choose, with four columns (the card spans the width) and notes (dome top, cut out of the glow above)
+     fields: chip (text), title (text), text (textarea), list_chip (text, empty here),
+             items, labelled "Columns" (repeater: title (textarea, line breaks kept), text (textarea)); four columns span the width,
+             note (text, empty here), note_link (link, empty here),
+             notes (repeater, optional, max 2: chip (text), title (text), text (textarea, blank line = new paragraph), button (link)), two columns under the card -->
+<section class="why">
+  <span class="chip">Switching support</span>
+  <i class="stem" aria-hidden="true"></i>
+  <h2 class="h2">Bought from another dealer? We can support you</h2>
+  <p class="body why__text">Many businesses running AutoCount or SQL Accounting bought from a dealer who has since gone quiet, closed, or simply takes too long to answer. You do not need to reinstall or rebuy anything to move your support to Myconsult.</p>
+  <div class="why__card">
+    <article class="why__item">
+      <h3 class="h3">Tell us what you have</h3>
+      <p class="body">the software, version, number of users and modules.</p>
+    </article>
+    <article class="why__item">
+      <h3 class="h3">We review your setup</h3>
+      <p class="body">before you commit, so we both know what we are taking on, including anything that needs fixing first.</p>
+    </article>
+    <article class="why__item">
+      <h3 class="h3">Sign a dealer change form</h3>
+      <p class="body">We prepare it and submit it to AutoCount or SQL for you; it registers Myconsult as your dealer.</p>
+    </article>
+    <article class="why__item">
+      <h3 class="h3">Choose Basic or Premium</h3>
+      <p class="body">and your team gets the same service as every Myconsult client from day one.</p>
+    </article>
+  </div>
+  <div class="notes">
+    <div class="note">
+      <h3 class="h4">There is no switching fee</h3>
+      <p class="body">The setup review and the dealer change form are free; you pay only for the plan you choose.</p>
+      <p class="body">We have supported AutoCount and SQL Accounting since 2013, so whoever set up your system, we have almost certainly seen one like it.</p>
+    </div>
+    <div class="note">
+      <h3 class="h4">Not sure yet? Start with a free HealthCheck.</h3>
+      <p class="body">Send us four reports from your AutoCount or SQL Accounting and we will show you how your business is doing, with no commitment to switch.</p>
+      <a class="btn" href="#"><span class="button_label">Request A Free HealthCheck</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ACF block: text (a title and centred paragraphs)
+     fields: title (text), text (textarea, blank line = new paragraph) -->
+<section class="text-section">
+  <h2 class="h2">First year included with implementation</h2>
+  <p class="body">Every Myconsult Training &amp; Implementation package includes your first year of support. Which plan you receive depends on the size of your software purchase:</p>
+  <p class="body">Premium, if 15% of your software price comes to more than RM1,300; Basic, otherwise.</p>
+  <p class="body">After the first year, you choose which plan to renew.</p>
+</section>
+
+<!-- ACF block: faq, with the box under the questions (title, text, button; the button links to # for now)
+     fields: title (textarea, line breaks kept), items (repeater: question (text), answer (textarea)); the first question is always open,
+             cta_title (textarea, line breaks kept), cta_text (textarea), cta_button (link)
+     PLACEHOLDER answers: only "How much is an AutoCount or SQL Accounting support plan?" is in the design; the others are written from this page -->
+<section class="faq">
+  <h2 class="h2">Frequently Asked<br>Questions.</h2>
+  <div class="faq__list">
+    <details class="faq__item" name="faq" data-reveal open>
+      <summary><span class="h4">Can Myconsult support my AutoCount or SQL Accounting if I bought it from another dealer?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Yes. You do not need to reinstall or rebuy anything. Tell us what you have, we review your setup, then we prepare and submit a dealer change form to AutoCount or SQL for you. There is no switching fee.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">How much is an AutoCount or SQL Accounting support plan?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">At Myconsult, Basic support costs RM800 a year. Premium starts from RM1,300 a year, or 15% of your software price if that is higher.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">What is the difference between Basic and Premium support?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Basic is there when something breaks: a standard queue by urgency, the next available consultant, and vendor issues logged with an update every 3 days. Premium gets to you faster: a priority queue, a named consultant with backup, vendor issues chased with an update every 2 days, and free hands-on workshops.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">Is support included when I buy the software?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Every Myconsult Training &amp; Implementation package includes your first year of support. You receive Premium if 15% of your software price comes to more than RM1,300, and Basic otherwise. After the first year, you choose which plan to renew.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">Are version upgrades included?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Yes, on both plans. Premium upgrades also get priority scheduling.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">What are Myconsult’s support hours?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">8:30am to 5:30pm, Monday to Friday. Every request in those hours is acknowledged within 15 minutes.</p>
+    </details>
+    <details class="faq__item" name="faq" data-reveal>
+      <summary><span class="h4">Why does Premium cost more for larger installations?</span><span class="faq__toggle" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g><circle cx="-6" r="1.4"/><circle cx="-3" r="1.4"/><circle r="1.4"/><circle cx="3" r="1.4"/><circle cx="6" r="1.4"/></g><g class="faq__v"><circle cy="-6" r="1.4" style="--i:1"/><circle cy="-3" r="1.4" style="--i:0"/><circle cy="3" r="1.4" style="--i:0"/><circle cy="6" r="1.4" style="--i:1"/></g></svg></span></summary>
+      <p class="faq__answer">Premium is RM1,300 a year or 15% of your software price, whichever is higher, so it scales with the size of your installation: more users and modules take more time to support.</p>
+    </details>
+  </div>
+  <div class="faq__cta" data-reveal>
+    <h2 class="h2">Already using<br>AutoCount or<br>SQL Accounting?</h2>
+    <div class="faq__cta-body">
+      <p class="body">Whether you bought through us or another dealer, we can support your system. Tell us your version and how many users you have.</p>
+      <a class="btn" href="#"><span class="button_label">Ask About A Support Plan</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- Site footer (theme template part, not an ACF block)
+     ACF options page: cta_title (text), cta_button (link; opens the booking popup), phone (text), email (email),
+     contact_address (textarea), copyright (text); menus: wp_nav_menu('footer-solutions'), ('footer'), ('legal') -->
+<footer class="footer">
+  <div class="footer__brand" data-reveal>
+    <img class="footer__orb" src="assets/footer-orb.png" alt="" width="205" height="205">
+    <img class="footer__logo" src="assets/Myconsult-logo.svg" alt="Myconsult" width="114" height="33">
+  </div>
+
+  <div class="footer__main">
+    <div class="footer__card" data-reveal>
+      <div class="footer__cta">
+        <h2 class="h2">Book an Appointment</h2>
+        <a class="btn" href="#" data-booking><span class="button_label">Book a Free Consultation</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+      </div>
+      <div class="footer__contact">
+        <span class="chip">Contact details</span>
+        <p class="body"><a href="tel:+60376241906">03-7624 1906</a><br><a href="mailto:info@myconsult.com.my">info@myconsult.com.my</a></p>
+        <p class="body">D-12-3A, Menara Mitraland, Kota Damansara, 47810 Petaling Jaya, Selangor</p>
+      </div>
+    </div>
+
+    <div class="footer__links" data-reveal data-delay="0.15">
+      <span class="chip">Solutions</span>
+      <ul class="footer__solutions">
+        <li><a class="h3" href="#">Business Process Automation</a></li>
+        <li><a class="h3" href="#">Accounting &amp; Financial Solutions</a></li>
+        <li><a class="h3" href="#">Payroll &amp; HR Solutions</a></li>
+      </ul>
+      <ul class="footer__nav">
+        <li><a class="button_label" href="#">About</a></li>
+        <li><a class="button_label" href="#">Accounting Software</a></li>
+        <li><a class="button_label" href="#">Payroll Software</a></li>
+        <li><a class="button_label" href="#">Outsourced Accounting</a></li>
+        <li><a class="button_label" href="#">e-Invoice</a></li>
+        <li><a class="button_label" href="#">Knowledge Hub</a></li>
+        <li><a class="button_label" href="#">Case Studies</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__legal">
+    <p class="body">&copy; 2026 Myconsult Sdn Bhd.</p>
+    <a class="body" href="#">Privacy Policy</a>
+    <a class="body" href="#">Terms &amp; Conditions</a>
+  </div>
+
+  <dialog class="booking" data-script="https://asset-tidycal.b-cdn.net/js/embed.js" aria-label="Book an appointment" data-lenis-prevent>
+    <button class="booking__close" type="button" aria-label="Close"></button>
+    <div class="tidycal-embed" data-path="husna/30-minute-meeting"></div>
+  </dialog>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

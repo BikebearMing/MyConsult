@@ -55,7 +55,8 @@
                     "rows": 4,
                     "new_lines": ""
                 }
-            ]
+            ],
+            "instructions": "Up to three columns; four span the full width."
         },
         {
             "key": "field_why_choose_note",
@@ -71,6 +72,49 @@
             "type": "link",
             "return_format": "array",
             "instructions": "Optional. Added to the end of the note."
+        },
+        {
+            "key": "field_why_choose_notes",
+            "label": "Notes",
+            "name": "notes",
+            "type": "repeater",
+            "layout": "block",
+            "button_label": "Add note",
+            "max": 2,
+            "instructions": "Optional. Shown in two columns under the card.",
+            "sub_fields": [
+                {
+                    "key": "field_why_choose_notes_chip",
+                    "label": "Chip",
+                    "name": "chip",
+                    "type": "text",
+                    "instructions": "Optional."
+                },
+                {
+                    "key": "field_why_choose_notes_title",
+                    "label": "Title",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "Optional."
+                },
+                {
+                    "key": "field_why_choose_notes_text",
+                    "label": "Text",
+                    "name": "text",
+                    "type": "textarea",
+                    "rows": 4,
+                    "new_lines": "",
+                    "instructions": "A blank line starts a new paragraph."
+                },
+                {
+                    "key": "field_why_choose_notes_button",
+                    "label": "Button",
+                    "name": "button",
+                    "type": "link",
+                    "return_format": "array",
+                    "instructions": "Optional. Link to #book to open the booking popup."
+                }
+            ]
         }
     ],
     "location": [
@@ -83,5 +127,5 @@
         ]
     ],
     "active": true,
-    "modified": 1798100000
+    "modified": 1798400000
 }

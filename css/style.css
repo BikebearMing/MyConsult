@@ -489,8 +489,8 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 .page-hero--plain + .why .why__card { min-height: 20.833vw; }                                   /* 300, also with shorter texts */
 .page-hero--plain + .why .why__item .h3 { min-height: 5.556vw; }                                /* two lines (80), so the texts line up */
 .why__note { margin-top: var(--space-s); color: var(--text-muted); }
-.why__note a { color: inherit; text-decoration: none; transition: color 0.3s; }
-.why__note a:is(:hover, :focus-visible) { color: var(--pink); }
+:is(.why__note, .systems__note) a { color: inherit; text-decoration: none; transition: color 0.3s; }
+:is(.why__note, .systems__note) a:is(:hover, :focus-visible) { color: var(--pink); }
 
 /* ---------- systems: two comparison cards on the page hero's dome (844 wide, 16 apart) ---------- */
 .systems { position: relative; padding: 0 0 var(--space-section); text-align: center; }  /* positioned, so it paints over the hero's glow layer (which runs past the hero) */
@@ -506,6 +506,16 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 .system-card dd:first-child { margin-top: 0; }                                            /* a row with no label */
 /* three or more cards (AutoCount pricing): the full width */
 .systems__grid:has(> :nth-child(3)) { grid-template-columns: repeat(3, 1fr); width: auto; margin-inline: var(--gutter); }
+/* "Wide" (support plans): the cards span the width (82 from the sides, as .why); the rows sit in two columns, and a subgrid
+   lines each row up across the cards. Spacing is margins, not gaps, so the unused tracks of the span take no room. */
+.systems--wide .systems__grid { width: auto; margin-inline: 5.694vw; row-gap: 0; }
+.systems--wide .system-card { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: subgrid; grid-row: span 12; column-gap: var(--space-btn); row-gap: 0; }
+.systems--wide .system-card > :not(.system-card__rows) { grid-column: 1 / -1; }
+.systems--wide .system-card__rows { display: contents; }
+.systems--wide .system-card__rows > div { margin-top: 1.528vw; }                         /* 22 between rows */
+.systems--wide .system-card__rows > div:nth-child(-n+2) { margin-top: var(--space-s); }   /* 20 under the title */
+.systems--wide .system-card__price { margin-top: var(--space-m); }
+.systems__note { max-width: 44.444vw; margin: var(--space-s) auto 0; color: var(--text-muted); }   /* 640 wide, centred under the cards */
 
 /* ---------- extras: one card of four columns (icon, title, text), 20 from the sides ---------- */
 .extras { padding: 0 var(--gutter) var(--space-section); text-align: center; }
@@ -570,6 +580,9 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 .why__chip { margin-top: var(--space-m); }
 .why__card { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: var(--space-m); border-radius: var(--card-radius); background: var(--card-bg); text-align: left; }
 .why__chip + .why__card { margin-top: var(--space-s); }
+/* four columns (support: switching steps): the card spans the width, 24 from the sides as .extras; titles two lines tall (80), so the texts line up */
+.why__card:has(> :nth-child(4)) { grid-template-columns: repeat(4, 1fr); margin-inline: calc(var(--gutter) - 5.694vw); }
+.why__card:has(> :nth-child(4)) .why__item .h3 { min-height: 5.556vw; }
 .why__item { position: relative; padding: var(--space-m) 1.389vw var(--space-m) var(--space-m); } /* copy 40 after the divider */
 .why__item:first-child { padding-left: var(--card-pad-x); }
 .why__item + .why__item::before { content: ""; position: absolute; left: 0; top: var(--space-m); bottom: var(--space-m); border-left: 1px dotted rgba(255, 255, 255, 0.35); }
@@ -627,10 +640,13 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 @media (prefers-reduced-motion: reduce) { .factors__track, .factor { transition: none; } .factor .h3 { animation: none; } }
 .factors__nav { display: flex; justify-content: center; gap: 1.181vw; margin-top: var(--space-m); }
 
+/* the cards section (below) shares the notes section's glow, so its padding comes first */
+.cards-section { padding: 0 var(--gutter) var(--space-section); text-align: center; }
+
 /* ---------- notes section: a title, then the shared two-column notes (chip or title, text, button) ---------- */
 .notes-section { padding: 0 var(--gutter) var(--space-section); text-align: center; }
 /* "Glow" on: blue at the sides and the bottom, which the next section's dome (why-choose) curves over */
-.notes-section--glow { padding-top: var(--space-section); padding-bottom: 20vw;
+.notes-section--glow, .cards-section--glow { padding-top: var(--space-section); padding-bottom: 20vw;
   background: radial-gradient(ellipse 34% 75% at 50% 42%, var(--bg) 30%, rgba(1, 21, 34, 0) 100%),
               linear-gradient(to bottom, rgba(4, 90, 147, 0) 0, rgba(4, 90, 147, 0.8) 55%, #045A93); }
 
@@ -638,3 +654,10 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 .text-section { padding: 0 var(--sidepadding-m) var(--space-section); text-align: center; }
 .text-section .body { max-width: 44.444vw; margin: var(--space-s) auto 0; color: var(--text-muted); }   /* 640 wide */
 .factors:has(+ .notes-section--glow) { padding-bottom: 0; }                               /* the glow starts under the arrows and holds the gap itself */
+.systems:has(+ .cards-section--glow) { padding-bottom: 0; }
+
+/* ---------- cards section: a title, then cards of a title and text, three to a row ---------- */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-s); margin-top: var(--space-m); text-align: left; }
+.cards__item { padding: var(--space-m); border-radius: var(--card-radius); background: rgba(15, 30, 48, 0.7); }   /* --card-bg, see-through over the glow */
+.cards__item .h3 { min-height: 8.333vw; }                                                  /* three lines (120), so the texts line up */
+.cards__item .body { margin-top: var(--space-s); color: var(--text-muted); }

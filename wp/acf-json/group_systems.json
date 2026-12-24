@@ -102,6 +102,31 @@
                     "return_format": "array"
                 }
             ]
+        },
+        {
+            "key": "field_systems_wide",
+            "label": "Wide",
+            "name": "wide",
+            "type": "true_false",
+            "ui": 1,
+            "instructions": "The cards fill the width and their rows sit in two columns, lined up across the cards (support plans)."
+        },
+        {
+            "key": "field_systems_note",
+            "label": "Note",
+            "name": "note",
+            "type": "textarea",
+            "rows": 3,
+            "new_lines": "",
+            "instructions": "Optional. A centred line under the cards."
+        },
+        {
+            "key": "field_systems_note_link",
+            "label": "Note link",
+            "name": "note_link",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Optional. Shown after the note."
         }
     ],
     "location": [
@@ -114,5 +139,5 @@
         ]
     ],
     "active": true,
-    "modified": 1798110000
+    "modified": 1798400000
 }
