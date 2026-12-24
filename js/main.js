@@ -38,6 +38,48 @@ Array.prototype.forEach.call(document.querySelectorAll('.phases, .timeline'), fu
   go(0);
 });
 
+// ---------- legal pages: side menu ----------
+// The page's Legal sections (privacy notice) are wrapped, with a menu of their titles in the left column. The menu sticks under
+// the header and marks the section in view; its links are #anchors (Lenis scrolls to them). Runs before the animation code,
+// so ScrollTrigger measures the wrapped page, and reads the titles before they are split into letters.
+(function () {
+  var first = document.querySelector('.legal');
+  if (!first) return;
+  var doc = document.createElement('div'), nav = document.createElement('nav'), list = document.createElement('ul'), links = {};
+  doc.className = 'legal-doc'; nav.className = 'legal-nav'; nav.setAttribute('aria-label', 'On this page');
+  first.parentNode.insertBefore(doc, first);
+  nav.appendChild(list); doc.appendChild(nav);
+  for (var sec = first, next; sec && sec.classList.contains('legal'); sec = next) {
+    next = sec.nextElementSibling;
+    doc.appendChild(sec);
+    var h = sec.querySelector('h2');
+    if (!h || !sec.id) continue;
+    var li = document.createElement('li'), a = document.createElement('a');
+    a.className = 'legal-nav__link'; a.href = '#' + sec.id; a.textContent = h.textContent;
+    li.appendChild(a); list.appendChild(li); links[sec.id] = a;
+  }
+  function mark(id) { for (var k in links) { links[k].classList.toggle('is-active', k === id); if (k === id) links[k].setAttribute('aria-current', 'location'); else links[k].removeAttribute('aria-current'); } }
+  mark(first.id);
+  // a link scrolls its section to 120 below the top (under the header), smoothly when Lenis runs
+  nav.addEventListener('click', function (e) {
+    var l = e.target.closest('a'), t = l && document.getElementById(l.hash.slice(1));
+    if (!t) return;
+    e.preventDefault(); e.stopPropagation();
+    var off = -innerWidth * 0.08333;
+    if (window.lenis) window.lenis.scrollTo(t, { offset: off }); else scrollTo({ top: t.getBoundingClientRect().top + scrollY + off, behavior: 'smooth' });
+    history.replaceState(null, '', l.hash); mark(t.id);
+  });
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); }); }, { rootMargin: '-35% 0px -60% 0px' });   // the section across a band 35% down the screen
+  Array.prototype.forEach.call(doc.querySelectorAll('.legal'), function (s) { io.observe(s); });
+  // at the bottom of the page the last sections can't reach that band: mark the last one with a menu entry
+  var ids = Object.keys(links), atEnd = false;
+  addEventListener('scroll', function () {
+    var end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    if (end && !atEnd) mark(ids[ids.length - 1]);
+    atEnd = end;
+  }, { passive: true });
+})();
+
 // ---------- factors slider ----------
 // The active card sits in the middle, open; the arrows or a click on another card move it (--i and .is-active, css/style.css).
 Array.prototype.forEach.call(document.querySelectorAll('.factors'), function (sec) {

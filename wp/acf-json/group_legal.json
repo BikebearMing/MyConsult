@@ -1,0 +1,42 @@
+{
+    "key": "group_legal",
+    "title": "Block: Legal section",
+    "fields": [
+        { "key": "field_legal_title", "label": "Title", "name": "title", "type": "text", "instructions": "Also the section's entry in the side menu, which lists every Legal section on the page." },
+        { "key": "field_legal_text", "label": "Text", "name": "text", "type": "textarea", "rows": 4, "new_lines": "", "instructions": "Optional. Under the title. A blank line starts a new paragraph; single line breaks are kept; email addresses become links." },
+        { "key": "field_legal_collect_label", "label": "Rows: first label", "name": "collect_label", "type": "text", "default_value": "We collect", "instructions": "The chip over each row's first text." },
+        { "key": "field_legal_use_label", "label": "Rows: second label", "name": "use_label", "type": "text", "default_value": "We use it to", "instructions": "The chip over each row's second text." },
+        {
+            "key": "field_legal_rows",
+            "label": "Rows",
+            "name": "rows",
+            "type": "repeater",
+            "layout": "block",
+            "button_label": "Add row",
+            "instructions": "Optional. A title, then two texts side by side under the two labels; dotted lines between the rows.",
+            "sub_fields": [
+                { "key": "field_legal_rows_title", "label": "Title", "name": "title", "type": "text" },
+                { "key": "field_legal_rows_collect", "label": "First text", "name": "collect", "type": "textarea", "rows": 2, "new_lines": "" },
+                { "key": "field_legal_rows_use", "label": "Second text", "name": "use", "type": "textarea", "rows": 2, "new_lines": "" }
+            ]
+        },
+        {
+            "key": "field_legal_cards",
+            "label": "Cards",
+            "name": "cards",
+            "type": "repeater",
+            "layout": "block",
+            "button_label": "Add card",
+            "instructions": "Optional. Two to a row; the titles and texts line up across a row.",
+            "sub_fields": [
+                { "key": "field_legal_cards_title", "label": "Title", "name": "title", "type": "text" },
+                { "key": "field_legal_cards_text", "label": "Text", "name": "text", "type": "textarea", "rows": 2, "new_lines": "" },
+                { "key": "field_legal_cards_wide", "label": "Full width", "name": "wide", "type": "true_false", "ui": 1, "instructions": "The card spans both columns." }
+            ]
+        },
+        { "key": "field_legal_note", "label": "Note", "name": "note", "type": "textarea", "rows": 3, "new_lines": "", "instructions": "Optional. Under the rows or cards. A blank line starts a new paragraph; single line breaks are kept." }
+    ],
+    "location": [ [ { "param": "block", "operator": "==", "value": "acf/legal" } ] ],
+    "active": true,
+    "modified": 1799700000
+}

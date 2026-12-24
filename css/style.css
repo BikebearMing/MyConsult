@@ -1059,3 +1059,33 @@ section:has(+ :is(.cards-section--glow, .steps-section--glow, .roles--glow, .tim
 /* numbered columns: one-line titles, the text 20 under them (also with four columns and "Flat") */
 .why--numbered .why__item .why__head .h3 { min-height: 0; }
 .why--numbered .why__head + .body { margin-top: var(--space-s); }
+
+/* ---------- legal sections (privacy notice): each in the FAQ's right-hand column (506 from the left, 820 wide);
+   js/main.js wraps them in .legal-doc with a side menu of their titles in the left column, sticking under the header ---------- */
+.legal { position: relative; width: calc(35.139vw + 56.944vw); padding: 0 0 var(--space-section) 35.139vw; }   /* 85 + 319 + 102 */
+.page-hero + .legal { padding-top: var(--space-section); }                                    /* before the script wraps them */
+.legal-doc { position: relative; padding: var(--space-section) 0 10.417vw; }                  /* 150 to the footer, as the FAQ */
+.legal-doc > .legal:last-child { padding-bottom: 0; }
+.legal-nav { position: absolute; z-index: 1; top: var(--space-section); bottom: 10.417vw; left: var(--sidepadding-l); width: 22.153vw; }   /* a rail down the left column, over the sections (their padding covers it) */
+.legal-nav ul { position: sticky; top: 8.333vw; margin: 0; padding: 0; list-style: none; }   /* 120: under the header */
+.legal-nav li + li { margin-top: 1.944vw; }                                                   /* 28: a line every 53 */
+.legal-nav__link { display: block; color: rgba(255, 255, 255, 0.45); font: 400 1.25vw/1.4 var(--font-sans); text-decoration: none; transition: color 0.3s; }   /* 18px */
+.legal-nav__link:is(:hover, :focus-visible, .is-active) { color: #fff; }
+.legal__text, .legal__note { margin-top: var(--space-s); color: var(--text-muted); }
+:is(.legal__text, .legal__note) .body + .body { margin-top: var(--space-s); }
+:is(.legal__text, .legal__note) a { color: inherit; transition: color 0.3s; }
+:is(.legal__text, .legal__note) a:is(:hover, :focus-visible) { color: var(--pink); }
+/* rows: a title, then two texts under two chips; dotted lines between */
+.legal__rows { margin-top: var(--space-m); }
+.legal__row { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); padding-bottom: var(--space-m); border-bottom: 1px dotted rgba(255, 255, 255, 0.25); }
+.legal__row + .legal__row { padding-top: var(--space-m); }
+.legal__row .h4 { grid-column: 1 / -1; margin-bottom: var(--space-s); }
+.legal__col .chip { padding: 0.417vw 0.59vw; }                                                /* as the notes' chips */
+.legal__col .body { max-width: 22.222vw; margin-top: var(--space-s); color: var(--text-muted); }   /* 320 wide */
+.legal__rows + .legal__note { margin-top: var(--space-m); }
+/* cards: two to a row, each a subgrid (title, text) so the texts line up across a row; "Full width" spans both */
+.legal__cards { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-s); margin-top: var(--space-m); }
+.legal__card { display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: var(--space-s); align-content: start;
+  padding: var(--space-m) var(--card-pad-x); border-radius: var(--card-radius); background: var(--card-bg); }
+.legal__card--wide { grid-column: 1 / -1; }
+.legal__card .body { color: var(--text-muted); }
