@@ -698,7 +698,7 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 .text-section { position: relative; padding: 0 var(--sidepadding-m) var(--space-section); text-align: center; }   /* positioned, so it paints over a plain hero's glow layer (Outsourced Accounting) */
 .text-section .body { max-width: 44.444vw; margin: var(--space-s) auto 0; color: var(--text-muted); }   /* 640 wide */
 .factors:has(+ .notes-section--glow) { padding-bottom: 0; }                               /* the glow starts under the arrows and holds the gap itself */
-section:has(+ :is(.cards-section--glow, .steps-section--glow, .roles--glow)) { padding-bottom: 0; }   /* the glow section holds the gap itself */
+section:has(+ :is(.cards-section--glow, .steps-section--glow, .roles--glow, .timeline--glow)) { padding-bottom: 0; }   /* the glow section holds the gap itself */
 
 /* ---------- cards section: a title, then cards of a title and text, three to a row ---------- */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--space-s); margin: var(--space-m) 0 calc(-1 * var(--space-s)); text-align: left; }   /* no row gap: the cards' subgrids would take it between their own rows; a second row is spaced by the cards' bottom margin */
@@ -876,7 +876,7 @@ section:has(+ :is(.cards-section--glow, .steps-section--glow, .roles--glow)) { p
 /* ---------- channels: one wide card (a lead and its button | two numbers), then three cards (title, button) ---------- */
 .channels { position: relative; padding: 0 var(--sidepadding-l) var(--space-section); text-align: center; }
 .map-section--glow + .channels { isolation: isolate; overflow: hidden; margin-top: -8vw; padding-top: 3.542vw; }   /* 51 from the dome top to the chip */
-.map-section--glow + .channels::before, .channels--glow + .faq::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 0; width: 363.472vw; aspect-ratio: 1;   /* the dome: r 2617, as .why */
+.map-section--glow + .channels::before, .channels--glow + .faq::before, .timeline--glow + .cards-section::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 0; width: 363.472vw; aspect-ratio: 1;   /* the dome: r 2617, as .why */
   translate: -50% 0; border-radius: 50%; background: var(--bg); }
 .channels__main { display: grid; grid-template-columns: 1fr 1fr; margin-top: var(--space-m); border-radius: var(--card-radius); background: var(--card-bg); text-align: left; }
 .channels__lead { padding: var(--space-m) var(--card-pad-x); }
@@ -1027,3 +1027,35 @@ section:has(+ :is(.cards-section--glow, .steps-section--glow, .roles--glow)) { p
 .gform_wrapper :is(.gfield--type-consent.gfield--width-full, .gfield--type-checkbox:has(.gchoice + .gchoice)) input[type="checkbox"]::before { content: none; }
 .gform_wrapper :is(.gfield--type-consent.gfield--width-full, .gfield--type-checkbox:has(.gchoice + .gchoice)) input[type="checkbox"]:checked {
   background-color: var(--pink); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath d='M1 5l4 4 8-8' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+/* ---------- Junior Accounts Executive ---------- */
+/* why-choose, "Full width" (what you need): two columns span the card's width; a column's text may be a bulleted list */
+.why--wide .why__card:has(> :nth-child(2):last-child) { width: auto; }
+.why--wide .why__item .body { max-width: none; }
+.mc-list { margin: 0; padding-left: 1.2em; list-style: disc; }
+.mc-list li + li { margin-top: 0.139vw; }                                                    /* 2 */
+
+/* timeline: text under the title, a note under the steps; four steps all show, 320 apart, centred (career path) */
+.timeline__text { max-width: 58.75vw; margin: var(--space-s) auto 0; color: var(--text-muted); }
+.timeline__note { max-width: 58.75vw; margin: var(--space-m) auto 0; color: var(--text-muted); }
+.timeline__track:has(> :nth-child(4):last-child) { --w: 22.222vw; width: calc(4 * var(--w)); margin-inline: auto; translate: none; clip-path: none; }   /* 320 */
+/* "Blue glow": the notes block's glow (after .timeline: its padding); the cards block after it curves its dome over it */
+.timeline--glow { padding-top: var(--space-section); padding-bottom: 20vw;
+  background: radial-gradient(ellipse 34% 75% at 50% 42%, var(--bg) 30%, rgba(1, 21, 34, 0) 100%),
+              linear-gradient(to bottom, rgba(4, 90, 147, 0) 0, rgba(4, 90, 147, 0.8) 55%, #045A93); }
+.timeline.timeline--glow { padding-top: var(--space-section); padding-bottom: 20vw; }
+.timeline--glow + .cards-section { isolation: isolate; overflow: hidden; margin-top: -8vw; padding-top: 3.542vw; }   /* 51 from the dome top to the chip */
+
+/* cards: text under the title (benefits) */
+.cards__intro { max-width: 58.75vw; margin: var(--space-s) auto 0; color: var(--text-muted); }
+
+/* ---------- call to action box: a card in the middle (844), title | text and a button; 150 to the footer, as the FAQ ---------- */
+.cta-box { position: relative; padding: 0 0 10.417vw; }
+.cta-box__card { display: grid; grid-template-columns: 1fr 20.833vw; column-gap: var(--space-m); width: 58.611vw; margin-inline: auto;   /* text 300 wide */
+  padding: var(--space-m); border-radius: var(--card-radius); background: var(--card-bg); }
+.cta-box__body .btn { margin-top: var(--space-btn); }
+.timeline__track:has(> :nth-child(4):last-child) .tstep { padding-inline: 1.389vw; }       /* 20: the titles fit on one line */
+.timeline__track:has(> :nth-child(4):last-child) .tstep .body { max-width: 15.278vw; margin-inline: auto; }   /* 220 */
+/* numbered columns: one-line titles, the text 20 under them (also with four columns and "Flat") */
+.why--numbered .why__item .why__head .h3 { min-height: 0; }
+.why--numbered .why__head + .body { margin-top: var(--space-s); }

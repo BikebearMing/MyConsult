@@ -1,0 +1,12 @@
+{
+    "key": "group_cta_box",
+    "title": "Block: Call to action box",
+    "fields": [
+        { "key": "field_cta_box_title", "label": "Title", "name": "title", "type": "textarea", "rows": 2, "new_lines": "br", "instructions": "Line breaks are kept." },
+        { "key": "field_cta_box_text", "label": "Text", "name": "text", "type": "textarea", "rows": 3, "new_lines": "" },
+        { "key": "field_cta_box_button", "label": "Button", "name": "button", "type": "link", "return_format": "array" }
+    ],
+    "location": [ [ { "param": "block", "operator": "==", "value": "acf/cta-box" } ] ],
+    "active": true,
+    "modified": 1799600000
+}

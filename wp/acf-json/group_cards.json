@@ -16,6 +16,15 @@
             "type": "text"
         },
         {
+            "key": "field_cards_text",
+            "label": "Text",
+            "name": "text",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "",
+            "instructions": "Optional. Under the title."
+        },
+        {
             "key": "field_cards_cards",
             "label": "Cards",
             "name": "cards",
@@ -74,7 +83,7 @@
             "type": "textarea",
             "rows": 2,
             "new_lines": "",
-            "instructions": "Optional. A centred line under the cards."
+            "instructions": "Optional. A centred line under the cards. Line breaks are kept."
         },
         {
             "key": "field_cards_search_title",
@@ -109,5 +118,5 @@
         ]
     ],
     "active": true,
-    "modified": 1799100000
+    "modified": 1799600000
 }

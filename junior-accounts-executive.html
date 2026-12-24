@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Junior Accounts Executive | Myconsult</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Site header (theme template part, not an ACF block)
+     logo: custom logo (assets/Myconsult-logo.svg); menu: wp_nav_menu('primary') (2nd level = dropdown; a 2nd-level item with children = a titled column);
+     button: ACF options page, header_cta (link) -->
+<header class="header">
+  <a class="header__logo" href="/"><img src="assets/Myconsult-logo.svg" alt="Myconsult" width="114" height="33"></a>
+  <nav class="header__nav" aria-label="Main">
+    <ul>
+      <li><a href="#" class="button_label" data-delay="0.3">About</a></li>
+      <li class="has-sub"><a href="#" class="button_label" data-delay="0.35" aria-haspopup="true">Accounting Software</a>
+        <div class="header__sub">
+          <ul>
+            <li><a href="#">AutoCount</a></li>
+            <li><a href="#">SQL Accounting</a></li>
+            <li><a href="#">Compare AutoCount vs SQL</a></li>
+          </ul>
+        </div>
+      </li>
+      <li><a href="#" class="button_label" data-delay="0.4">Payroll Software</a></li>
+      <li><a href="#" class="button_label" data-delay="0.45">Outsourced Accounting</a></li>
+      <li><a href="#" class="button_label" data-delay="0.5">E-Invoice</a></li>
+      <li class="has-sub"><a href="#" class="button_label" data-delay="0.55" aria-haspopup="true">Knowledge Hub</a>
+        <div class="header__sub">
+          <div class="header__sub-group">
+            <span class="header__sub-title">By product</span>
+            <ul>
+              <li><a href="#">AutoCount</a></li>
+              <li><a href="#">SQL Accounting</a></li>
+              <li><a href="#">SQL Payroll</a></li>
+            </ul>
+          </div>
+          <div class="header__sub-group">
+            <span class="header__sub-title">By topic</span>
+            <ul>
+              <li><a href="#">E-Invoice &amp; MyInvois</a></li>
+              <li><a href="#">Implementation &amp; Setup</a></li>
+              <li><a href="#">Outsourced Accounting &amp; Payroll, Compliance</a></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li><a href="#" class="button_label" data-delay="0.6">Case Studies</a></li>
+    </ul>
+  </nav>
+  <a class="btn header__btn" href="#"><span class="button_label" data-delay="0.65">Book a Free Consultation</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+</header>
+
+<!-- ACF block: page-hero, with "Hide orb" on, Glow: blue, and a middle breadcrumb
+     fields: title (textarea, line breaks kept), breadcrumb (text, optional), breadcrumb_parent (link: Careers),
+             heading (textarea, empty here), text (textarea, line breaks kept), hide_orb (true/false), glow (select: violet | blue) -->
+<section class="page-hero page-hero--plain page-hero--blue">
+  <nav class="h5 page-hero__crumbs" aria-label="Breadcrumb" data-delay="0"><a href="index.html">Home</a> / <a href="careers.html">Careers</a> / <span aria-current="page">Junior Accounts Executive</span></nav>
+  <h1 class="h1 page-hero__title" data-delay="0.2">Junior Accounts Executive</h1>
+  <p class="body page-hero__text" data-delay="0.7">Kickstart your career in account management by working closely with clients, supporting exciting<br>projects and developing the skills to grow into a confident account management professional.</p>
+</section>
+
+<!-- ACF block: why-choose, straight under the plain hero (it sits on the hero's dome), a chip on each column
+     fields: chip (text), title (text), text (textarea), items, labelled "Columns" (repeater: chip, title, text)
+     PLACEHOLDER: column 1's text repeats the intro line in the design -->
+<section class="why">
+  <span class="chip">Intro</span>
+  <i class="stem" aria-hidden="true"></i>
+  <h2 class="h2">What You Will Do in the First 90 Days</h2>
+  <p class="body why__text">Your first 90 days will focus on learning, collaborating and building confidence in managing client accounts.</p>
+  <div class="why__card">
+    <article class="why__item">
+      <span class="chip">Days 1–30</span>
+      <h3 class="h3">Learn &amp; Adapt</h3>
+      <p class="body">Your first 90 days will focus on learning, collaborating and building confidence in managing client accounts.</p>
+    </article>
+    <article class="why__item">
+      <span class="chip">Days 31–60</span>
+      <h3 class="h3">Collaborate &amp; Contribute</h3>
+      <p class="body">Assist in client communications, prepare meeting notes, coordinate project timelines and work closely with internal teams to ensure smooth project delivery.</p>
+    </article>
+    <article class="why__item">
+      <span class="chip">Days 61–90</span>
+      <h3 class="h3">Take Ownership</h3>
+      <p class="body">Begin managing smaller tasks independently, follow up on project progress and build stronger relationships with clients and teammates.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ACF block: why-choose, with "Flat", "No card" and "Full width" on: two columns of a chip and a bulleted list
+     fields: title (text), text (textarea), items, labelled "Columns" (repeater: chip, title (empty here), text: lines starting "- " make the list),
+             flat, bare ("No card"), wide ("Full width") -->
+<section class="why why--flat why--bare why--wide">
+  <h2 class="h2">What You Need</h2>
+  <p class="body why__text">We’re looking for an organised, proactive individual who enjoys working with people and solving problems.</p>
+  <div class="why__card">
+    <article class="why__item">
+      <span class="chip">Qualifications &amp; skills</span>
+      <ul class="body mc-list"><li>Diploma or Bachelor’s Degree in Business, Marketing, Communications or a related field.</li><li>Fresh graduates are encouraged to apply.</li><li>Strong communication, organisation and time management skills.</li><li>Ability to multitask and work collaboratively in a fast-paced environment.</li><li>Positive attitude, attention to detail and willingness to learn.</li></ul>
+    </article>
+    <article class="why__item">
+      <span class="chip">Language requirements</span>
+      <ul class="body mc-list"><li>English: Required for professional client communication.</li><li>Bahasa Malaysia &amp; Mandarin: Additional advantages for communicating with diverse clients and teams.</li></ul>
+    </article>
+  </div>
+</section>
+
+<!-- ACF block: timeline, four steps (all show, no arrows), with text, a note and "Blue glow" on (the cards block after it curves its dome over it)
+     fields: chip (empty here), title (text), text (textarea, line breaks kept), steps (repeater: title, text), note (textarea), glow (true/false) -->
+<section class="timeline timeline--glow">
+  <h2 class="h2">Career Path</h2>
+  <p class="body timeline__text">Grow your career with a clear progression path, supported by regular performance reviews,<br>mentorship and opportunities to take on greater responsibilities.</p>
+  <div class="timeline__view">
+  <div class="timeline__track">
+    <article class="tstep">
+      <span class="tstep__dot" aria-hidden="true"><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></span>
+      <h3 class="h4">Junior Accounts Executive</h3>
+      <p class="body">Build foundational skills and support client account</p>
+    </article>
+    <article class="tstep">
+      <span class="tstep__dot" aria-hidden="true"><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></span>
+      <h3 class="h4">Senior Accounts Executive</h3>
+      <p class="body">Manage accounts and projects independently</p>
+    </article>
+    <article class="tstep">
+      <span class="tstep__dot" aria-hidden="true"><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></span>
+      <h3 class="h4">Team Lead</h3>
+      <p class="body">Guide team members and oversee project delivery</p>
+    </article>
+    <article class="tstep">
+      <span class="tstep__dot" aria-hidden="true"><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></span>
+      <h3 class="h4">Accounts Manager</h3>
+      <p class="body">Lead client relationships and account strategies</p>
+    </article>
+  </div>
+  </div>
+  <div class="services__nav" hidden>
+    <button class="btn services__arrow services__arrow--prev" type="button" data-dir="-1" aria-label="Previous steps"><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></button>
+    <button class="btn services__arrow" type="button" data-dir="1" aria-label="Next steps"><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></button>
+  </div>
+  <p class="body timeline__note">Career progression is based on individual performance, skills development and business opportunities, with regular reviews.</p>
+</section>
+
+<!-- ACF block: cards, four cards of a title and text (dome top, cut out of the timeline's glow above)
+     fields: chip (text), title (text), text (textarea), cards (repeater: chip (empty here), title, text, button (empty here), link (empty here)),
+             note (textarea, line breaks kept)
+     PLACEHOLDER: the note is the design's own ("subject to confirmation with HR") -->
+<section class="cards-section">
+  <span class="chip">Careers</span>
+  <i class="stem" aria-hidden="true"></i>
+  <h2 class="h2">Benefits</h2>
+  <p class="body cards__intro">We believe great work starts with a supportive environment where people can learn, contribute and grow.</p>
+  <div class="cards">
+    <article class="cards__item">
+      <h3 class="h3">Career Growth</h3>
+      <div class="cards__text"><p class="body">Opportunities for professional development and advancement.</p></div>
+    </article>
+    <article class="cards__item">
+      <h3 class="h3">Collaborative Culture</h3>
+      <div class="cards__text"><p class="body">Work alongside a supportive and creative team.</p></div>
+    </article>
+    <article class="cards__item">
+      <h3 class="h3">Learning Opportunities</h3>
+      <div class="cards__text"><p class="body">Gain hands-on experience through real client projects.</p></div>
+    </article>
+    <article class="cards__item">
+      <h3 class="h3">Mentorship &amp; Guidance</h3>
+      <div class="cards__text"><p class="body">Receive ongoing support, feedback and performance reviews.</p></div>
+    </article>
+  </div>
+  <p class="body cards__note">Suggested benefits copy, subject to confirmation with HR.<br>Compensation details will be discussed during the offer stage.</p>
+</section>
+
+<!-- ACF block: why-choose, with "Flat", "No card" and "Numbered" on, four columns (full width)
+     fields: title (text), text (textarea, line breaks kept), items, labelled "Columns" (repeater: title, text), flat, bare, numbered -->
+<section class="why why--flat why--bare why--numbered">
+  <h2 class="h2">How to Apply</h2>
+  <p class="body why__text">Ready to take the first step in your account management career? We’d love to hear from you.<br>Submit your updated résumé along with a short introduction about yourself, your interests and why you’d like to join our team.</p>
+  <div class="why__card">
+    <article class="why__item">
+      <div class="why__head"><span class="why__num">01</span>
+      <h3 class="h3">Apply</h3>
+      </div>
+      <p class="body">Submit your application and résumé.</p>
+    </article>
+    <article class="why__item">
+      <div class="why__head"><span class="why__num">02</span>
+      <h3 class="h3">Review</h3>
+      </div>
+      <p class="body">Our hiring team will review your qualifications.</p>
+    </article>
+    <article class="why__item">
+      <div class="why__head"><span class="why__num">03</span>
+      <h3 class="h3">Interview</h3>
+      </div>
+      <p class="body">Shortlisted candidates will be contacted for an interview.</p>
+    </article>
+    <article class="why__item">
+      <div class="why__head"><span class="why__num">04</span>
+      <h3 class="h3">Offer</h3>
+      </div>
+      <p class="body">Successful candidates will receive an employment offer.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ACF block: cta-box (a card in the middle: title | text and a button)
+     fields: title (textarea, line breaks kept), text (textarea), button (link: the Careers application form) -->
+<section class="cta-box">
+  <div class="cta-box__card" data-reveal>
+    <h2 class="h2">Ready to Grow<br>With Us?</h2>
+    <div class="cta-box__body">
+      <p class="body">Take the next step in your career and become part of a team that values collaboration, creativity and continuous learning.</p>
+      <a class="btn" href="careers.html#apply"><span class="button_label">Apply now</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- Site footer (theme template part, not an ACF block)
+     ACF options page: cta_title (text), cta_button (link; opens the booking popup), phone (text), email (email),
+     contact_address (textarea), copyright (text); menus: wp_nav_menu('footer-solutions'), ('footer'), ('legal') -->
+<footer class="footer">
+  <div class="footer__brand" data-reveal>
+    <img class="footer__orb" src="assets/footer-orb.png" alt="" width="205" height="205">
+    <img class="footer__logo" src="assets/Myconsult-logo.svg" alt="Myconsult" width="114" height="33">
+  </div>
+
+  <div class="footer__main">
+    <div class="footer__card" data-reveal>
+      <div class="footer__cta">
+        <h2 class="h2">Book an Appointment</h2>
+        <a class="btn" href="#" data-booking><span class="button_label">Book a Free Consultation</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+      </div>
+      <div class="footer__contact">
+        <span class="chip">Contact details</span>
+        <p class="body"><a href="tel:+60376241906">03-7624 1906</a><br><a href="mailto:info@myconsult.com.my">info@myconsult.com.my</a></p>
+        <p class="body">D-12-3A, Menara Mitraland, Kota Damansara, 47810 Petaling Jaya, Selangor</p>
+      </div>
+    </div>
+
+    <div class="footer__links" data-reveal data-delay="0.15">
+      <span class="chip">Solutions</span>
+      <ul class="footer__solutions">
+        <li><a class="h3" href="#">Business Process Automation</a></li>
+        <li><a class="h3" href="#">Accounting &amp; Financial Solutions</a></li>
+        <li><a class="h3" href="#">Payroll &amp; HR Solutions</a></li>
+      </ul>
+      <ul class="footer__nav">
+        <li><a class="button_label" href="#">About</a></li>
+        <li><a class="button_label" href="#">Accounting Software</a></li>
+        <li><a class="button_label" href="#">Payroll Software</a></li>
+        <li><a class="button_label" href="#">Outsourced Accounting</a></li>
+        <li><a class="button_label" href="#">e-Invoice</a></li>
+        <li><a class="button_label" href="#">Knowledge Hub</a></li>
+        <li><a class="button_label" href="#">Case Studies</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__legal">
+    <p class="body">&copy; 2026 Myconsult Sdn Bhd.</p>
+    <a class="body" href="#">Privacy Policy</a>
+    <a class="body" href="#">Terms &amp; Conditions</a>
+  </div>
+
+  <dialog class="booking" data-script="https://asset-tidycal.b-cdn.net/js/embed.js" aria-label="Book an appointment" data-lenis-prevent>
+    <button class="booking__close" type="button" aria-label="Close"></button>
+    <div class="tidycal-embed" data-path="husna/30-minute-meeting"></div>
+  </dialog>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

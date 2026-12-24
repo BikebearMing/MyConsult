@@ -16,6 +16,15 @@
             "type": "text"
         },
         {
+            "key": "field_timeline_text",
+            "label": "Text",
+            "name": "text",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "",
+            "instructions": "Optional. Under the title; line breaks are kept."
+        },
+        {
             "key": "field_timeline_steps",
             "label": "Steps",
             "name": "steps",
@@ -23,7 +32,7 @@
             "layout": "block",
             "button_label": "Add step",
             "min": 1,
-            "instructions": "Three show at a time; with more, arrows appear and step the row along.",
+            "instructions": "Three show at a time; with more, arrows appear and step the row along. Four all show.",
             "sub_fields": [
                 {
                     "key": "field_timeline_steps_title",
@@ -40,6 +49,23 @@
                     "new_lines": ""
                 }
             ]
+        },
+        {
+            "key": "field_timeline_note",
+            "label": "Note",
+            "name": "note",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "",
+            "instructions": "Optional. Centred under the steps; line breaks are kept."
+        },
+        {
+            "key": "field_timeline_glow",
+            "label": "Blue glow",
+            "name": "glow",
+            "type": "true_false",
+            "ui": 1,
+            "instructions": "Blue at the sides and bottom, as the Notes block; a Cards or Why choose block after it curves its dome over it."
         }
     ],
     "location": [
@@ -52,5 +78,5 @@
         ]
     ],
     "active": true,
-    "modified": 1799200000
+    "modified": 1799600000
 }

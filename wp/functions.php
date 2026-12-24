@@ -90,6 +90,15 @@ function mc_anchor($block) {
 }
 
 // Textarea -> <p class="body"> paragraphs: a blank line starts a new paragraph (factors, text blocks).
+// A text whose lines all start with "- " becomes a bulleted list; any other text is one paragraph (line breaks kept).
+function mc_text_or_list($text) {
+  $lines = array_values(array_filter(array_map('trim', preg_split('/\R/', trim((string) $text))), 'strlen'));
+  if ($lines && count(array_filter($lines, fn($l) => str_starts_with($l, '- '))) === count($lines)) {
+    return '<ul class="body mc-list">' . implode('', array_map(fn($l) => '<li>' . esc_html(substr($l, 2)) . '</li>', $lines)) . '</ul>';
+  }
+  return '<p class="body">' . nl2br(esc_html(trim((string) $text))) . '</p>';
+}
+
 function mc_paras($text) {
   $out = '';
   foreach (preg_split('/\R\s*\R/', trim((string) $text)) as $p) {

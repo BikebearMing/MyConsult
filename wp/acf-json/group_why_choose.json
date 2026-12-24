@@ -21,7 +21,8 @@
             "name": "text",
             "type": "textarea",
             "rows": 3,
-            "new_lines": ""
+            "new_lines": "",
+            "instructions": "Line breaks are kept."
         },
         {
             "key": "field_why_choose_list_chip",
@@ -62,7 +63,7 @@
                     "type": "textarea",
                     "rows": 4,
                     "new_lines": "",
-                    "instructions": "Optional."
+                    "instructions": "Optional. Line breaks are kept; when every line starts with \"- \", the text is a bulleted list."
                 }
             ],
             "instructions": "Up to three columns; four or five span the full width."
@@ -106,6 +107,14 @@
             "type": "true_false",
             "ui": 1,
             "instructions": "A number (01, 02…) before each column title (Careers: how we hire)."
+        },
+        {
+            "key": "field_why_choose_wide",
+            "label": "Full width",
+            "name": "wide",
+            "type": "true_false",
+            "ui": 1,
+            "instructions": "Two columns span the full width instead of sitting centred (Junior Accounts Executive: what you need)."
         },
         {
             "key": "field_why_choose_note",
@@ -210,5 +219,5 @@
         ]
     ],
     "active": true,
-    "modified": 1799500000
+    "modified": 1799600000
 }

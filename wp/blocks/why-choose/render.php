@@ -4,15 +4,17 @@
 // and optional notes in two columns (chip or title, text with blank-line paragraphs, button).
 // An optional one-row box closes it (title, a small link under it, a button). "Flat": no dome, for a section without a glow above. "No card": the columns sit on the page (two sit centred); a column's title is optional. Columns and the chip are optional; notes can carry two buttons.
 // "Sans titles": column titles in the sans font (h4). "Numbered": 01, 02… before each title. Four or five columns span the full width.
+// "Full width": two columns span the card's width instead of sitting centred. The text keeps its line breaks; a column's text whose
+// lines all start with "- " is a bulleted list.
 // Straight under a "Hide orb" page hero it sits on the hero's dome instead (css: .page-hero--plain + .why).
 $link = get_field('note_link');
 $notes = get_field('notes') ?: [];
 ?>
-<section class="why<?= get_field('rule') ? ' why--rule' : '' ?><?= get_field('flat') ? ' why--flat' : '' ?><?= get_field('bare') ? ' why--bare' : '' ?><?= get_field('sans') ? ' why--sans' : '' ?><?= get_field('numbered') ? ' why--numbered' : '' ?>"<?= mc_anchor($block) ?>>
+<section class="why<?= get_field('rule') ? ' why--rule' : '' ?><?= get_field('flat') ? ' why--flat' : '' ?><?= get_field('bare') ? ' why--bare' : '' ?><?= get_field('sans') ? ' why--sans' : '' ?><?= get_field('numbered') ? ' why--numbered' : '' ?><?= get_field('wide') ? ' why--wide' : '' ?>"<?= mc_anchor($block) ?>>
   <?php if (get_field('chip')): ?><span class="chip"><?= esc_html(get_field('chip')) ?></span>
   <i class="stem" aria-hidden="true"></i><?php endif; ?>
   <h2 class="h2"><?= esc_html(get_field('title')) ?></h2>
-  <?php if (get_field('text')): ?><p class="body why__text"><?= esc_html(get_field('text')) ?></p><?php endif; ?>
+  <?php if (get_field('text')): ?><p class="body why__text"><?= nl2br(esc_html(get_field('text'))) ?></p><?php endif; ?>
   <?php if (get_field('list_chip')): ?><span class="chip why__chip"><?= esc_html(get_field('list_chip')) ?></span><?php endif; ?>
   <div class="why__card">
     <?php $num = get_field('numbered'); $tcls = get_field('sans') ? 'h4' : 'h3'; foreach (get_field('items') ?: [] as $k => $i): ?>
@@ -21,7 +23,7 @@ $notes = get_field('notes') ?: [];
       <?php if ($num): ?><div class="why__head"><span class="why__num"><?= sprintf('%02d', $k + 1) ?></span><?php endif; ?>
       <?php if (!empty($i['title'])): ?><h3 class="<?= $tcls ?>"><?= wp_kses_post($i['title']) ?></h3><?php endif; ?>
       <?php if ($num): ?></div><?php endif; ?>
-      <?php if (!empty($i['text'])): ?><p class="body"><?= esc_html($i['text']) ?></p><?php endif; ?>
+      <?php if (!empty($i['text'])) echo mc_text_or_list($i['text']); ?>
     </article>
     <?php endforeach; ?>
   </div>
