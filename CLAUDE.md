@@ -122,9 +122,11 @@ dist/myconsult.zip         last built theme (build output)
 
 - **Sizing:** the design is 1440 px wide. Every size is written as `design px / 1440 * 100vw` and commented with the
   design px value, e.g. `width: 13.611vw; /* 196 */`. Keep doing this.
-- **Small screens** (up to 1024 wide; no mock): one stacked layout at the end of `css/style.css`, in **px, not vw**, with a tablet part (700 to 1024). Its shared type and
-  spacing are scoped to `:root:has(.hero)` (the home page), `.header` and `.footer`; drop the scoping (also the `.hero` check in `js/main.js` and the `body` padding for
-  inner pages) when the inner pages are done. `small` in `js/main.js` is the same breakpoint: line breaks in titles become spaces, headings reveal per word. The menu button
+- **Small screens** (up to 1024 wide; no mock): one stacked layout at the end of `css/style.css`, in **px, not vw**, with a tablet part (700 to 1024). It covers every page.
+  Rows of columns stack, with the dotted dividers turned horizontal; card grids fit as many 300 px columns as there is room for; phases swipe; factor cards are all open;
+  the timeline runs down the page; form fields are 16 px (smaller makes iPhones zoom in). The page hero's text keeps only the line breaks that end a sentence or make a blank line.
+  One side margin (`--gutter`: 28 on a 390 phone, 48 on tablets) for the header, every section and the footer.
+  A new block needs its own rules there. `small` in `js/main.js` is the same breakpoint: line breaks in titles become spaces, headings reveal per word. The menu button
   opens `.header__nav` as a card; the header button is repeated inside it for phones. Services cards swipe. The hero stage is wider than the screen (200vw, tablets 140vw).
 - **Spacing scale** (`:root` in `css/style.css`): the designer's spacing drifts by a few px between sections, so use the
   tokens, not the px measured off the mock. `--space-xs` 7, `--space-s` 20 (text under a heading or card title, between cards),
@@ -188,7 +190,7 @@ Content can be edited by hand in the block editor, or scripted through the WP RE
 
 ## Known issues and open items
 
-- **Mobile/tablet layout: header, home page and footer only** (see Small screens). Inner pages still show the scaled-down desktop layout.
+- **Reloading mid-page can land at the wrong position**, occasionally leaving reveals below unplayed. Cause: the hero
   pin (which adds a screen of height) is created only after three.js downloads, after the browser has restored the
   scroll position. Suggested fix: create the pin in `main.js` straight away and have `arcs.js` reuse it.
 - **Scroll smoothness:** see the animation rules above. The work is measured but not applied.

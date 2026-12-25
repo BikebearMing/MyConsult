@@ -28,9 +28,12 @@ var small = window.matchMedia('(max-width: 1024px)');
 })();
 
 // The titles' line breaks are set for the wide design: on small screens they become spaces, and the text wraps on its own.
-// Home page only for now, as the small-screen styles.
-if (small.matches && document.querySelector('.hero')) {
-  Array.prototype.forEach.call(document.querySelectorAll('section :is(h1, h2, h3, .about__stat-label) br'), function (br) { br.replaceWith(' '); });
+if (small.matches) {
+  Array.prototype.forEach.call(document.querySelectorAll(':is(section, article) :is(h1, h2, h3, .about__stat-label) br'), function (br) { br.replaceWith(' '); });
+  // The page hero's text keeps the breaks that end a sentence or make a blank line; the ones that only wrap a line go.
+  Array.prototype.forEach.call(document.querySelectorAll('.page-hero__text'), function (p) {
+    p.innerHTML = p.innerHTML.replace(/([^\s.!?:>])\s*<br>\s*(?!\s*<br>)/g, '$1 ');
+  });
 }
 
 // ---------- services and case list slider ----------
@@ -50,7 +53,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.services, .case-list'),
     i = Math.max(0, Math.min(max, n));
     grid.style.setProperty('--i', i);
     prev.disabled = i === 0; next.disabled = i === max;
-    var swipe = small.matches && !list;                             // on small screens the services cards swipe: none is out of reach
+    var swipe = small.matches;                                      // on small screens the cards swipe or stack: none is out of reach
     cards.forEach(function (c, k) { c.inert = !swipe && (k < i || k >= i + 3); });
   }
   sec.addEventListener('case-filter', function () { go(0); });
@@ -175,7 +178,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.factors'), function (se
     i = Math.max(0, Math.min(cards.length - 1, n));
     track.style.setProperty('--i', i);
     prev.disabled = i === 0; next.disabled = i === cards.length - 1;
-    Array.prototype.forEach.call(cards, function (c, k) { c.classList.toggle('is-active', k === i); c.querySelector('.factor__body').inert = k !== i; });
+    Array.prototype.forEach.call(cards, function (c, k) { c.classList.toggle('is-active', k === i); c.querySelector('.factor__body').inert = !small.matches && k !== i;   /* small screens show them all */ });
   }
   nav.hidden = false;
   nav.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) go(i + +b.dataset.dir); });
