@@ -1,22 +1,69 @@
-// ---------- services slider ----------
+// ---------- services and case list slider ----------
 // Three cards show at a time. With more, the arrows under them appear and step the row one card along (--i, css/style.css).
 // Cards outside the window are inert, so keyboard focus can't land on a hidden card. Runs before the animation code
 // below (and without it, under reduced motion too), so ScrollTrigger measures the page with the arrows already shown.
-Array.prototype.forEach.call(document.querySelectorAll('.services'), function (sec) {
+// The case list (Case Studies) always shows its arrows; with three cards or fewer they stay disabled, as in the markup.
+Array.prototype.forEach.call(document.querySelectorAll('.services, .case-list'), function (sec) {
   var grid = sec.querySelector('.services__grid'), nav = sec.querySelector('.services__nav');
   if (!grid || !nav) return;
-  var cards = grid.children, max = cards.length - 3, i = 0;
-  if (max < 1) return;
+  var list = sec.classList.contains('case-list'), i = 0;
+  if (!list && grid.children.length < 4) return;
   var prev = nav.querySelector('[data-dir="-1"]'), next = nav.querySelector('[data-dir="1"]');
   function go(n) {
+    var cards = Array.prototype.filter.call(grid.children, function (c) { return !c.hidden; });   // the case list's filter hides cards
+    var max = Math.max(0, cards.length - 3);
     i = Math.max(0, Math.min(max, n));
     grid.style.setProperty('--i', i);
     prev.disabled = i === 0; next.disabled = i === max;
-    Array.prototype.forEach.call(cards, function (c, k) { c.inert = k < i || k >= i + 3; });
+    cards.forEach(function (c, k) { c.inert = k < i || k >= i + 3; });
   }
+  sec.addEventListener('case-filter', function () { go(0); });
   nav.hidden = false;
   nav.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) go(i + +b.dataset.dir); });
   go(0);
+});
+
+// ---------- case list filter ----------
+// The Sort By bar's System and Industry buttons each open a menu. One choice per menu; with both set, a card must match both.
+// The cards carry their values as data-system and data-industry (slugs separated by spaces). The button shows the choice.
+Array.prototype.forEach.call(document.querySelectorAll('.case-list__bar'), function (bar) {
+  var sec = bar.closest('.case-list'), empty = sec.querySelector('.case-list__empty'), slider = sec.querySelector('.services__slider'), nav = sec.querySelector('.services__nav');
+  var filters = Array.prototype.slice.call(bar.querySelectorAll('.case-filter')), chosen = {};
+  function open(f, on) { f.querySelector('.btn').setAttribute('aria-expanded', on); f.querySelector('.case-filter__menu').hidden = !on; }
+  function closeAll(but) { filters.forEach(function (f) { if (f !== but) open(f, false); }); }
+  function choose(f, value) {
+    chosen[f.dataset.filter] = value;
+    var label = f.querySelector('.button_label');
+    Array.prototype.forEach.call(f.querySelectorAll('.case-filter__menu button'), function (b) {
+      var on = b.dataset.value === value;
+      b.setAttribute('aria-pressed', on);
+      if (on) { label.textContent = value ? b.textContent : f.dataset.label; label.removeAttribute('aria-label'); }   // SplitText's aria-label holds the old text
+    });
+    f.classList.toggle('is-set', !!value);
+  }
+  function apply() {
+    var shown = 0;
+    Array.prototype.forEach.call(sec.querySelectorAll('.case-card'), function (c) {
+      c.hidden = !filters.every(function (f) { var k = f.dataset.filter; return !chosen[k] || (c.dataset[k] || '').split(' ').indexOf(chosen[k]) > -1; });
+      if (!c.hidden) shown++;
+    });
+    empty.hidden = shown > 0; slider.hidden = nav.hidden = !shown;
+    sec.dispatchEvent(new CustomEvent('case-filter'));
+    if (window.ScrollTrigger) ScrollTrigger.refresh();   // the page can change height
+  }
+  filters.forEach(function (f) {
+    var btn = f.querySelector('.btn');
+    btn.addEventListener('click', function () { closeAll(f); open(f, btn.getAttribute('aria-expanded') !== 'true'); });
+    f.querySelector('.case-filter__menu').addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      choose(f, b.dataset.value); open(f, false); btn.focus(); apply();
+    });
+    f.addEventListener('keydown', function (e) { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { open(f, false); btn.focus(); } });
+    f.addEventListener('focusout', function (e) { if (e.relatedTarget && !f.contains(e.relatedTarget)) open(f, false); });
+  });
+  document.addEventListener('click', function (e) { if (!bar.contains(e.target)) closeAll(); });
+  empty.querySelector('button').addEventListener('click', function () { filters.forEach(function (f) { choose(f, ''); }); apply(); filters[0].querySelector('.btn').focus(); });
 });
 
 // ---------- phases and timeline slider ----------

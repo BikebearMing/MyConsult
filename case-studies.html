@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Case Studies | Myconsult</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Site header (theme template part, not an ACF block)
+     logo: custom logo (assets/Myconsult-logo.svg); menu: wp_nav_menu('primary') (2nd level = dropdown; a 2nd-level item with children = a titled column);
+     button: ACF options page, header_cta (link) -->
+<header class="header">
+  <a class="header__logo" href="/"><img src="assets/Myconsult-logo.svg" alt="Myconsult" width="114" height="33"></a>
+  <nav class="header__nav" aria-label="Main">
+    <ul>
+      <li><a href="#" class="button_label" data-delay="0.3">About</a></li>
+      <li class="has-sub"><a href="#" class="button_label" data-delay="0.35" aria-haspopup="true">Accounting Software</a>
+        <div class="header__sub">
+          <ul>
+            <li><a href="#">AutoCount</a></li>
+            <li><a href="#">SQL Accounting</a></li>
+            <li><a href="#">Compare AutoCount vs SQL</a></li>
+          </ul>
+        </div>
+      </li>
+      <li><a href="#" class="button_label" data-delay="0.4">Payroll Software</a></li>
+      <li><a href="#" class="button_label" data-delay="0.45">Outsourced Accounting</a></li>
+      <li><a href="#" class="button_label" data-delay="0.5">E-Invoice</a></li>
+      <li class="has-sub"><a href="#" class="button_label" data-delay="0.55" aria-haspopup="true">Knowledge Hub</a>
+        <div class="header__sub">
+          <div class="header__sub-group">
+            <span class="header__sub-title">By product</span>
+            <ul>
+              <li><a href="#">AutoCount</a></li>
+              <li><a href="#">SQL Accounting</a></li>
+              <li><a href="#">SQL Payroll</a></li>
+            </ul>
+          </div>
+          <div class="header__sub-group">
+            <span class="header__sub-title">By topic</span>
+            <ul>
+              <li><a href="#">E-Invoice &amp; MyInvois</a></li>
+              <li><a href="#">Implementation &amp; Setup</a></li>
+              <li><a href="#">Outsourced Accounting &amp; Payroll, Compliance</a></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li><a href="#" class="button_label" data-delay="0.6">Case Studies</a></li>
+    </ul>
+  </nav>
+  <a class="btn header__btn" href="#"><span class="button_label" data-delay="0.65">Book a Free Consultation</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+</header>
+
+<!-- ACF block: page-hero, with "Hide orb" on and Glow: blue
+     fields: title (textarea, line breaks kept), breadcrumb (text, optional), breadcrumb_parent (link, empty here),
+             heading (textarea, empty here), text (textarea, line breaks kept), hide_orb (true/false), glow (select: violet | blue) -->
+<section class="page-hero page-hero--plain page-hero--blue">
+  <nav class="h5 page-hero__crumbs" aria-label="Breadcrumb" data-delay="0"><a href="index.html">Home</a> / <span aria-current="page">Case Studies</span></nav>
+  <h1 class="h1 page-hero__title" data-delay="0.2">Client Case Studies</h1>
+  <p class="body page-hero__text" data-delay="0.7">Real Malaysian businesses, the systems they run on, and how long it<br>has lasted. Each story says what the business does, what changed,<br>and what it looks like today.</p>
+</section>
+
+<!-- ACF block: case-list
+     fields: show_filter (true/false: the "Sort By" bar). The cards are the published Case Study posts (by Order, then newest first)
+     Three show at a time; with more, the arrows step the row one card along (js/main.js, with the services slider).
+     The System and Industry menus list the values used by the case studies (hidden taxonomies) and filter the cards (js/main.js).
+     All three cards use the same photo, as in the design; the first links to case-study.html, the other case study pages do not exist yet (#). -->
+<section class="case-list">
+  <div class="case-list__bar">
+    <span class="button_label">Sort By</span>
+    <div class="case-filter" data-filter="system" data-label="System">
+      <button class="btn" type="button" aria-expanded="false"><span class="button_label">System</span><svg class="case-list__chevron" viewBox="0 0 12 7" aria-hidden="true"><path d="M1 1l5 5 5-5"/></svg></button>
+      <ul class="case-filter__menu" hidden>
+        <li><button type="button" data-value="" aria-pressed="true">All systems</button></li>
+        <li><button type="button" data-value="autocount" aria-pressed="false">AutoCount</button></li>
+        <li><button type="button" data-value="outsourced-accounting" aria-pressed="false">Outsourced Accounting</button></li>
+        <li><button type="button" data-value="sql-accounting" aria-pressed="false">SQL Accounting</button></li>
+      </ul>
+    </div>
+    <div class="case-filter" data-filter="industry" data-label="Industry">
+      <button class="btn" type="button" aria-expanded="false"><span class="button_label">Industry</span><svg class="case-list__chevron" viewBox="0 0 12 7" aria-hidden="true"><path d="M1 1l5 5 5-5"/></svg></button>
+      <ul class="case-filter__menu" hidden>
+        <li><button type="button" data-value="" aria-pressed="true">All industries</button></li>
+        <li><button type="button" data-value="education" aria-pressed="false">Education</button></li>
+        <li><button type="button" data-value="manufacturing" aria-pressed="false">Manufacturing</button></li>
+        <li><button type="button" data-value="retail" aria-pressed="false">Retail</button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="case-list__empty" role="status" hidden>
+    <h2 class="h3">No case studies match both choices.</h2>
+    <button class="btn" type="button"><span class="button_label">Show all case studies</span></button>
+  </div>
+  <div class="services__slider">
+    <div class="services__grid">
+      <article class="case-card" data-system="autocount" data-industry="retail">
+        <img class="case-card__img" src="assets/case-study-1.jpg" alt="Shoppers on the walkways of a multi-storey retail mall" width="473" height="444">
+        <div class="case-card__body">
+          <h2 class="h3">Six-outlet retail group,<br>Peninsular Malaysia</h2>
+          <p class="body">Moved from ABSS and Excel to AutoCount across six outlets, and still running it six years later.</p>
+          <a class="btn" href="case-study.html"><span class="button_label">View Case Study</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+        </div>
+      </article>
+      <article class="case-card" data-system="outsourced-accounting" data-industry="education">
+        <img class="case-card__img" src="assets/case-study-1.jpg" alt="Shoppers on the walkways of a multi-storey retail mall" width="473" height="444">
+        <div class="case-card__body">
+          <h2 class="h3">Private college,<br>Selangor</h2>
+          <p class="body">Monthly management accounts from Myconsult since 2021.</p>
+          <a class="btn" href="#"><span class="button_label">View Case Study</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+        </div>
+      </article>
+      <article class="case-card" data-system="sql-accounting" data-industry="manufacturing">
+        <img class="case-card__img" src="assets/case-study-1.jpg" alt="Shoppers on the walkways of a multi-storey retail mall" width="473" height="444">
+        <div class="case-card__body">
+          <h2 class="h3">APS-Manja (PUTERI),<br>Shah Alam</h2>
+          <p class="body">Stock control with barcoding for 10+ users; wrong deliveries down around 95%. Nine years on SQL Accounting before moving to ERP in 2024.</p>
+          <a class="btn" href="#"><span class="button_label">View Case Study</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div class="services__nav">
+    <button class="btn services__arrow services__arrow--prev" type="button" data-dir="-1" aria-label="Previous" disabled><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></button>
+    <button class="btn services__arrow" type="button" data-dir="1" aria-label="Next" disabled><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></button>
+  </div>
+</section>
+
+<!-- Site footer (theme template part, not an ACF block)
+     ACF options page: cta_title (text), cta_button (link; opens the booking popup), phone (text), email (email),
+     contact_address (textarea), copyright (text); menus: wp_nav_menu('footer-solutions'), ('footer'), ('legal') -->
+<footer class="footer">
+  <div class="footer__brand" data-reveal>
+    <img class="footer__orb" src="assets/footer-orb.png" alt="" width="205" height="205">
+    <img class="footer__logo" src="assets/Myconsult-logo.svg" alt="Myconsult" width="114" height="33">
+  </div>
+
+  <div class="footer__main">
+    <div class="footer__card" data-reveal>
+      <div class="footer__cta">
+        <h2 class="h2">Book an Appointment</h2>
+        <a class="btn" href="#" data-booking><span class="button_label">Book a Free Consultation</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
+      </div>
+      <div class="footer__contact">
+        <span class="chip">Contact details</span>
+        <p class="body"><a href="tel:+60376241906">03-7624 1906</a><br><a href="mailto:info@myconsult.com.my">info@myconsult.com.my</a></p>
+        <p class="body">D-12-3A, Menara Mitraland, Kota Damansara, 47810 Petaling Jaya, Selangor</p>
+      </div>
+    </div>
+
+    <div class="footer__links" data-reveal data-delay="0.15">
+      <span class="chip">Solutions</span>
+      <ul class="footer__solutions">
+        <li><a class="h3" href="#">Business Process Automation</a></li>
+        <li><a class="h3" href="#">Accounting &amp; Financial Solutions</a></li>
+        <li><a class="h3" href="#">Payroll &amp; HR Solutions</a></li>
+      </ul>
+      <ul class="footer__nav">
+        <li><a class="button_label" href="#">About</a></li>
+        <li><a class="button_label" href="#">Accounting Software</a></li>
+        <li><a class="button_label" href="#">Payroll Software</a></li>
+        <li><a class="button_label" href="#">Outsourced Accounting</a></li>
+        <li><a class="button_label" href="#">e-Invoice</a></li>
+        <li><a class="button_label" href="#">Knowledge Hub</a></li>
+        <li><a class="button_label" href="#">Case Studies</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__legal">
+    <p class="body">&copy; 2026 Myconsult Sdn Bhd.</p>
+    <a class="body" href="privacy-notice.html">Privacy Policy</a>
+    <a class="body" href="#">Terms &amp; Conditions</a>
+  </div>
+
+  <dialog class="booking" data-script="https://asset-tidycal.b-cdn.net/js/embed.js" aria-label="Book an appointment" data-lenis-prevent>
+    <button class="booking__close" type="button" aria-label="Close"></button>
+    <div class="tidycal-embed" data-path="husna/30-minute-meeting"></div>
+  </dialog>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

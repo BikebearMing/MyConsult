@@ -1,0 +1,26 @@
+{
+    "key": "group_case_list",
+    "title": "Block: Case list",
+    "fields": [
+        {
+            "key": "field_case_list_show_filter",
+            "label": "Show filter bar",
+            "name": "show_filter",
+            "type": "true_false",
+            "ui": 1,
+            "default_value": 0,
+            "instructions": "The \"Sort By\" bar over the cards: filters them by System and Industry. The cards are the published case studies: edit them, and their Systems and Industries, under Case Studies in the menu."
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/case-list"
+            }
+        ]
+    ],
+    "active": true,
+    "modified": 1798182692
+}

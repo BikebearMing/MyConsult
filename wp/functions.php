@@ -3,6 +3,7 @@
 
 add_action('after_setup_theme', function () {
   add_theme_support('title-tag');
+  add_theme_support('post-thumbnails', ['case_study']);
   register_nav_menus([
     'primary'          => 'Header',
     'footer-solutions' => 'Footer: solutions',
@@ -43,6 +44,39 @@ add_action('wp_enqueue_scripts', function () {
 add_action('init', function () {
   foreach (glob(__DIR__ . '/blocks/*/block.json') as $f) register_block_type(dirname($f));
 });
+
+// Case studies: one post each (single-case_study.php), at /case-studies/<slug>/. The listing is the Case Studies page (case-list block).
+// System and Industry are for the listing's filters only: editors pick them on the post, visitors never see them and they have no pages.
+add_action('init', function () {
+  register_post_type('case_study', [
+    'labels' => ['name' => 'Case Studies', 'singular_name' => 'Case Study', 'add_new_item' => 'Add Case Study', 'edit_item' => 'Edit Case Study', 'new_item' => 'New Case Study', 'view_item' => 'View Case Study', 'search_items' => 'Search Case Studies', 'not_found' => 'No case studies found', 'all_items' => 'All Case Studies'],
+    'public' => true,
+    'has_archive' => false,
+    'show_in_rest' => true,
+    'menu_icon' => 'dashicons-portfolio',
+    'menu_position' => 21,
+    'supports' => ['title', 'editor', 'thumbnail', 'revisions', 'page-attributes'],
+    'taxonomies' => ['post_tag'],
+    'rewrite' => ['slug' => 'case-studies', 'with_front' => false],
+  ]);
+  foreach (['case_system' => ['System', 'Systems'], 'case_industry' => ['Industry', 'Industries']] as $tax => [$one, $many]) {
+    register_taxonomy($tax, 'case_study', [
+      'labels' => ['name' => $many, 'singular_name' => $one, 'menu_name' => $many, 'add_new_item' => "Add $one", 'edit_item' => "Edit $one", 'search_items' => "Search $many", 'all_items' => "All $many"],
+      'description' => 'Hidden on the site: used by the filters on the Case Studies page.',
+      'public' => false,
+      'show_ui' => true,
+      'show_in_rest' => true,
+      'show_admin_column' => true,
+      'hierarchical' => true, // checkboxes instead of a free text box
+      'rewrite' => false,
+    ]);
+  }
+  // Replacing the theme does not refresh the permalinks: do it once. Raise the number when a slug above changes.
+  if (get_option('myconsult_rewrites') !== '1') {
+    flush_rewrite_rules(false);
+    update_option('myconsult_rewrites', '1');
+  }
+}, 11);
 
 add_action('acf/init', function () {
   acf_add_options_page(['page_title' => 'Site settings', 'menu_slug' => 'site-settings', 'icon_url' => 'dashicons-admin-site-alt3', 'position' => 59]);
@@ -105,6 +139,60 @@ function mc_paras($text) {
     if (trim($p) !== '') $out .= '<p class="body">' . esc_html(trim($p)) . '</p>';
   }
   return $out;
+}
+
+// ---------- case studies ----------
+
+// Published case studies, by their Order (Page Attributes), then newest first.
+function mc_cases($exclude = 0) {
+  return get_posts(['post_type' => 'case_study', 'numberposts' => -1, 'exclude' => $exclude ? [$exclude] : [], 'orderby' => ['menu_order' => 'ASC', 'date' => 'DESC']]);
+}
+
+// The title as the design breaks it (the "Title on the page" field), or the post title.
+function mc_case_title($id) {
+  return wp_kses_post(get_field('display_title', $id) ?: esc_html(get_post($id)->post_title));
+}
+
+// data-system="" data-industry="": the hidden filter values, as slugs separated by spaces.
+function mc_case_data($id) {
+  $out = '';
+  foreach (['system', 'industry'] as $k) {
+    $t = get_the_terms($id, "case_$k");
+    $out .= sprintf(' data-%s="%s"', $k, esc_attr(is_array($t) ? implode(' ', wp_list_pluck($t, 'slug')) : ''));
+  }
+  return $out;
+}
+
+// The cards, three at a time, and the arrows (js/main.js enables them when there are more). $h: the card titles' heading level.
+function mc_case_cards($cases, $h = 'h2') {
+  ob_start(); ?>
+  <div class="services__slider">
+    <div class="services__grid">
+      <?php foreach ($cases as $c): $text = get_field('card_text', $c->ID); ?>
+      <article class="case-card"<?= mc_case_data($c->ID) ?>>
+        <?= get_the_post_thumbnail($c->ID, 'large', ['class' => 'case-card__img']) ?>
+        <div class="case-card__body">
+          <<?= $h ?> class="h3"><?= mc_case_title($c->ID) ?></<?= $h ?>>
+          <?php if ($text): ?><p class="body"><?= esc_html($text) ?></p><?php endif; ?>
+          <?= mc_btn(['title' => 'View Case Study', 'url' => get_permalink($c), 'target' => '']) ?>
+        </div>
+      </article>
+      <?php endforeach; ?>
+    </div>
+  </div>
+  <div class="services__nav">
+    <button class="btn services__arrow services__arrow--prev" type="button" data-dir="-1" aria-label="Previous" disabled><?= mc_arrow() ?></button>
+    <button class="btn services__arrow" type="button" data-dir="1" aria-label="Next" disabled><?= mc_arrow() ?></button>
+  </div>
+  <?php return ob_get_clean();
+}
+
+// The article text: gives the editor's plain paragraphs, headings and lists the site's text classes.
+function mc_case_content($html) {
+  $t = new WP_HTML_Tag_Processor($html);
+  $classes = ['P' => ['body'], 'H2' => ['h3'], 'H3' => ['h4'], 'H4' => ['h4'], 'UL' => ['body', 'mc-list'], 'OL' => ['body', 'mc-list']];
+  while ($t->next_tag()) foreach ($classes[$t->get_tag()] ?? [] as $c) $t->add_class($c);
+  return $t->get_updated_html();
 }
 
 // ---------- Gravity Forms (the contact block's form) ----------

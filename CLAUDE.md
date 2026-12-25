@@ -17,7 +17,9 @@ Myconsult HealthCheck (live as page ID 150, top level, slug `myconsult-healthche
 Request My Free HealthCheck (live as page ID 151, child of HealthCheck; prototype `healthcheck-request.html`; Gravity Forms form ID 2, "HealthCheck: Request my free HealthCheck": up to 5 PDF/Excel files of 10 MB, attached to the email to info@myconsult.com.my),
 Careers (live as page ID 156, top level, slug `careers`; prototype `careers.html`; Gravity Forms form ID 4, "Careers: Application form" (form 3 is its first version, without the Privacy notice checkbox: trash it): one CV file (pdf/doc/docx, 10 MB), attached to the email to dax@myconsult.com.my; role links go to the form (`#apply`); the Privacy notice link is in the label of form 4 field 11 (edit it in Forms); value cards 5 to 7, the benefits intro line and most FAQ answers are placeholder),
 Junior Accounts Executive (live as page ID 160, child of Careers, slug `junior-accounts-executive`; its row on Careers links here; prototype `junior-accounts-executive.html`; "Apply now" goes to the Careers form; the copy reads as account management, not accounting, and the benefits note "Suggested benefits copy, subject to confirmation with HR" is the design's own: confirm both),
-Privacy Notice (live as page ID 163, top level, slug `privacy-notice`; the footer "Privacy Policy" menu item, the HealthCheck box link and the consent labels of forms 1, 2 and 4 point here (relative `/privacy-notice/`, set in each form's consent field in Forms); prototype `privacy-notice.html`; one `legal` block per section; "[publication date]", "[English / Bahasa Malaysia, lawyer to confirm]" and the company number (read off the design) need confirming; it names Google Analytics, Meta Pixel and a cookie banner, which the site does not have yet).
+Privacy Notice (live as page ID 163, top level, slug `privacy-notice`; the footer "Privacy Policy" menu item, the HealthCheck box link and the consent labels of forms 1, 2 and 4 point here (relative `/privacy-notice/`, set in each form's consent field in Forms); prototype `privacy-notice.html`; one `legal` block per section; "[publication date]", "[English / Bahasa Malaysia, lawyer to confirm]" and the company number (read off the design) need confirming; it names Google Analytics, Meta Pixel and a cookie banner, which the site does not have yet),
+Case Studies (live as page ID 172, top level, slug `case-studies`; prototype `case-studies.html`; its cards are the Case Study posts; the Sort By bar filters them by System and Industry; the header and footer menus link here; the home "View case study" button is still `#`),
+Case study posts (live as Case Studies in wp-admin, post type `case_study`, at `/case-studies/<slug>/`; template `wp/single-case_study.php`; prototype `case-study.html`; IDs 169 `six-outlet-retailer-autocount`, 170 `private-college-outsourced-accounting`, 171 `aps-manja-sql-accounting`; their Systems and Industries are our proposal, the client will edit them; all three use photo 21, only 473 px wide: replace with ones at least 1810 px wide).
 
 ## How the project is set up
 
@@ -36,7 +38,7 @@ Content (text, images, links) does **not** live in the repo. It lives in the Wor
 ## Repo map
 
 ```
-index.html, about.html, accounting-software.html, autocount.html, sql-accounting.html, autocount-vs-sql.html, support.html, sql-payroll.html, outsourced-accounting.html, e-invoice.html, knowledge-hub.html, implementation.html, contact.html, healthcheck.html, healthcheck-request.html, careers.html, junior-accounts-executive.html, privacy-notice.html, search.html (search results, sample data)
+index.html, about.html, accounting-software.html, autocount.html, sql-accounting.html, autocount-vs-sql.html, support.html, sql-payroll.html, outsourced-accounting.html, e-invoice.html, knowledge-hub.html, implementation.html, contact.html, healthcheck.html, healthcheck-request.html, careers.html, junior-accounts-executive.html, privacy-notice.html, case-studies.html, case-study.html, search.html (search results, sample data)
                            prototype pages; each <section> starts with a comment naming its ACF block and fields
 css/style.css              all styles (desktop, vw-based, see Conventions)
 js/main.js                 Lenis smooth scroll, GSAP text/section reveals, logo marquee, card-image fade-ins
@@ -47,6 +49,7 @@ wp/style.css               theme header only
 wp/functions.php           enqueues, menus, block registration, options page, template helpers (mc_btn, mc_arrow, mc_arrow_link, mc_menu, mc_anchor, mc_paras, mc_text_or_list)
 wp/header.php, footer.php  header and footer (content from Site settings + 4 menus)
 wp/index.php               renders the_content (the page's blocks)
+wp/single-case_study.php   one case study (post type case_study)
 wp/search.php              search results (guides = Posts): plain hero with the count, product filter chips, result cards, pages, the search box again
 wp/blocks/<name>/          block.json + render.php, one per section
 wp/acf-json/               ACF field groups (loaded automatically by ACF from the theme)
@@ -57,8 +60,7 @@ dist/myconsult.zip         last built theme (build output)
 
 ## WordPress setup on the live site
 
-- Theme: `myconsult` (this repo). Plugin for fields: **Secure Custom Fields** (the free ACF fork; it includes
-  repeaters, options pages and ACF blocks). Also active: SVG Support, Custom CSS & JS, Insert PHP Code Snippet,
+- Theme: `myconsult` (this repo). Plugin for fields: **ACF Pro** (Secure Custom Fields, the free fork, is installed but inactive; the theme works with either). Also active: SVG Support, Custom CSS & JS, Insert PHP Code Snippet,
   Disable Comments, a security headers plugin, Imunify.
 - No FTP or server access was used. Deploys are through wp-admin only (see Deploying).
 - Home page = static front page, built entirely from the blocks below.
@@ -79,6 +81,7 @@ dist/myconsult.zip         last built theme (build output)
 | `logos` | label, logos (repeater: logo image, name, gap in design px) |
 | `services` | chip, title, text, slides, labelled "Cards" (repeater: image_back, image_front, title, points repeater, button) |
 | `case-studies` | chip, title, cases (repeater: image, title, text, solution, results, link) |
+| `case-list` | show_filter (the "Sort By" bar: System and Industry menus, one choice each, a card must match both; the options are the values in use by published case studies, `js/main.js`). The cards are all published Case Study posts, by Order, then newest first; each carries its hidden filter values as `data-system` / `data-industry`. Three show at a time (the services slider in `js/main.js`); the arrows always show, disabled with three cards or fewer. Straight under a blue hide_orb page hero, the hero has a soft glow and no dome |
 | `factors` | chip (optional), title, cards (repeater: title (line breaks kept), text (blank line = new paragraph)), active (the card open at first, from 1). Slider: the open card is centred and shows its text, the others only their title; arrows or a click move it (`js/main.js`). compact (shorter cards, the open card's text at the bottom: `.factors--compact`), note (optional centred line under the arrows) |
 | `notes` | title, notes (repeater, max 2: chip, title, text, button (optional)), glow (blue glow at the sides and bottom; follow it with a why-choose block, whose dome curves over it) |
 | `phases` | chip, title, text, phases, labelled "Cards" (repeater: chip (optional), title (line breaks kept), text (optional, blank line = new paragraph), label, value (optional)), note. Slider: three show at a time, the arrows step one card along (`js/main.js`); small, labelled "Small cards" (310 cards from the 82 side, four show at a time: `.phases--small`) |
@@ -96,6 +99,7 @@ dist/myconsult.zip         last built theme (build output)
 | `cards` | chip (optional), title, text (optional, under the title), cards (repeater: chip, title (line breaks kept), text (blank line = new paragraph), button, link (the whole card is a link; no button then)), three to a row (four cards: four), each card a subgrid so chips, titles, texts and buttons line up; note (optional centred line under the cards); search_title, search_placeholder (optional search box, WordPress search); glow (the notes block's blue glow: `.cards-section--glow`); the note keeps line breaks |
 | `faq` | title (line breaks kept), items (repeater: question, answer; the first is always open), optional box under the questions: cta_title (line breaks kept), cta_text, cta_button (with no cta_text the box is one row: `.faq__cta--row`) |
 
+- **Case Study posts** (`case_study`, registered in functions.php): post title, Featured image (photo), editor (article text), Tags (shown above the back button), Order (Page Attributes), fields display_title (title with line breaks, optional), card_text, intro (`group_case_study.json`). Systems and Industries are taxonomies (`case_system`, `case_industry`) for the filters only, never shown on the site. Empty parts are left out. Permalinks refresh once per `myconsult_rewrites` number: raise it in functions.php when a slug changes.
 - **Site settings** (options page): header_cta, cta_title, cta_address, cta_button, phone, email, contact_address,
   copyright (the year is added automatically).
 - **Menus** (Appearance > Menus): Header, Footer: solutions, Footer: links, Footer: legal. All links are `#` for now.

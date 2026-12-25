@@ -281,7 +281,7 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 .services__slider { margin: var(--space-m) var(--gutter) 0; overflow-x: clip; }
 .services__grid { display: flex; gap: var(--space-s); text-align: left;
   translate: calc(var(--i, 0) * (100% + var(--space-s)) / -3) 0; transition: translate 0.8s cubic-bezier(0.65, 0, 0.35, 1); }
-.services__grid > .service { flex: none; width: calc((100% - 2 * var(--space-s)) / 3); }
+.services__grid > :is(.service, .case-card) { flex: none; width: calc((100% - 2 * var(--space-s)) / 3); }
 /* arrows under the cards, only when there are more than three (js/main.js removes [hidden]) */
 .services__nav { display: flex; justify-content: center; gap: 1.181vw; margin-top: 1.875vw; }     /* 17 apart, 27 below the cards */
 .services__nav[hidden], .factors__nav[hidden] { display: none; }
@@ -1089,3 +1089,63 @@ section:has(+ :is(.cards-section--glow, .steps-section--glow, .roles--glow, .tim
   padding: var(--space-m) var(--card-pad-x); border-radius: var(--card-radius); background: var(--card-bg); }
 .legal__card--wide { grid-column: 1 / -1; }
 .legal__card .body { color: var(--text-muted); }
+
+/* ---------- case list (Case Studies: the Sort By bar, image cards three at a time, arrows; the slider is the services one) ---------- */
+.case-list { position: relative; padding-bottom: var(--space-section); }                      /* positioned: paints over the plain hero's glow layer */
+.page-hero--plain + .case-list { margin-top: -3.472vw; }                                       /* the bar 120 under the hero's text */
+/* a blue hero before it has no dome: a soft glow at the sides that fades out behind the cards */
+.page-hero--plain.page-hero--blue:has(+ .case-list)::before { inset: 0 0 -22.222vw;             /* 320 past the hero's bottom */
+  background:
+    radial-gradient(ellipse 45% 48% at 0% 52%, rgba(6, 90, 145, 0.85), rgba(6, 90, 145, 0) 100%),
+    radial-gradient(ellipse 45% 48% at 100% 52%, rgba(6, 90, 145, 0.85), rgba(6, 90, 145, 0) 100%),
+    radial-gradient(ellipse 75% 32% at 50% 60%, rgba(6, 70, 115, 0.45), rgba(6, 70, 115, 0) 100%); }
+.case-list__bar { position: relative; display: flex; align-items: center; gap: 0.833vw; width: calc((100% - 2 * var(--gutter) - 2 * var(--space-s)) / 3); height: 4.097vw;   /* the third card's width, 59 tall; buttons 12 apart */
+  margin: 0 var(--gutter) 0 auto; padding: 0 1.389vw; border-radius: 99px; background: rgba(255, 255, 255, 0.05); }
+.case-list__bar::before { content: ""; position: absolute; inset: 0; padding: 1px; border-radius: inherit; pointer-events: none;   /* border: bright top fading to the bottom, as the header's */
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.08));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.case-list__bar > .button_label { margin-right: auto; }
+.case-list__chevron { width: 0.972vw; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }   /* 14 */
+.case-list__bar { z-index: 2; }                                                                /* the menus open over the cards */
+.case-filter { position: relative; }
+.case-filter .button_label { white-space: nowrap; }
+.case-filter.is-set .button_label { max-width: 9.722vw; overflow: hidden; text-overflow: ellipsis; }   /* 140: two long choices still fit the bar */
+.case-filter .case-list__chevron { transition: rotate 0.25s; }
+.case-filter [aria-expanded="true"] .case-list__chevron { rotate: 180deg; }
+.case-filter__menu { position: absolute; top: 100%; right: 0; min-width: 100%; margin: 0.486vw 0 0; padding: 0.694vw; list-style: none;   /* 7 below the button, as the header's menus */
+  border-radius: var(--card-radius); background: #1B2A3D; box-shadow: 0 0.694vw 2.083vw rgba(0, 0, 0, 0.35); }
+.case-filter__menu[hidden], .case-card[hidden], .case-list__empty[hidden], .case-list .services__slider[hidden] { display: none; }
+.case-filter__menu button { display: block; width: 100%; padding: 0.278vw 0.694vw; border: 0; border-radius: 99px; background: none; color: #fff; cursor: pointer;
+  font-size: 0.833vw; font-weight: 500; line-height: 1.528vw; text-align: left; white-space: nowrap; transition: color 0.3s; }   /* 12 on a 22 line */
+.case-filter__menu button:is(:hover, :focus-visible) { color: var(--pink); }
+.case-filter__menu button[aria-pressed="true"] { background: rgba(255, 255, 255, 0.1); }
+.case-list__empty { display: flex; flex-direction: column; align-items: center; gap: var(--space-btn); padding: var(--space-section) var(--gutter) 0; text-align: center; }
+.case-list .services__slider { margin-top: var(--space-s); }
+.case-list .services__nav { margin-top: var(--space-m); }
+.case-card { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--card-radius); background: var(--card-bg); }
+.case-card__img { width: 100%; height: 17.847vw; object-fit: cover; }                          /* 257 */
+.case-card__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: var(--space-s) var(--card-pad-x); }
+.case-card__body .body { margin: var(--space-s) 0 var(--space-btn); color: var(--text-muted); }
+.case-card__body .btn { margin-top: auto; }                                                    /* buttons line up along the bottom */
+
+/* ---------- case study (single post: title, image, intro, article text, tags, back button; then the other case studies) ---------- */
+.page-hero--plain.page-hero--bare { padding-bottom: calc(var(--space-m) + var(--space-s)); }     /* 60 to the image */
+.page-hero--plain.page-hero--bare::before { content: none; }                                   /* no glow or dome: straight on the page */
+.case-post__body { width: 62.847vw; margin-inline: auto; }                                     /* 905 */
+.case-post__img { display: block; width: 100%; height: 42.5vw; object-fit: cover; }            /* 612 */
+.case-post__intro { margin-top: var(--space-m); }
+.case-post__content { margin-top: calc(var(--space-m) + var(--space-s)); color: var(--text-muted); }
+.case-post__content > * + * { margin-top: var(--space-s); }
+.case-post__content > * + :is(h2, h3, h4) { margin-top: var(--space-m); }
+.case-post__content :is(h2, h3, h4) { color: var(--text); }
+.case-post__content figure { margin-inline: 0; }
+.case-post__content img { display: block; max-width: 100%; height: auto; }
+.case-post__content a { color: var(--text); transition: color 0.3s; }   /* white: the letter reveal hides the underline */
+.case-post__content a:is(:hover, :focus-visible) { color: var(--pink); }
+.case-post__tags { display: flex; flex-wrap: wrap; gap: 0.694vw; margin: var(--space-m) 0 0; padding: 0; list-style: none; }   /* 10 apart, as the search filters */
+.case-post__body > .btn { margin-top: var(--space-m); }
+.btn--back { padding: 0 0.833vw 0 0.674vw; }                                                   /* the arrow first, pointing left: .btn's sides swapped */
+.btn--back .btn__arrow { scale: -1 1; }
+.case-list--other { padding-top: var(--space-section); }
+.case-list__title { margin: 0 var(--sidepadding-l); }                                          /* 85 from the edge */
+.case-list--other .services__slider { margin-top: var(--space-m); }

@@ -1,0 +1,48 @@
+{
+    "key": "group_case_study",
+    "title": "Case study",
+    "fields": [
+        {
+            "key": "field_case_study_display_title",
+            "label": "Title on the page",
+            "name": "display_title",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "br",
+            "instructions": "Optional: the title with your own line breaks. Leave empty to use the post title."
+        },
+        {
+            "key": "field_case_study_card_text",
+            "label": "Card text",
+            "name": "card_text",
+            "type": "textarea",
+            "rows": 3,
+            "new_lines": "",
+            "instructions": "Short text on the case study's card (Case Studies page and \"Other Case Studies\")."
+        },
+        {
+            "key": "field_case_study_intro",
+            "label": "Intro",
+            "name": "intro",
+            "type": "textarea",
+            "rows": 4,
+            "new_lines": "br",
+            "instructions": "The large text under the photo. The photo is the Featured image, at least 1810 px wide; the article text goes in the editor."
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "case_study"
+            }
+        ]
+    ],
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "active": true,
+    "show_in_rest": 1,
+    "modified": 1798182349
+}
