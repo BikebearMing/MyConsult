@@ -117,7 +117,7 @@ function init() {
   var last = performance.now(), visible = true, lastP = -1;
   var firstShed = Math.min.apply(null, parts.map(function (q) { return q.e; })), firstLand = Math.min.apply(null, parts.map(function (q) { return q.land; }));
   orb.ready.then(function () { lastP = -1; });                          // redraw once the model is in
-  new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(stage);
+  new IntersectionObserver(function (en) { visible = en[en.length - 1].isIntersecting; }).observe(stage);   // the latest: a busy page delivers several at once, oldest first
   function frame() {
     var now = performance.now(), dt = Math.min((now - last) / 1000, 0.1); last = now;
     if (!visible) return;
@@ -146,7 +146,9 @@ function init() {
     if (!real) renderer.render(dots.scene, cam2d);
   }
   function size() {
-    var dpr = Math.min(devicePixelRatio, 2); W = stage.clientWidth; H = stage.clientHeight;
+    var dpr = Math.min(devicePixelRatio, 2);
+    if (W === stage.clientWidth && H === stage.clientHeight) return;       // phones fire resize as the address bar slides: the stage is the same
+    W = stage.clientWidth; H = stage.clientHeight;
     renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
     maskRT.setSize(Math.round(W * dpr / 2), Math.round(H * dpr / 2)); // mask at half resolution
     cut.material.uniforms.uRes.value.set(W * dpr, H * dpr);

@@ -440,9 +440,9 @@ body { background: var(--bg-gradient), var(--bg); color: var(--text); }
 .booking__close::before, .booking__close::after { content: ""; position: absolute; left: 50%; top: 50%; width: 0.833vw; height: 2px; background: #fff; translate: -50% -50%; rotate: 45deg; }  /* 12 */
 .booking__close::after { rotate: -45deg; }
 @media (prefers-reduced-motion: reduce) { .booking[open] { animation: none; } }
-.footer__legal { display: flex; margin-top: 1.597vw; color: var(--text-muted); }                   /* 23 below the card */
-.footer__legal a { margin-left: 1.528vw; }                                                           /* 22 */
-.footer__legal a:first-of-type { margin-left: 12.569vw; }                                            /* 181 */
+.footer__legal { display: flex; width: 59.965vw; margin-top: 1.597vw; color: var(--text-muted); }   /* as wide as the card (863.5), 23 below it */
+.footer__legal a { margin-left: var(--space-s); }
+.footer__legal a:first-of-type { margin-left: auto; }                                                /* the links end at the card's right edge */
 
 /* ---------- page hero (top of inner pages: breadcrumb, title, ring + orb on the dome, intro) ---------- */
 .page-hero { position: relative; isolation: isolate; padding: 10.764vw var(--sidepadding-m) 5.243vw; text-align: center; } /* 155 to the breadcrumb, 75.5 to the next section's chip */
@@ -1149,3 +1149,206 @@ section:has(+ :is(.cards-section--glow, .steps-section--glow, .roles--glow, .tim
 .case-list--other { padding-top: var(--space-section); }
 .case-list__title { margin: 0 var(--sidepadding-l); }                                          /* 85 from the edge */
 .case-list--other .services__slider { margin-top: var(--space-m); }
+
+/* ==================== phones and tablets (up to 1024 wide) ====================
+   No mock: one stacked layout in px, not vw. Above 1024 nothing here applies.
+   Done so far: header, home page, footer. The shared type and spacing below only reach those (":root:has(.hero)" = the home page), so the
+   inner pages keep their scaled-down desktop layout until their turn; when they are done, drop that scoping. */
+.header__toggle, .header__nav-btn, .header__sub-toggle { display: none; }                      /* the phone menu's parts */
+
+@media (max-width: 1024px) {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+  :root:not(:has(.hero)) body { padding-top: 48px; }                                           /* inner pages, until their turn: their scaled-down top would sit under the bar */
+
+  /* ---------- spacing and type ---------- */
+  :root:has(.hero), .header, .footer {
+    --space-xs: 8px; --space-s: 16px; --space-m: 32px; --space-btn: 28px; --space-section: 88px;
+    --gutter: 20px; --sidepadding-m: 20px; --sidepadding-l: 20px;
+    --card-pad-x: 24px; --card-radius: 12px; --stem: 40px; }
+  :where(:root:has(.hero), .footer) .h1 { font-size: clamp(48px, 13vw, 84px); }
+  :where(:root:has(.hero), .footer) .h2 { font-size: clamp(34px, 9vw, 52px); line-height: 1.06; }
+  :where(:root:has(.hero), .footer) .h3 { font-size: clamp(26px, 7vw, 34px); }
+  :where(:root:has(.hero), .footer) .h4 { font-size: 18px; }
+  :where(:root:has(.hero), .footer) .h5 { font-size: 12px; }
+  :where(:root:has(.hero), .footer) .body { font-size: 16px; line-height: 1.5; }
+  :where(:root:has(.hero), .header, .footer) .button_label { font-size: 14px; }
+  :where(:root:has(.hero)) :is(.h1, .h2, .h3) { text-wrap: balance; }
+
+  /* 44 tall: a comfortable tap; a long label wraps */
+  :where(:root:has(.hero), .header, .footer) .btn { gap: 10px; height: auto; min-height: 44px; padding: 10px 16px; border-radius: 22px; }
+  :where(:root:has(.hero), .header, .footer) .btn__arrow { flex: none; width: 20px; margin: 0; }
+  :where(:root:has(.hero), .footer) .chip, :root:has(.hero) .chip:has(+ .stem) { padding: 6px 10px; font-size: 12px; }
+  :root:has(.hero) .stem { margin: 14px auto 12px; }
+
+  /* ---------- header: logo and a menu button; the menu drops down as a card under the bar ---------- */
+  .header { top: 10px; width: calc(100% - 24px); height: 56px; padding: 0 8px 0 20px; }
+  .header__logo img { width: 124px; translate: 0 3px; }
+  .header__btn { display: none; }                                                              /* it is at the bottom of the menu */
+  .header__toggle { position: relative; display: block; width: 44px; height: 44px; margin-left: auto; padding: 0; border: 0; border-radius: 50%; background: var(--pink); cursor: pointer; }
+  .header__toggle::before, .header__toggle::after { content: ""; position: absolute; left: 13px; top: 21px; width: 18px; height: 2px; border-radius: 2px; background: #fff; transition: translate 0.25s, rotate 0.25s; }
+  .header__toggle::before { translate: 0 -4px; }
+  .header__toggle::after { translate: 0 4px; }
+  .header__toggle[aria-expanded="true"]::before { translate: 0; rotate: 45deg; }
+  .header__toggle[aria-expanded="true"]::after { translate: 0; rotate: -45deg; }
+  .header:has(.header__toggle[aria-expanded="true"]) { background: #0F1E30; }                  /* solid while the menu is open */
+
+  .header__nav { display: none; top: calc(100% + 8px); left: 0; right: 0; max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px); overflow-y: auto; overscroll-behavior: contain;
+    padding: 8px 20px 20px; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 20px; background: #0F1E30; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5); }
+  .header__nav.is-open { display: block; animation: menu-in 0.25s ease-out; }
+  @keyframes menu-in { from { opacity: 0; translate: 0 -8px; } }
+  .header__nav > ul { display: block; }
+  .header__nav > ul > li, .header__nav > ul > li:first-child { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; border-bottom: 1px dotted rgba(255, 255, 255, 0.25); }
+  .header__nav > ul > li > a { flex: 1; padding: 14px 0; white-space: normal; font: 400 26px/1.15 var(--font-serif); }
+  .header__nav .has-sub:is(:hover, :focus-within) > a { background: none; }
+  .header__sub-toggle { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -8px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; }
+  .header__sub-toggle svg { width: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; overflow: visible; transition: rotate 0.25s; }
+  .header__sub-toggle[aria-expanded="true"] svg { rotate: 180deg; }
+  .header__sub, .header__nav .has-sub:is(:hover, :focus-within) .header__sub { position: static; display: none; flex-basis: 100%; gap: 16px; margin: 0; padding: 0 0 16px; border: 0; border-radius: 0;
+    background: none; box-shadow: none; white-space: normal; opacity: 1; visibility: visible; translate: none; transition: none; }
+  .header__nav .has-sub.is-open .header__sub { display: grid; }
+  .header__sub::before { content: none; }
+  .header__sub a { padding: 10px 0 10px 16px; font-size: 16px; line-height: 1.4; }
+  .header__sub-title { margin: 0; padding-left: 16px; font-size: 13px; line-height: 1.5; }
+  .header__nav-btn { display: flex; justify-content: center; margin-top: 20px; }
+
+  /* ---------- hero: copy, two of the side cards in a row, then the arcs stage twice the screen's width so the orb stays big ---------- */
+  .hero { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; padding-top: 112px; }
+  .hero > * { grid-column: 1 / -1; }
+  .hero__title { max-width: 640px; margin-top: 10px; }
+  .hero__text { max-width: 480px; margin-top: 20px; }
+  .hero__stack { position: static; margin-top: 32px; }
+  .hero > .hero__stack--left { grid-column: 1; align-items: flex-end; }
+  .hero > .hero__stack--right { grid-column: 2; align-items: flex-start; }
+  .hero__stack :is(.stat--orders, .ai-pill) { display: none; }
+  .stat--sales, .ai-card { zoom: 3.2; margin: 0; }                                             /* the cards are drawn in vw: enlarge them whole */
+  .hero__arcs { justify-self: center; width: 200vw; height: 88.612vw; margin: 28px 0 0;        /* the stage's own 1440 x 638 shape (js/arcs.js draws to its width) */
+    background:
+      radial-gradient(ellipse 20% 42% at 25% 92%, rgba(186, 76, 240, 0.9), rgba(186, 76, 240, 0) 75%),
+      radial-gradient(ellipse 20% 46% at 75% 90%, rgba(240, 100, 165, 0.9), rgba(240, 100, 165, 0) 75%),
+      linear-gradient(180deg, rgba(27, 42, 70, 0), #1B2D4E 18%, #24497A 48%, #2A3F6A 75%, #3A3866); }
+  .arcs__label { top: 27vw; font-size: clamp(20px, 5.6vw, 40px); }
+  .arcs__label--left { left: 36.5%; }                                                          /* nearer the middle than the arcs' own centres, which are at the screen's edges */
+  .arcs__label--right { left: 63.5%; }
+
+  /* ---------- about: left aligned, the chip and its rule over the title, stats two by two ---------- */
+  .about { padding-top: 36px; text-align: left; }
+  .about__pin { width: 13px; margin-right: 8px; vertical-align: -2px; }
+  .about__head { width: auto; margin: 20px 0 0; }
+  .about__tag { position: static; gap: 10px; width: 100%; height: auto; margin-bottom: 18px; }
+  .about__tag + .about__title::before { content: none; }
+  .about__text { max-width: none; margin-top: 20px; }
+  .about__stats { display: grid; grid-template-columns: 1fr 1fr; margin-top: 32px; border-bottom: 1px dotted rgba(255, 255, 255, 0.35); }
+  .about__stat, .about__stat + .about__stat { width: auto; padding: 20px 12px 20px 0; border: 0; border-top: 1px dotted rgba(255, 255, 255, 0.35); }
+  .about__stat:nth-child(even) { padding-left: 20px; border-left: 1px dotted rgba(255, 255, 255, 0.35); }
+  .about__stat-label { margin-top: 10px; font-size: 14px; }
+  .about .btn { margin-top: 32px; }
+
+  /* ---------- logos ---------- */
+  .logos { padding: 72px 0; }
+  .logos__marquee { margin-top: 24px; }
+  .logo { margin-right: calc(var(--gap, 92) * 0.55px); }
+  .logo img { height: calc(var(--h, 24) * 1px); }
+  .logo--maccity, .logo--jc b { font-size: 24px; }
+  .logo--jc { gap: 5px; }
+  .logo--jc span { font-size: 8px; }
+  .logo--reapfield { font-size: 14px; }
+  .logo--machines { font-size: 20px; }
+  .logo--machines i { width: 12px; height: 12px; margin-left: 4px; border-radius: 3px; }
+
+  /* ---------- services: the cards swipe sideways, the next one peeking in ---------- */
+  .services { padding-bottom: calc(72px + 8vw); background: linear-gradient(to bottom, transparent calc(100% - 150px - 8vw), #045A93); }
+  .services :is(.services__title, .services__text) { max-width: 560px; margin-inline: auto; padding-inline: 20px; }
+  .services .services__slider { margin: var(--space-m) 0 0; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .services .services__slider::-webkit-scrollbar { display: none; }
+  .services .services__grid { gap: 12px; width: max-content; padding-inline: var(--gutter); translate: none; }
+  .services .services__grid > .service { width: 82vw; scroll-snap-align: start; }
+  .services .services__nav { display: none; }
+  .service { padding: 57vw var(--card-pad-x) 28px; }
+  .service__visual { zoom: 2.62; }                                                             /* the images are placed in vw for a 31.3vw card: enlarged with the card */
+  .service__points { gap: 10px; margin: 18px 0 28px; }
+  .service__points li { gap: 10px; }
+  .service__bullet { width: 13px; }
+
+  /* ---------- case studies: photo on top, copy under it, the button last ---------- */
+  .cases { padding-top: 72px; }
+  .case { display: block; }
+  .case + .case { margin-top: 20px; }
+  .case__img { height: 62vw; max-height: 420px; }
+  .case__body { padding: 28px var(--card-pad-x); }
+  .case__cols { flex-direction: column; margin-top: 28px; }
+  .case__col { display: contents; }
+  .case__col .chip { align-self: flex-start; }
+  .case__col p { margin-top: 12px; }
+  .case__col .btn { order: 1; align-self: flex-start; }
+  .case__divider { margin: 24px 0; border: 0; border-top: 1px dotted rgba(255, 255, 255, 0.3); }
+
+  /* ---------- FAQ ---------- */
+  :root:has(.hero) .faq { grid-template-columns: minmax(0, 1fr); row-gap: 28px; padding-bottom: 110px; }
+  :root:has(.hero) .faq summary { gap: 16px; padding: 20px 0; }
+  :root:has(.hero) .faq__item[open] summary { padding-bottom: 12px; }
+  :root:has(.hero) .faq__answer { max-width: none; padding-bottom: 24px; font-size: 16px; line-height: 1.5; }
+  :root:has(.hero) .faq__toggle { width: 36px; height: 36px; }
+  :root:has(.hero) .faq__toggle svg { width: 24px; }
+
+  /* ---------- footer: one column ---------- */
+  .footer { padding: 56px 20px 24px; }
+  .footer::before { inset: -110px 0 0;                                                         /* the glow starts inside the section above, as on desktop */
+    background: radial-gradient(ellipse 60% 240px at 0 250px, rgb(150, 64, 236), transparent),
+                radial-gradient(ellipse 60% 240px at 100% 250px, rgb(240, 108, 146), transparent); }
+  .footer::after { inset: 118px 0 0; }                                                         /* the dome's top, behind the orb */
+  .footer__orb { width: 150px; }
+  .footer__logo { width: 150px; margin-top: 8px; }
+  .footer__main { grid-template-columns: minmax(0, 1fr); row-gap: 44px; margin-top: 32px; }
+  .footer__card { grid-template-columns: minmax(0, 1fr); min-height: 0; border-radius: 12px; }
+  .footer__cta { padding: 32px 24px; }
+  .footer__cta::after { top: auto; right: 24px; bottom: 0; left: 24px; border: 0; border-bottom: 1px dotted rgba(255, 255, 255, 0.35); }
+  .footer__cta .btn { margin-top: 20px; }
+  .footer__contact { padding: 28px 24px 32px; }
+  .footer__contact .body, .footer__contact .body + .body { max-width: 340px; margin-top: 14px; }
+  .footer__contact .body:first-of-type { line-height: 2; }
+  .footer .chip { font-size: 12px; }
+  .footer__links { padding: 0; }
+  .footer__solutions { gap: 8px; margin-top: 16px; }
+  .footer__nav { grid-auto-flow: row; grid-template-columns: 1fr 1fr; grid-template-rows: none; gap: 0 20px; width: 100%; margin-top: 24px; }
+  .footer__nav a { padding: 11px 0; }
+  .footer__legal { width: auto; flex-wrap: wrap; gap: 4px 20px; margin-top: 32px; }
+  .footer__legal p { flex-basis: 100%; }
+  .footer__legal a, .footer__legal a:first-of-type { margin: 0; padding: 8px 0; }
+  .footer__legal .body { font-size: 14px; }
+  .booking { width: 94vw; padding: 56px 12px 12px; border-radius: 12px; }
+  .booking__close { top: 8px; right: 8px; width: 40px; height: 40px; }
+  .booking__close::before, .booking__close::after { width: 16px; }
+}
+
+/* ---------- tablets (700 to 1024): the same layout with more air and more side by side ---------- */
+@media (min-width: 700px) and (max-width: 1024px) {
+  :root:has(.hero), .footer { --gutter: 40px; --sidepadding-m: 40px; --sidepadding-l: 40px; --space-section: 110px; --card-pad-x: 32px; }
+  .header { width: calc(100% - 48px); }
+  .header__btn { display: inline-flex; margin-left: auto; }
+  .header__toggle { order: 1; margin-left: 8px; }
+  .header__nav-btn { display: none; }
+  .header__nav { left: auto; width: 400px; }
+  .hero { padding-top: 130px; }
+  .stat--sales, .ai-card { zoom: 1.9; }
+  .hero__arcs { width: 140vw; height: 62.028vw; }
+  .arcs__label { top: 18vw; }
+  .arcs__label--left { left: 30%; }
+  .arcs__label--right { left: 70%; }
+  .about__stats { grid-template-columns: repeat(4, 1fr); }
+  .about__stat + .about__stat { padding-left: 20px; border-left: 1px dotted rgba(255, 255, 255, 0.35); }
+  .services .services__grid { gap: 16px; }
+  .services .services__grid > .service { width: 46vw; }
+  .service { padding-top: 33vw; }
+  .service__visual { zoom: 1.47; }
+  .case__cols { flex-direction: row; }
+  .case__col { display: block; flex: 1; }
+  .case__divider { margin: 0 28px; border: 0; border-left: 1px dotted rgba(255, 255, 255, 0.3); }
+  .footer { padding-inline: 40px; }
+  .footer__card { grid-template-columns: 1fr 1fr; }
+  .footer__cta { padding: 40px 32px; }
+  .footer__cta::after { top: 40px; right: 0; bottom: 40px; left: auto; border: 0; border-right: 1px dotted rgba(255, 255, 255, 0.35); }
+  .footer__contact { padding: 40px 32px; }
+  .footer__legal p { flex-basis: auto; margin-right: auto; padding: 8px 0; }
+}
+@media (max-width: 1024px) and (prefers-reduced-motion: reduce) { .header__nav.is-open { animation: none; } }

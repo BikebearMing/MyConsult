@@ -17,7 +17,7 @@ Myconsult HealthCheck (live as page ID 150, top level, slug `myconsult-healthche
 Request My Free HealthCheck (live as page ID 151, child of HealthCheck; prototype `healthcheck-request.html`; Gravity Forms form ID 2, "HealthCheck: Request my free HealthCheck": up to 5 PDF/Excel files of 10 MB, attached to the email to info@myconsult.com.my),
 Careers (live as page ID 156, top level, slug `careers`; prototype `careers.html`; Gravity Forms form ID 4, "Careers: Application form" (form 3 is its first version, without the Privacy notice checkbox: trash it): one CV file (pdf/doc/docx, 10 MB), attached to the email to dax@myconsult.com.my; role links go to the form (`#apply`); the Privacy notice link is in the label of form 4 field 11 (edit it in Forms); value cards 5 to 7, the benefits intro line and most FAQ answers are placeholder),
 Junior Accounts Executive (live as page ID 160, child of Careers, slug `junior-accounts-executive`; its row on Careers links here; prototype `junior-accounts-executive.html`; "Apply now" goes to the Careers form; the copy reads as account management, not accounting, and the benefits note "Suggested benefits copy, subject to confirmation with HR" is the design's own: confirm both),
-Privacy Notice (live as page ID 163, top level, slug `privacy-notice`; the footer "Privacy Policy" menu item, the HealthCheck box link and the consent labels of forms 1, 2 and 4 point here (relative `/privacy-notice/`, set in each form's consent field in Forms); prototype `privacy-notice.html`; one `legal` block per section; "[publication date]", "[English / Bahasa Malaysia, lawyer to confirm]" and the company number (read off the design) need confirming; it names Google Analytics, Meta Pixel and a cookie banner, which the site does not have yet),
+Privacy Notice (live as page ID 163, top level, slug `privacy-notice`; the footer "Privacy Notice" menu item, the HealthCheck box link and the consent labels of forms 1, 2 and 4 point here (relative `/privacy-notice/`, set in each form's consent field in Forms); prototype `privacy-notice.html`; one `legal` block per section; "[publication date]", "[English / Bahasa Malaysia, lawyer to confirm]" and the company number (read off the design) need confirming; it names Google Analytics, Meta Pixel and a cookie banner, which the site does not have yet),
 Case Studies (live as page ID 172, top level, slug `case-studies`; prototype `case-studies.html`; its cards are the Case Study posts; the Sort By bar filters them by System and Industry; the header and footer menus link here; the home "View case study" button is still `#`),
 Case study posts (live as Case Studies in wp-admin, post type `case_study`, at `/case-studies/<slug>/`; template `wp/single-case_study.php`; prototype `case-study.html`; IDs 169 `six-outlet-retailer-autocount`, 170 `private-college-outsourced-accounting`, 171 `aps-manja-sql-accounting`; their Systems and Industries are our proposal, the client will edit them; all three use photo 21, only 473 px wide: replace with ones at least 1810 px wide).
 
@@ -102,7 +102,7 @@ dist/myconsult.zip         last built theme (build output)
 - **Case Study posts** (`case_study`, registered in functions.php): post title, Featured image (photo), editor (article text), Tags (shown above the back button), Order (Page Attributes), fields display_title (title with line breaks, optional), card_text, intro (`group_case_study.json`). Systems and Industries are taxonomies (`case_system`, `case_industry`) for the filters only, never shown on the site. Empty parts are left out. Permalinks refresh once per `myconsult_rewrites` number: raise it in functions.php when a slug changes.
 - **Site settings** (options page): header_cta, cta_title, cta_address, cta_button, phone, email, contact_address,
   copyright (the year is added automatically).
-- **Menus** (Appearance > Menus): Header, Footer: solutions, Footer: links, Footer: legal. All links are `#` for now.
+- **Menus** (Appearance > Menus): Header, Footer: solutions, Footer: links, Footer: legal. Linked to their pages, except Business Process Automation (footer) and Payroll Software / SQL E-Leave (header), still `#`. Footer Payroll items go to SQL Payroll until there is a payroll page.
 - **Card images** (home `services`, about `what-we-do`): each card has a Back image and a Front image set from the Media Library.
   Position, width and tilt come from the card's place in the row (CSS), not from the image. Images in blocks are always
   Media Library image fields, never a dropdown of built-in visuals.
@@ -122,6 +122,10 @@ dist/myconsult.zip         last built theme (build output)
 
 - **Sizing:** the design is 1440 px wide. Every size is written as `design px / 1440 * 100vw` and commented with the
   design px value, e.g. `width: 13.611vw; /* 196 */`. Keep doing this.
+- **Small screens** (up to 1024 wide; no mock): one stacked layout at the end of `css/style.css`, in **px, not vw**, with a tablet part (700 to 1024). Its shared type and
+  spacing are scoped to `:root:has(.hero)` (the home page), `.header` and `.footer`; drop the scoping (also the `.hero` check in `js/main.js` and the `body` padding for
+  inner pages) when the inner pages are done. `small` in `js/main.js` is the same breakpoint: line breaks in titles become spaces, headings reveal per word. The menu button
+  opens `.header__nav` as a card; the header button is repeated inside it for phones. Services cards swipe. The hero stage is wider than the screen (200vw, tablets 140vw).
 - **Spacing scale** (`:root` in `css/style.css`): the designer's spacing drifts by a few px between sections, so use the
   tokens, not the px measured off the mock. `--space-xs` 7, `--space-s` 20 (text under a heading or card title, between cards),
   `--space-m` 40 (heading to cards, card to notes/box, card padding top/bottom and after a divider), `--space-btn` 32 (text to button),
@@ -184,14 +188,13 @@ Content can be edited by hand in the block editor, or scripted through the WP RE
 
 ## Known issues and open items
 
-- **No mobile/tablet layout.** Everything scales with viewport width from the 1440 design; there are no breakpoints yet.
-- **Reloading mid-page can land at the wrong position**, occasionally leaving reveals below unplayed. Cause: the hero
+- **Mobile/tablet layout: header, home page and footer only** (see Small screens). Inner pages still show the scaled-down desktop layout.
   pin (which adds a screen of height) is created only after three.js downloads, after the browser has restored the
   scroll position. Suggested fix: create the pin in `main.js` straight away and have `arcs.js` reuse it.
 - **Scroll smoothness:** see the animation rules above. The work is measured but not applied.
 - **Admin bar:** when logged in, the WP admin bar covers the fixed header. Visitors aren't affected.
 - **Placeholder content:**
-  - all menu and button links are `#`
+  - some menu links (see Menus) and most button links are `#`; in the prototype, nearly all are
   - services card 3 ("e-Invoice and MyInvois") bullets 2–4 were written from earlier copy, because the mock repeated
     card 1's bullets; confirm with the client
   - the hero side cards and the dashboard images on the cards are illustrative

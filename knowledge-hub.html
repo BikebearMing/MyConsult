@@ -16,7 +16,8 @@
      button: ACF options page, header_cta (link) -->
 <header class="header">
   <a class="header__logo" href="/"><img src="assets/Myconsult-logo.svg" alt="Myconsult" width="114" height="33"></a>
-  <nav class="header__nav" aria-label="Main">
+  <button class="header__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"></button>
+  <nav class="header__nav" id="menu" aria-label="Main" data-lenis-prevent>
     <ul>
       <li><a href="#" class="button_label" data-delay="0.3">About</a></li>
       <li class="has-sub"><a href="#" class="button_label" data-delay="0.35" aria-haspopup="true">Accounting Software</a>
@@ -53,6 +54,7 @@
       </li>
       <li><a href="#" class="button_label" data-delay="0.6">Case Studies</a></li>
     </ul>
+    <a class="btn header__nav-btn" href="#"><span class="button_label" data-delay="0.65">Book a Free Consultation</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
   </nav>
   <a class="btn header__btn" href="#"><span class="button_label" data-delay="0.65">Book a Free Consultation</span><svg class="btn__arrow" viewBox="-4 -4 210 168" aria-hidden="true"><circle cx="15" cy="80" r="15.5" opacity="0.25" style="--i:0"/><circle cx="58" cy="80" r="15.5" opacity="0.45" style="--i:1"/><circle cx="100" cy="80" r="15.5" opacity="0.7" style="--i:2"/><circle cx="143" cy="16" r="15.5" style="--i:3"/><circle cx="143" cy="80" r="15.5" style="--i:3"/><circle cx="143" cy="144" r="15.5" style="--i:3"/><circle cx="165" cy="48" r="15.5" style="--i:4"/><circle cx="165" cy="112" r="15.5" style="--i:4"/><circle cx="186" cy="80" r="15.5" style="--i:5"/></svg></a>
 </header>
@@ -170,8 +172,9 @@
 
   <div class="footer__legal">
     <p class="body">&copy; 2026 Myconsult Sdn Bhd.</p>
-    <a class="body" href="privacy-notice.html">Privacy Policy</a>
-    <a class="body" href="#">Terms &amp; Conditions</a>
+    <a class="body" href="contact.html">Contact</a>
+    <a class="body" href="careers.html">Careers</a>
+    <a class="body" href="privacy-notice.html">Privacy Notice</a>
   </div>
 
   <dialog class="booking" data-script="https://asset-tidycal.b-cdn.net/js/embed.js" aria-label="Book an appointment" data-lenis-prevent>

@@ -1,3 +1,38 @@
+// Phones and tablets: the stacked layout at the end of css/style.css (same width there).
+var small = window.matchMedia('(max-width: 1024px)');
+
+// ---------- phone menu ----------
+// The bar's button opens the menu under it. An item with a dropdown gets its own arrow button, so the item itself stays a link.
+(function () {
+  var toggle = document.querySelector('.header__toggle'), nav = document.querySelector('.header__nav');
+  if (!toggle || !nav) return;
+  function open(on) {
+    toggle.setAttribute('aria-expanded', on);
+    nav.classList.toggle('is-open', on);
+    if (window.lenis) window.lenis[on ? 'stop' : 'start']();       // the page behind stays put
+  }
+  function isOpen() { return nav.classList.contains('is-open'); }
+  Array.prototype.forEach.call(nav.querySelectorAll('.has-sub'), function (li) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'header__sub-toggle'; b.setAttribute('aria-expanded', 'false');
+    b.setAttribute('aria-label', 'Show ' + li.querySelector('a').textContent.trim() + ' links');
+    b.innerHTML = '<svg viewBox="0 0 12 7" aria-hidden="true"><path d="M1 1l5 5 5-5"/></svg>';
+    b.addEventListener('click', function () { b.setAttribute('aria-expanded', li.classList.toggle('is-open')); });
+    li.insertBefore(b, li.querySelector('.header__sub'));
+  });
+  toggle.addEventListener('click', function () { open(!isOpen()); });
+  nav.addEventListener('click', function (e) { if (isOpen() && e.target.closest('a')) open(false); });
+  document.addEventListener('click', function (e) { if (isOpen() && !e.target.closest('.header')) open(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { open(false); toggle.focus(); } });
+  small.addEventListener('change', function () { if (isOpen()) open(false); });
+})();
+
+// The titles' line breaks are set for the wide design: on small screens they become spaces, and the text wraps on its own.
+// Home page only for now, as the small-screen styles.
+if (small.matches && document.querySelector('.hero')) {
+  Array.prototype.forEach.call(document.querySelectorAll('section :is(h1, h2, h3, .about__stat-label) br'), function (br) { br.replaceWith(' '); });
+}
+
 // ---------- services and case list slider ----------
 // Three cards show at a time. With more, the arrows under them appear and step the row one card along (--i, css/style.css).
 // Cards outside the window are inert, so keyboard focus can't land on a hidden card. Runs before the animation code
@@ -15,9 +50,11 @@ Array.prototype.forEach.call(document.querySelectorAll('.services, .case-list'),
     i = Math.max(0, Math.min(max, n));
     grid.style.setProperty('--i', i);
     prev.disabled = i === 0; next.disabled = i === max;
-    cards.forEach(function (c, k) { c.inert = k < i || k >= i + 3; });
+    var swipe = small.matches && !list;                             // on small screens the services cards swipe: none is out of reach
+    cards.forEach(function (c, k) { c.inert = !swipe && (k < i || k >= i + 3); });
   }
   sec.addEventListener('case-filter', function () { go(0); });
+  small.addEventListener('change', function () { go(0); });
   nav.hidden = false;
   nav.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) go(i + +b.dataset.dir); });
   go(0);
@@ -180,29 +217,31 @@ Array.prototype.forEach.call(document.querySelectorAll('.factors'), function (se
   gsap.utils.toArray('h1, h2, h3, .h1, .h2, .h3').forEach(function (el) {
     if (el.closest('.gform_wrapper')) return;   // the form's error summary heading, re-rendered by Gravity Forms
     var d = +el.dataset.delay || 0;
+    // Small screens: whole words, not letters. A blur per letter is too heavy for phones. (A word takes the .char class, for its gradient.)
     SplitText.create(el, {
-      type: 'words,chars', // words keep chars from wrapping mid-word
-      wordsClass: 'word',
+      type: small.matches ? 'words' : 'words,chars', // words keep chars from wrapping mid-word
+      wordsClass: small.matches ? 'char' : 'word',
       charsClass: 'char',
       autoSplit: true, // waits for fonts, re-splits on resize
       onSplit: function (self) {
+        var bits = self.chars.length ? self.chars : self.words;
         // Line each character's gradient slice up with its position in the heading.
         var left = el.getBoundingClientRect().left, width = el.offsetWidth;
-        self.chars.forEach(function (c) {
+        bits.forEach(function (c) {
           c.style.backgroundSize = width + 'px 100%';
           c.style.backgroundPosition = (left - c.getBoundingClientRect().left) + 'px 0';
         });
         // Resting text colour (resolves var(--text)); chars start fully transparent so the gradient shows through.
         var rgb = gsap.utils.splitColor(getComputedStyle(el).color);
         var solid = 'rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')';
-        gsap.set(self.chars, { color: 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',0)' });
+        gsap.set(bits, { color: 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',0)' });
         gsap.set(el, { visibility: 'visible' });
 
-        var stagger = Math.min(0.02, 1 / self.chars.length); // per-char, but the whole sweep never exceeds ~1s
+        var stagger = small.matches ? 0.05 : Math.min(0.02, 1 / bits.length); // per-char, but the whole sweep never exceeds ~1s
         return late(gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 85%' } }))
-          .from(self.chars, { filter: 'blur(20px)', autoAlpha: 0, duration: 1.2, ease: 'power2.out', stagger: stagger }, d)
-          .to(self.chars, { color: solid, duration: 0.8, ease: 'power1.inOut', stagger: stagger }, d + 0.6) // gradient -> plain
-          .set(self.chars, { backgroundImage: 'none' }); // nothing left behind
+          .from(bits, { filter: 'blur(20px)', autoAlpha: 0, duration: 1.2, ease: 'power2.out', stagger: stagger }, d)
+          .to(bits, { color: solid, duration: 0.8, ease: 'power1.inOut', stagger: stagger }, d + 0.6) // gradient -> plain
+          .set(bits, { backgroundImage: 'none' }); // nothing left behind
       }
     });
   });

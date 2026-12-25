@@ -12,7 +12,8 @@
 
 <header class="header">
   <a class="header__logo" href="<?= esc_url(home_url('/')) ?>"><img src="<?= get_theme_file_uri('assets/myconsult-logo.svg') ?>" alt="<?= esc_attr(get_bloginfo('name')) ?>" width="114" height="33"></a>
-  <nav class="header__nav" aria-label="Main">
+  <button class="header__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"></button>
+  <nav class="header__nav" id="menu" aria-label="Main" data-lenis-prevent>
     <ul>
       <?php
       // Menu tree: top level = bar items; 2nd level = dropdown links; a 2nd-level item that has its own
@@ -40,6 +41,7 @@
       </li>
       <?php endforeach; ?>
     </ul>
+    <?= mc_btn(get_field('header_cta', 'option'), 'btn header__nav-btn') ?>
   </nav>
   <?= mc_btn(get_field('header_cta', 'option'), 'btn header__btn', '0.65') ?>
 </header>
